@@ -1413,7 +1413,7 @@
 		});
 
 		$body.append(
-			$('<p class="wpfw-cond-intro"></p>').append(document.createTextNode(intro[0] || ''), $match, document.createTextNode(intro[1] || '')),
+			$('<div class="wpfw-cond-intro"></div>').append(document.createTextNode(intro[0] || ''), $match, document.createTextNode(intro[1] || '')),
 			$rules,
 			$('<button type="button" class="button button-primary wpfw-btn wpfw-add-condition"></button>').append(
 				'<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span> ',

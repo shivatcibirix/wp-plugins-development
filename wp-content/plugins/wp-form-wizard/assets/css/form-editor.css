@@ -1059,10 +1059,14 @@
  */
 #wpfw-field-settings .wpfw-cond-body .wpfw-control {
 	box-sizing: border-box;
-	height: 38px;
-	min-height: 38px;
+	/* !important: the owner saw the any / all dropdown taller than the rows; nothing may change this height. */
+	height: 38px !important;
+	min-height: 38px !important;
+	max-height: 38px !important;
 	margin: 0;
-	padding: 0 12px;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	padding-left: 12px;
 	line-height: normal;
 	vertical-align: middle;
 }
