@@ -1,0 +1,1870 @@
+/* WP Form Wizard - admin styles */
+
+:root {
+	--wpfw-primary: #1a7efb;
+	--wpfw-primary-dark: #1569d6;
+	--wpfw-text: #1e1f21;
+	--wpfw-muted: #606266;
+	--wpfw-border: #e3e8ee;
+	--wpfw-bg-soft: #f6f7fa;
+	--wpfw-danger: #e5484d;
+	--wpfw-success: #00b27f;
+	--wpfw-radius: 8px;
+	--wpfw-control-height: 36px; /* Buttons, dropdowns and search boxes in page headers and toolbars. */
+}
+
+/* ---------- Header ---------- */
+
+.wpfw-header {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+	margin: 0 0 0 -20px;
+	padding: 0 24px;
+	height: 56px;
+	background: #fff;
+	border-bottom: 1px solid var(--wpfw-border);
+}
+
+.wpfw-header-brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-header-brand .dashicons {
+	color: var(--wpfw-primary);
+}
+
+/* The brand is a link to All Forms (the way back from a form's own tabs). */
+a.wpfw-header-brand {
+	text-decoration: none;
+}
+
+a.wpfw-header-brand:hover,
+a.wpfw-header-brand:focus {
+	color: var(--wpfw-primary);
+}
+
+/* Form Settings screen of one form: empty for now (content decided later). */
+.wpfw-form-settings {
+	min-height: 240px;
+}
+
+.wpfw-header-nav {
+	display: flex;
+	height: 100%;
+}
+
+.wpfw-header-nav a {
+	display: flex;
+	align-items: center;
+	padding: 0 16px;
+	color: var(--wpfw-muted);
+	font-weight: 500;
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+}
+
+.wpfw-header-nav a:hover,
+.wpfw-header-nav a.is-active {
+	color: var(--wpfw-primary);
+	border-bottom-color: var(--wpfw-primary);
+}
+
+.wpfw-header-nav a:focus {
+	box-shadow: none;
+}
+
+/* ---------- Page ---------- */
+
+.wpfw-wrap {
+	margin-top: 24px;
+}
+
+.wpfw-wrap .wp-header-end {
+	visibility: hidden;
+	margin: 0;
+}
+
+.wpfw-page-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 20px;
+}
+
+.wpfw-wrap .wpfw-page-title {
+	margin: 0;
+	padding: 0;
+	font-size: 22px;
+	font-weight: 600;
+}
+
+.wpfw-page-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wpfw-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin-bottom: 12px;
+	color: var(--wpfw-muted);
+	text-decoration: none;
+}
+
+.wpfw-back:hover {
+	color: var(--wpfw-primary);
+}
+
+/* ---------- Buttons ----------
+   ONE button style for the whole plugin (same as "Add New Form"):
+   <a|button class="button button-primary wpfw-btn">[<span class="dashicons ..."></span>] Text</a|button>
+   Works everywhere: screens, popups, buttons added by JS. */
+
+.wp-core-ui .button.wpfw-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: var(--wpfw-control-height);
+	min-height: var(--wpfw-control-height);
+	margin: 0;
+	padding: 0 14px;
+	border-radius: 6px;
+	background: var(--wpfw-primary);
+	border-color: var(--wpfw-primary);
+	color: #fff;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.wp-core-ui .button.wpfw-btn:hover,
+.wp-core-ui .button.wpfw-btn:focus {
+	background: var(--wpfw-primary-dark);
+	border-color: var(--wpfw-primary-dark);
+	color: #fff;
+}
+
+.wp-core-ui .button.wpfw-btn:focus {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wpfw-primary);
+}
+
+/* Disabled: same blue, faded. WP core greys out disabled primary buttons with !important. */
+.wp-core-ui .button.wpfw-btn:disabled,
+.wp-core-ui .button.wpfw-btn.disabled {
+	background: var(--wpfw-primary) !important;
+	border-color: var(--wpfw-primary) !important;
+	color: #fff !important;
+	opacity: 0.5;
+	cursor: default;
+	pointer-events: none;
+}
+
+/* WP core sets "line-height: 1.9" on button dashicons (buttons.css), which pushes
+   an 18px icon down. Reset it so the icon is centered with the text. */
+.wp-core-ui .button.wpfw-btn .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 1;
+}
+
+.wpfw-card {
+	background: #fff;
+	border: 1px solid var(--wpfw-border);
+	border-radius: var(--wpfw-radius);
+	padding: 24px;
+}
+
+.wpfw-empty {
+	text-align: center;
+	padding: 60px 24px;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-empty h2 {
+	margin: 12px 0 6px;
+	color: var(--wpfw-text);
+}
+
+.wpfw-empty p {
+	margin: 0 0 16px;
+}
+
+.wpfw-empty > .dashicons {
+	width: 48px;
+	height: 48px;
+	font-size: 48px;
+	color: #c0c4cc;
+}
+
+/* ---------- Toolbar: status tabs + search ---------- */
+
+.wpfw-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+
+.wpfw-status-tabs {
+	display: flex;
+	gap: 4px;
+	margin: 0;
+	padding: 4px;
+	background: #fff;
+	border: 1px solid var(--wpfw-border);
+	border-radius: var(--wpfw-radius);
+}
+
+.wpfw-status-tabs li {
+	margin: 0;
+}
+
+.wpfw-status-tabs a {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 6px;
+	color: var(--wpfw-muted);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.wpfw-status-tabs a:hover {
+	color: var(--wpfw-primary);
+}
+
+.wpfw-status-tabs a.is-active {
+	background: var(--wpfw-primary);
+	color: #fff;
+}
+
+.wpfw-count {
+	padding: 0 7px;
+	border-radius: 10px;
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-muted);
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.is-active .wpfw-count {
+	background: rgba(255, 255, 255, 0.25);
+	color: #fff;
+}
+
+.wpfw-search {
+	position: relative;
+	display: flex;
+	gap: 6px;
+}
+
+/* Magnifier icon inside the search box (not the one in the Search button). */
+.wpfw-search > .dashicons {
+	position: absolute;
+	left: 9px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #a0a4ab;
+	pointer-events: none;
+}
+
+.wpfw-search input[type="search"] {
+	width: 260px;
+	height: var(--wpfw-control-height);
+	min-height: var(--wpfw-control-height);
+	margin: 0;
+	padding-left: 32px;
+	border-color: var(--wpfw-border);
+	border-radius: 6px;
+}
+
+/* ---------- Table ---------- */
+
+.wpfw-table-card {
+	padding: 0;
+	overflow: hidden;
+}
+
+.wpfw-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.wpfw-table th,
+.wpfw-table td {
+	padding: 14px 16px;
+	text-align: left;
+	vertical-align: middle;
+	border-bottom: 1px solid var(--wpfw-border);
+}
+
+.wpfw-table th {
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-muted);
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.wpfw-table tbody tr:hover {
+	background: #fafbfc;
+}
+
+.wpfw-table tr.is-busy {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.wpfw-col-id {
+	width: 70px;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-col-entries {
+	width: 130px;
+}
+
+.wpfw-col-status {
+	width: 150px;
+}
+
+.wpfw-col-date {
+	width: 130px;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.wpfw-sort:hover,
+.wpfw-sort.is-sorted {
+	color: var(--wpfw-text);
+}
+
+.wpfw-sort .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+}
+
+/* Not-sorted column: faint up/down icon, darker on hover. */
+.wpfw-sort .dashicons-sort {
+	opacity: 0.35;
+}
+
+.wpfw-sort:hover .dashicons-sort {
+	opacity: 0.8;
+}
+
+.wpfw-form-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--wpfw-text);
+	text-decoration: none;
+}
+
+.wpfw-form-title:hover {
+	color: var(--wpfw-primary);
+}
+
+.wpfw-row-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 4px;
+	font-size: 13px;
+	visibility: hidden;
+}
+
+tr:hover .wpfw-row-actions,
+tr:focus-within .wpfw-row-actions {
+	visibility: visible;
+}
+
+.wpfw-row-actions a {
+	text-decoration: none;
+}
+
+.wpfw-sep {
+	color: #c0c4cc;
+}
+
+.wpfw-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #2271b1;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.wpfw-link:hover {
+	color: var(--wpfw-primary-dark);
+}
+
+.wpfw-link-danger,
+.wpfw-link-danger:hover {
+	color: var(--wpfw-danger);
+}
+
+.wpfw-shortcode {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 8px;
+	border: 1px dashed #c9ced6;
+	border-radius: 6px;
+	background: var(--wpfw-bg-soft);
+	cursor: pointer;
+}
+
+.wpfw-shortcode code {
+	padding: 0;
+	background: none;
+	font-size: 12px;
+}
+
+.wpfw-shortcode .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-shortcode:hover {
+	border-color: var(--wpfw-primary);
+}
+
+.wpfw-shortcode:hover .dashicons {
+	color: var(--wpfw-primary);
+}
+
+.wpfw-col-entries a {
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wpfw-badge {
+	margin-left: 6px;
+	padding: 1px 7px;
+	border-radius: 10px;
+	background: #e8f2ff;
+	color: var(--wpfw-primary);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.wpfw-table-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 12px 16px;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-pagination {
+	display: flex;
+	gap: 4px;
+}
+
+.wpfw-pagination .page-numbers {
+	min-width: 30px;
+	height: 30px;
+	padding: 0 6px;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--wpfw-border);
+	border-radius: 6px;
+	color: var(--wpfw-muted);
+	text-decoration: none;
+}
+
+.wpfw-pagination a.page-numbers:hover {
+	border-color: var(--wpfw-primary);
+	color: var(--wpfw-primary);
+}
+
+.wpfw-pagination .page-numbers.current {
+	background: var(--wpfw-primary);
+	border-color: var(--wpfw-primary);
+	color: #fff;
+}
+
+.wpfw-pagination .page-numbers.dots {
+	border: 0;
+}
+
+/* ---------- Entries ---------- */
+
+.wpfw-page-subtitle {
+	margin: 4px 0 0;
+	color: var(--wpfw-muted);
+}
+
+/* Entries list: "45 entries · 12 unread · ..." under the title, each a filter link. */
+.wpfw-status-summary a {
+	color: var(--wpfw-muted);
+	text-decoration: none;
+}
+
+.wpfw-status-summary a:hover,
+.wpfw-status-summary a:focus {
+	color: var(--wpfw-primary);
+	text-decoration: underline;
+}
+
+.wpfw-status-summary .is-current {
+	color: var(--wpfw-text);
+	font-weight: 600;
+}
+
+.wpfw-form-picker {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wpfw-form-picker label {
+	font-weight: 600;
+}
+
+.wpfw-form-picker select {
+	min-width: 260px;
+	max-width: 100%;
+	border-color: var(--wpfw-border);
+	border-radius: 6px;
+}
+
+/* Same height as the buttons next to them. */
+.wpfw-wrap .wpfw-form-picker select,
+.wpfw-wrap .wpfw-filters select,
+.wpfw-wrap .wpfw-bulk select {
+	height: var(--wpfw-control-height);
+	min-height: var(--wpfw-control-height);
+	margin: 0;
+	line-height: normal;
+}
+
+/* Many columns: the table scrolls sideways instead of squeezing. */
+.wpfw-table-scroll {
+	overflow-x: auto;
+}
+
+.wpfw-entries-table th,
+.wpfw-entries-table td {
+	white-space: nowrap;
+}
+
+.wpfw-entries-table td {
+	max-width: 280px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.wpfw-entries-table .wpfw-col-id {
+	width: 80px;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-entries-table tr.is-unread td {
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-fav {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: #f5a623;
+	vertical-align: text-bottom;
+}
+
+.wpfw-status {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.wpfw-status-unread {
+	background: #e8f2ff;
+	color: var(--wpfw-primary);
+}
+
+.wpfw-status-read {
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-muted);
+}
+
+.wpfw-row-link {
+	cursor: pointer;
+}
+
+/* Star in the list: toggles favourite. */
+.wpfw-fav-toggle {
+	display: inline-flex;
+	vertical-align: middle;
+	margin-right: 2px;
+	color: #c0c4cc;
+	text-decoration: none;
+}
+
+.wpfw-fav-toggle .dashicons {
+	font-size: 17px;
+	width: 17px;
+	height: 17px;
+}
+
+.wpfw-fav-toggle:hover,
+.wpfw-fav-toggle:focus,
+.wpfw-fav-toggle.is-active {
+	color: #f5a623;
+}
+
+/* Filter bar: status dropdown + search + Filter button (one GET form). */
+.wpfw-filters {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.wpfw-filters select {
+	min-width: 190px;
+	border-color: var(--wpfw-border);
+	border-radius: 6px;
+}
+
+.wpfw-filters .wpfw-search input[type="search"] {
+	width: 280px;
+}
+
+/* Bulk actions (left of the filter bar). */
+.wpfw-bulk {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.wpfw-bulk select {
+	min-width: 170px;
+	border-color: var(--wpfw-border);
+	border-radius: 6px;
+}
+
+/* Checkbox column. */
+.wpfw-entries-table .wpfw-col-check {
+	width: 20px;
+	padding-right: 0;
+}
+
+.wpfw-entries-table thead .wpfw-col-check {
+	background: var(--wpfw-bg-soft); /* A <td> in the header row, like WordPress list tables. */
+}
+
+.wpfw-check {
+	display: inline-flex;
+	padding: 4px;
+	margin: -4px;
+	cursor: pointer;
+}
+
+.wpfw-check input[type="checkbox"] {
+	margin: 0;
+}
+
+.wpfw-entries-table tr.is-checked td {
+	background: #f3f8ff;
+}
+
+.wpfw-status-trashed {
+	background: #fdecec;
+	color: var(--wpfw-danger);
+}
+
+.wp-core-ui .button.wpfw-fav-button.is-active .dashicons {
+	color: #f5a623;
+}
+
+.wpfw-entries-table .wpfw-col-id a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wpfw-entries-table .wpfw-col-id a:hover,
+.wpfw-entries-table .wpfw-col-id a:focus {
+	color: var(--wpfw-primary);
+	text-decoration: underline;
+}
+
+/* Last column: View | Trash (or View | Restore | Delete Permanently in the Trash view). Always visible. */
+.wpfw-entries-table .wpfw-col-actions {
+	width: 1%; /* As narrow as its links. */
+	text-align: right;
+}
+
+.wpfw-entry-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+}
+
+.wpfw-entries-table tr.is-unread .wpfw-entry-actions {
+	font-weight: 400; /* Unread rows are bold; their links don't need to be. */
+}
+
+.wpfw-entry-actions a {
+	text-decoration: none;
+}
+
+.wpfw-entry-actions a:hover,
+.wpfw-entry-actions a:focus {
+	text-decoration: underline;
+}
+
+/* ---------- Single entry ---------- */
+
+.wpfw-muted {
+	color: var(--wpfw-muted);
+}
+
+.wpfw-entry-pager {
+	display: flex;
+	gap: 4px;
+}
+
+.wpfw-entry-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 420px; /* Submitted Data | Entry Details */
+	gap: 16px;
+	align-items: start;
+}
+
+.wpfw-card-title {
+	margin: 0 0 16px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--wpfw-border);
+	font-size: 15px;
+}
+
+.wpfw-entry-subtitle {
+	margin: 24px 0 4px;
+	font-size: 14px;
+}
+
+.wpfw-entry-list {
+	margin: 0;
+}
+
+.wpfw-entry-row {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: 16px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--wpfw-bg-soft);
+}
+
+.wpfw-entry-row:last-child {
+	border-bottom: 0;
+}
+
+.wpfw-entry-row dt {
+	color: var(--wpfw-muted);
+	font-weight: 600;
+}
+
+.wpfw-entry-row dd {
+	margin: 0;
+	color: var(--wpfw-text);
+	overflow-wrap: anywhere;
+}
+
+.wpfw-file-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wpfw-file-list li {
+	margin: 0 0 4px;
+}
+
+.wpfw-file-list a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	text-decoration: none;
+}
+
+.wpfw-meta-list {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 10px 16px;
+	margin: 0;
+}
+
+.wpfw-meta-list dt {
+	color: var(--wpfw-muted);
+}
+
+.wpfw-meta-list dd {
+	margin: 0;
+	text-align: right;
+}
+
+.wpfw-break {
+	overflow-wrap: anywhere;
+}
+
+/* Single entry view: main column (Submitted Data) next to Entry Details. */
+.wpfw-entry-main {
+	display: grid;
+	gap: 16px;
+	min-width: 0;
+}
+
+/* Single entry view, second row: Lead Source | CRM, equal width and equal height. */
+.wpfw-entry-pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	align-items: stretch;
+	margin-top: 16px;
+}
+
+/* Half-width boxes: narrower label column than in Submitted Data. */
+.wpfw-entry-pair .wpfw-entry-row {
+	grid-template-columns: 140px minmax(0, 1fr);
+	padding: 10px 0;
+}
+
+.wpfw-details summary {
+	cursor: pointer;
+	color: var(--wpfw-primary);
+}
+
+.wpfw-details[open] summary {
+	margin-bottom: 8px;
+}
+
+.wpfw-kv-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.wpfw-kv-table th,
+.wpfw-kv-table td {
+	padding: 4px 8px 4px 0;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--wpfw-bg-soft);
+}
+
+.wpfw-kv-table th {
+	width: 1%;
+	white-space: nowrap;
+	font-weight: 400;
+}
+
+.wpfw-pre {
+	margin: 0;
+	padding: 8px 10px;
+	max-height: 240px;
+	overflow: auto;
+	background: var(--wpfw-bg-soft);
+	border-radius: 4px;
+	font-size: 12px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.wpfw-nowrap {
+	white-space: nowrap;
+}
+
+/* CRM card: one block per CRM. */
+.wpfw-crm + .wpfw-crm {
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--wpfw-border);
+}
+
+.wpfw-crm-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wpfw-crm-name {
+	margin: 0;
+	font-size: 14px;
+}
+
+.wpfw-crm-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 24px;
+	margin: 10px 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.wpfw-crm-facts li {
+	margin: 0;
+}
+
+.wpfw-crm-log td {
+	vertical-align: top;
+}
+
+.wpfw-crm-log .wpfw-pre {
+	min-width: 220px; /* Room for an opened response in the half-width box. */
+}
+
+.wpfw-crm-status-pending {
+	background: #fff4e5;
+	color: #b26a00;
+}
+
+.wpfw-crm-status-sent {
+	background: #e6f7f1;
+	color: var(--wpfw-success);
+}
+
+.wpfw-crm-status-failed {
+	background: #fdecec;
+	color: var(--wpfw-danger);
+}
+
+.wpfw-crm-status-skipped {
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-muted);
+}
+
+@media (max-width: 1100px) {
+	.wpfw-entry-layout,
+	.wpfw-entry-pair {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 600px) {
+	.wpfw-entry-row,
+	.wpfw-entry-pair .wpfw-entry-row {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+}
+
+/* ---------- Switch ---------- */
+
+.wpfw-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.wpfw-switch input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.wpfw-switch-slider {
+	position: relative;
+	width: 36px;
+	height: 20px;
+	border-radius: 20px;
+	background: #c9ced6;
+	transition: background 0.2s;
+}
+
+.wpfw-switch-slider::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.2s;
+}
+
+.wpfw-switch input:checked + .wpfw-switch-slider {
+	background: var(--wpfw-success);
+}
+
+.wpfw-switch input:checked + .wpfw-switch-slider::after {
+	transform: translateX(16px);
+}
+
+.wpfw-switch input:focus-visible + .wpfw-switch-slider {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wpfw-primary);
+}
+
+.wpfw-switch input:disabled + .wpfw-switch-slider {
+	opacity: 0.6;
+}
+
+.wpfw-status-label {
+	color: var(--wpfw-muted);
+}
+
+/* ---------- Settings screen ---------- */
+
+/* Sidebar menu on the left, one section on the right (like Fluent Forms > Global Settings). */
+.wpfw-settings-layout {
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+.wpfw-settings-nav {
+	position: sticky;
+	top: 46px; /* Below the admin bar. */
+	padding: 8px 0;
+	background: #fff;
+	border: 1px solid var(--wpfw-border);
+	border-radius: var(--wpfw-radius);
+}
+
+.wpfw-settings-menu,
+.wpfw-settings-submenu {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wpfw-settings-menu li {
+	margin: 0;
+}
+
+.wpfw-settings-group-toggle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 12px 20px;
+	border: 0;
+	background: none;
+	color: var(--wpfw-text);
+	font-size: 14px;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+
+.wpfw-settings-group-toggle:hover,
+.wpfw-settings-group.is-current > .wpfw-settings-group-toggle {
+	color: var(--wpfw-primary);
+}
+
+.wpfw-settings-group-toggle:focus-visible {
+	outline: 2px solid var(--wpfw-primary);
+	outline-offset: -2px;
+}
+
+.wpfw-settings-group-title {
+	flex: 1;
+}
+
+.wpfw-settings-chevron {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: var(--wpfw-muted);
+	transition: transform 0.2s;
+}
+
+.wpfw-settings-group.is-open .wpfw-settings-chevron {
+	transform: rotate(180deg);
+}
+
+.wpfw-settings-submenu {
+	padding-bottom: 6px;
+}
+
+/* JavaScript adds .is-ready; without it every group stays open. */
+.wpfw-settings-nav.is-ready .wpfw-settings-group:not(.is-open) .wpfw-settings-submenu {
+	display: none;
+}
+
+.wpfw-settings-link {
+	display: block;
+	margin: 2px 12px;
+	padding: 8px 12px 8px 38px;
+	border-radius: 6px;
+	color: var(--wpfw-muted);
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.wpfw-settings-link:hover,
+.wpfw-settings-link:focus {
+	color: var(--wpfw-primary);
+	background: var(--wpfw-bg-soft);
+	box-shadow: none;
+}
+
+.wpfw-settings-link.is-active {
+	color: var(--wpfw-primary);
+	background: #e8f2ff;
+	font-weight: 600;
+}
+
+/* The card fills the space next to the menu; settings sit in a grid (see .wpfw-settings-body). */
+.wpfw-settings {
+	padding: 0;
+}
+
+.wpfw-settings-head {
+	margin: 0 24px;
+	padding: 22px 0 18px;
+	border-bottom: 1px solid var(--wpfw-border);
+}
+
+.wpfw-settings-title {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-settings-description {
+	margin: 8px 0 0;
+	color: var(--wpfw-muted);
+	font-size: 14px;
+	line-height: 1.7;
+}
+
+.wpfw-settings-note {
+	margin: 10px 0 0;
+	color: var(--wpfw-muted);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.wpfw-settings-description a,
+.wpfw-settings-note a {
+	color: var(--wpfw-primary);
+	text-decoration: none;
+}
+
+.wpfw-settings-description a:hover,
+.wpfw-settings-note a:hover {
+	text-decoration: underline;
+}
+
+.wpfw-settings-body {
+	padding: 22px 24px 24px;
+}
+
+/*
+ * Settings grid: 12 columns. A setting's "width" (admin/settings.php) picks its share of a row:
+ * full = 12, half = 6, third = 4. Settings that follow each other fill a row left to right.
+ */
+.wpfw-settings-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 22px 24px;
+	align-items: start;
+}
+
+.wpfw-settings-grid > * {
+	grid-column: span 12; /* Full width by default, also for extra HTML from wpfw_settings_screen_after. */
+}
+
+.wpfw-settings-grid > .wpfw-setting-row {
+	margin: 0; /* The grid gap spaces the rows. */
+}
+
+.wpfw-settings-grid > .wpfw-setting-w-half {
+	grid-column: span 6;
+}
+
+.wpfw-settings-grid > .wpfw-setting-w-third {
+	grid-column: span 4;
+}
+
+/* Inside the grid, the column decides the width (e.g. SMTP port next to host and encryption). */
+.wpfw-settings-grid .wpfw-control-small {
+	max-width: none;
+}
+
+/* Medium screens: three in a row get too narrow, so thirds become halves. */
+@media (max-width: 1400px) {
+	.wpfw-settings-grid > .wpfw-setting-w-third {
+		grid-column: span 6;
+	}
+}
+
+/* Phones: one setting per row. */
+@media (max-width: 782px) {
+	.wpfw-settings-grid > .wpfw-setting-w-half,
+	.wpfw-settings-grid > .wpfw-setting-w-third {
+		grid-column: span 12;
+	}
+}
+
+.wpfw-settings .wpfw-control {
+	min-height: 40px;
+}
+
+/* Rows with "show_if" that don't match; set by admin.js. */
+.wpfw-setting-row[hidden] {
+	display: none;
+}
+
+/* Label + "i" icon on one line. */
+.wpfw-setting-label-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 10px;
+}
+
+.wpfw-setting-label-row .wpfw-admin-label {
+	margin: 0;
+}
+
+/* Tooltip on the "i" icon: shown on hover and keyboard focus. */
+.wpfw-tip {
+	position: relative;
+	display: inline-flex;
+	color: var(--wpfw-primary);
+	cursor: help;
+	border-radius: 50%;
+}
+
+.wpfw-tip .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+}
+
+.wpfw-tip:focus {
+	outline: none;
+}
+
+.wpfw-tip:focus-visible {
+	box-shadow: 0 0 0 2px var(--wpfw-primary);
+}
+
+.wpfw-tip-text {
+	position: absolute;
+	left: -12px;
+	bottom: calc(100% + 10px);
+	z-index: 20;
+	width: 280px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: #1e1f21;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.5;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.15s;
+}
+
+.wpfw-tip-text::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 15px;
+	border: 6px solid transparent;
+	border-top-color: #1e1f21;
+}
+
+.wpfw-tip:hover .wpfw-tip-text,
+.wpfw-tip:focus .wpfw-tip-text {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* Radio buttons in one row; the chosen one is blue. */
+.wpfw-radio-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 32px;
+}
+
+.wpfw-radio-option {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--wpfw-muted);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wpfw-radio-option input[type="radio"] {
+	margin: 0;
+}
+
+.wpfw-radio-option input[type="radio"]:checked {
+	border-color: var(--wpfw-primary);
+}
+
+.wpfw-radio-option input[type="radio"]:checked::before {
+	background-color: var(--wpfw-primary);
+}
+
+.wpfw-radio-option:has(input:checked) {
+	color: var(--wpfw-primary);
+}
+
+/* Radio buttons in bordered boxes (setting 'style' => 'boxed'), like Fluent Forms' radio buttons. */
+.wpfw-radio-group.is-boxed {
+	gap: 10px;
+}
+
+.wpfw-radio-group.is-boxed .wpfw-radio-option {
+	min-height: var(--wpfw-control-height, 36px);
+	box-sizing: border-box;
+	padding: 0 16px 0 12px;
+	border: 1px solid var(--wpfw-border);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--wpfw-text);
+	font-weight: 500;
+	transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.wpfw-radio-group.is-boxed .wpfw-radio-option:hover {
+	border-color: var(--wpfw-primary);
+}
+
+.wpfw-radio-group.is-boxed .wpfw-radio-option:has(input:checked) {
+	border-color: var(--wpfw-primary);
+	background: #f0f6ff;
+	color: var(--wpfw-primary);
+}
+
+.wpfw-radio-group.is-boxed .wpfw-radio-option:has(input:focus-visible) {
+	box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.25);
+}
+
+/* Visual editor (setting type "editor", wp_editor()) in the settings grid. */
+.wpfw-setting-editor .wp-editor-wrap {
+	margin-top: 2px;
+}
+
+.wpfw-setting-editor .wp-editor-container {
+	border-color: var(--wpfw-border);
+	border-radius: 0 0 6px 6px;
+}
+
+.wpfw-setting-editor.has-error .wp-editor-container {
+	border-color: #d63638;
+}
+
+.wpfw-setting-editor textarea.wp-editor-area {
+	border: 0;
+	box-shadow: none;
+}
+
+/* "Coming soon" placeholder section on a form's Form Settings screen (admin/views/form-settings.php). */
+.wpfw-coming-soon {
+	padding: 40px 20px;
+	color: var(--wpfw-muted);
+	text-align: center;
+}
+
+.wpfw-coming-soon .dashicons {
+	width: 40px;
+	height: 40px;
+	font-size: 40px;
+	color: #c0c4cc;
+}
+
+.wpfw-coming-soon h3 {
+	margin: 12px 0 6px;
+	color: var(--wpfw-text);
+	font-size: 16px;
+}
+
+.wpfw-coming-soon p {
+	margin: 0;
+}
+
+/* ---------- Form Settings > Email Notifications (admin/views/form-notifications.php, form-notification-edit.php) ---------- */
+
+/* Section head with a button on the right ("Add Notification"). */
+.wpfw-settings-head-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.wpfw-settings-head .wpfw-back {
+	display: inline-flex;
+	margin-bottom: 8px;
+}
+
+.wpfw-settings-body > .notice.inline {
+	margin: 0 0 16px;
+}
+
+.wpfw-settings-grid > .notice.inline {
+	margin: 0;
+}
+
+.wpfw-notifications-table .wpfw-notification-cell {
+	max-width: 320px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-col-notification-status {
+	width: 90px;
+}
+
+/* On / Off badge. */
+.wpfw-pill {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.wpfw-pill.is-on {
+	background: #e7f6ec;
+	color: #1e7e34;
+}
+
+.wpfw-pill.is-off {
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-muted);
+}
+
+/* Placeholder tag buttons under the message. */
+.wpfw-tags {
+	margin-top: 10px;
+	padding: 12px;
+	border: 1px solid var(--wpfw-border);
+	border-radius: 6px;
+	background: var(--wpfw-bg-soft);
+}
+
+.wpfw-tags-help {
+	margin: 0 0 8px;
+	color: var(--wpfw-muted);
+	font-size: 12px;
+}
+
+.wpfw-tags-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.wpfw-tag {
+	padding: 3px 8px;
+	border: 1px solid var(--wpfw-border);
+	border-radius: 4px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.wpfw-tag code {
+	padding: 0;
+	background: none;
+	font-size: 12px;
+	color: var(--wpfw-text);
+}
+
+.wpfw-tag:hover,
+.wpfw-tag:focus-visible {
+	border-color: var(--wpfw-primary);
+}
+
+.wpfw-tag:hover code,
+.wpfw-tag:focus-visible code {
+	color: var(--wpfw-primary);
+}
+
+.wpfw-settings-actions .wpfw-cancel-link {
+	margin-left: 12px;
+	vertical-align: middle;
+}
+
+/* "How passwords and secret keys are stored" box (admin/views/settings-secrets.php). */
+.wpfw-secrets-info {
+	border: 1px solid var(--wpfw-border);
+	border-radius: var(--wpfw-radius);
+	background: var(--wpfw-bg-soft);
+}
+
+.wpfw-secrets-info summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	color: var(--wpfw-text);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wpfw-secrets-info summary .dashicons {
+	color: var(--wpfw-primary);
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.wpfw-secrets-info summary:focus-visible {
+	outline: 2px solid var(--wpfw-primary);
+	outline-offset: -2px;
+}
+
+.wpfw-secrets-info-body {
+	padding: 0 16px 16px 42px;
+	color: var(--wpfw-muted);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.wpfw-secrets-info-body p,
+.wpfw-secrets-info-body ul {
+	margin: 0 0 10px;
+}
+
+.wpfw-secrets-info-body ul {
+	padding-left: 18px;
+	list-style: disc;
+}
+
+.wpfw-secrets-info-body h3 {
+	margin: 16px 0 6px;
+	color: var(--wpfw-text);
+	font-size: 13px;
+}
+
+.wpfw-secrets-status strong {
+	color: var(--wpfw-text);
+}
+
+.wpfw-secrets-code {
+	margin: 0 0 10px;
+	padding: 10px 12px;
+	overflow-x: auto;
+	border: 1px solid var(--wpfw-border);
+	border-radius: 6px;
+	background: #fff;
+}
+
+.wpfw-secrets-code code {
+	padding: 0;
+	background: none;
+	color: var(--wpfw-text);
+	user-select: all; /* One click selects the whole line for copying. */
+}
+
+.wpfw-secrets-alert {
+	display: flex;
+	gap: 6px;
+	color: var(--wpfw-danger);
+	font-weight: 600;
+}
+
+/* Saved secret that can't be decrypted any more (admin/views/settings.php). */
+.wpfw-setting-warning {
+	display: flex;
+	gap: 6px;
+	margin: 8px 0 0;
+	color: var(--wpfw-danger);
+	font-size: 13px;
+}
+
+.wpfw-setting-warning .dashicons {
+	flex: none;
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.wpfw-setting-clear {
+	display: inline-block;
+	margin-top: 8px;
+	color: var(--wpfw-muted);
+	font-size: 13px;
+}
+
+@media (max-width: 960px) {
+	.wpfw-settings-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wpfw-settings-nav {
+		position: static;
+	}
+}
+
+.wpfw-setting-row {
+	margin-bottom: 20px;
+}
+
+.wpfw-setting-row:last-child {
+	margin-bottom: 0;
+}
+
+.wpfw-setting-label {
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-setting-help {
+	margin: 6px 0 0;
+	color: var(--wpfw-muted);
+	font-size: 13px;
+}
+
+/* Help under a switch lines up with the label text, not the switch. */
+.wpfw-setting-toggle .wpfw-setting-help {
+	padding-left: 44px;
+}
+
+.wpfw-control-small {
+	max-width: 140px;
+}
+
+.wpfw-setting-row.is-danger input:checked + .wpfw-switch-slider {
+	background: var(--wpfw-danger);
+}
+
+.wpfw-settings-actions {
+	padding: 16px 24px;
+	border-top: 1px solid var(--wpfw-border);
+	background: var(--wpfw-bg-soft);
+	border-radius: 0 0 var(--wpfw-radius) var(--wpfw-radius);
+}
+
+/* ---------- Modal ---------- */
+
+body.wpfw-modal-open {
+	overflow: hidden;
+}
+
+.wpfw-modal[hidden] {
+	display: none;
+}
+
+.wpfw-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+
+.wpfw-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(17, 24, 39, 0.5);
+}
+
+.wpfw-modal-dialog {
+	position: relative;
+	width: 100%;
+	max-width: 560px;
+	max-height: calc(100vh - 32px);
+	overflow: auto;
+	background: #fff;
+	border-radius: 10px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.wpfw-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--wpfw-border);
+}
+
+.wpfw-modal-header h2 {
+	margin: 0;
+	font-size: 17px;
+}
+
+.wpfw-modal-close {
+	padding: 4px;
+	border: 0;
+	background: none;
+	color: var(--wpfw-muted);
+	cursor: pointer;
+}
+
+.wpfw-modal-close:hover {
+	color: var(--wpfw-text);
+}
+
+.wpfw-modal-body {
+	padding: 20px;
+}
+
+.wpfw-modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 14px 20px;
+	background: var(--wpfw-bg-soft);
+	border-top: 1px solid var(--wpfw-border);
+}
+
+.wpfw-modal-footer .button.is-busy {
+	opacity: 0.7;
+	cursor: wait;
+}
+
+/* ---------- Admin form fields ---------- */
+
+.wpfw-admin-field {
+	margin-bottom: 20px;
+}
+
+.wpfw-admin-label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-control {
+	width: 100%;
+	min-height: 38px;
+	padding: 6px 12px;
+	border: 1px solid #dadbdd;
+	border-radius: 6px;
+}
+
+.wpfw-control:focus {
+	border-color: var(--wpfw-primary);
+	box-shadow: 0 0 0 1px var(--wpfw-primary);
+}
+
+.has-error .wpfw-control {
+	border-color: var(--wpfw-danger);
+}
+
+.wpfw-field-error {
+	margin-top: 5px;
+	color: var(--wpfw-danger);
+	font-size: 13px;
+}
+
+.wpfw-field-error:empty {
+	display: none;
+}
+
+/* ---------- Toast ---------- */
+
+.wpfw-toast {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 100001;
+	max-width: 360px;
+	padding: 12px 16px;
+	border-radius: var(--wpfw-radius);
+	background: var(--wpfw-text);
+	color: #fff;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+	opacity: 0;
+	transform: translateY(10px);
+	transition: opacity 0.25s, transform 0.25s;
+}
+
+.wpfw-toast.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.wpfw-toast-success {
+	border-left: 4px solid var(--wpfw-success);
+}
+
+.wpfw-toast-error {
+	border-left: 4px solid var(--wpfw-danger);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 960px) {
+	.wpfw-col-shortcode,
+	.wpfw-col-date {
+		display: none;
+	}
+
+	.wpfw-row-actions {
+		visibility: visible;
+		flex-wrap: wrap;
+	}
+
+	.wpfw-search input[type="search"],
+	.wpfw-filters .wpfw-search input[type="search"] {
+		width: 100%;
+	}
+
+	.wpfw-filters .wpfw-search {
+		flex: 1 1 220px;
+	}
+}
+
+@media (max-width: 782px) {
+	.wpfw-header {
+		margin-left: -10px;
+		gap: 12px;
+		overflow-x: auto;
+	}
+}
+
+/* Color Picker answer on the single entry view: a small chip of the colour before its code. */
+.wpfw-color-chip {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 4px;
+	vertical-align: -2px;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 3px;
+}

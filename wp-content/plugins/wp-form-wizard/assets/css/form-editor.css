@@ -1,0 +1,1207 @@
+/* WP Form Wizard - form editor (uses variables from admin.css) */
+
+.wpfw-editor-wrap {
+	margin-top: 16px;
+}
+
+/* ---------- Top bar ---------- */
+
+.wpfw-editor-topbar {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+	padding: 10px 16px;
+	background: #fff;
+	border: 1px solid var(--wpfw-border);
+	border-radius: var(--wpfw-radius);
+}
+
+.wpfw-icon-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 6px;
+	color: var(--wpfw-muted);
+	text-decoration: none;
+}
+
+.wpfw-icon-link:hover {
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-primary);
+}
+
+.wpfw-editor-title {
+	flex: 1 1 220px;
+	min-width: 180px;
+}
+
+.wpfw-editor-wrap .wpfw-title-input {
+	width: 100%;
+	padding: 4px 8px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: transparent;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--wpfw-text);
+	box-shadow: none;
+}
+
+.wpfw-editor-wrap .wpfw-title-input:hover {
+	border-color: var(--wpfw-border);
+}
+
+.wpfw-editor-wrap .wpfw-title-input:focus {
+	border-color: var(--wpfw-primary);
+	background: #fff;
+	box-shadow: 0 0 0 1px var(--wpfw-primary);
+}
+
+.wpfw-editor-title.has-error .wpfw-title-input {
+	border-color: var(--wpfw-danger);
+}
+
+.wpfw-editor-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+#wpfw-save-form.has-changes::after {
+	content: "";
+	width: 7px;
+	height: 7px;
+	margin-left: 4px;
+	border-radius: 50%;
+	background: #ffd166;
+}
+
+#wpfw-save-form.is-busy {
+	opacity: 0.75;
+	cursor: wait;
+}
+
+/* ---------- Layout ---------- */
+
+.wpfw-sidebar-panel[hidden],
+.wpfw-admin-field[hidden] {
+	display: none;
+}
+
+.wpfw-editor-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 380px;
+	gap: 16px;
+	align-items: start;
+}
+
+/* ---------- Canvas ---------- */
+
+.wpfw-canvas-wrap {
+	padding: 24px;
+	background: #fff;
+	border: 1px solid var(--wpfw-border);
+	border-radius: var(--wpfw-radius);
+}
+
+.wpfw-canvas {
+	min-height: 160px;
+}
+
+/* Form Header preview above the fields (live copy of the sidebar's "Form Header"). */
+.wpfw-canvas-header {
+	margin-bottom: 12px;
+	padding: 14px 16px;
+	border: 1px dashed transparent;
+	border-radius: var(--wpfw-radius);
+	cursor: pointer;
+	transition: border-color 0.15s, background 0.15s;
+}
+
+.wpfw-canvas-header[hidden],
+.wpfw-canvas-header [hidden] {
+	display: none;
+}
+
+.wpfw-canvas-header:hover,
+.wpfw-canvas-header:focus {
+	outline: none;
+	border-color: #b3d4fe;
+	background: #fafcff;
+}
+
+.wpfw-canvas-heading {
+	margin: 0 0 6px;
+	font-size: 20px;
+	line-height: 1.3;
+	color: var(--wpfw-text);
+}
+
+.wpfw-canvas-content {
+	color: var(--wpfw-muted);
+	white-space: pre-line; /* Line breaks show like on the website. */
+}
+
+.wpfw-canvas-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 160px;
+	padding: 24px;
+	border: 2px dashed #d5dae1;
+	border-radius: var(--wpfw-radius);
+	color: var(--wpfw-muted);
+	text-align: center;
+}
+
+.wpfw-canvas-empty .dashicons {
+	width: 32px;
+	height: 32px;
+	font-size: 32px;
+	color: #c0c4cc;
+}
+
+/*
+ * Any element on the canvas: a field or a container. Every item always shows the same dashed box as a
+ * container (owner, 2026-12-14: "so the form looks symmetric"); hover and selection make it blue.
+ */
+.wpfw-canvas-item {
+	position: relative;
+	margin-bottom: 8px;
+	padding: 14px 16px;
+	border: 1px dashed #c9ced6;
+	border-radius: var(--wpfw-radius);
+	background: #fbfcfd;
+	cursor: move;
+	transition: border-color 0.15s, background 0.15s;
+}
+
+.wpfw-canvas-item:hover {
+	border-color: #b3d4fe;
+	background: #fafcff;
+}
+
+.wpfw-canvas-item:focus {
+	outline: none;
+	box-shadow: 0 0 0 2px var(--wpfw-primary);
+}
+
+.wpfw-canvas-item.is-selected {
+	border: 1px solid var(--wpfw-primary);
+	background: #f5f9ff;
+}
+
+.wpfw-canvas-item.has-error {
+	border: 1px solid var(--wpfw-danger);
+	background: #fff6f6;
+}
+
+/* ---------- Containers ---------- */
+
+.wpfw-canvas-container {
+	padding: 10px;
+	border: 1px dashed #c9ced6;
+	background: #fbfcfd;
+}
+
+.wpfw-container-head {
+	gap: 6px;
+	color: var(--wpfw-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.wpfw-columns {
+	display: grid;
+	grid-template-columns: repeat(var(--wpfw-cols, 1), minmax(0, 1fr));
+	gap: 10px;
+}
+
+.wpfw-column-fields {
+	height: 100%;
+	min-height: 72px;
+	box-sizing: border-box;
+	padding: 6px;
+	border: 1px dashed #d5dae1;
+	border-radius: 6px;
+	background: #fff;
+}
+
+/* A column with fields: the fields carry the dashed box, so the column itself shows none (no box in a box).
+   An empty column keeps its dashed "Drop fields here" area. */
+.wpfw-column-fields:has(> .wpfw-canvas-item) {
+	padding: 0;
+	border-color: transparent;
+	background: transparent;
+}
+
+/* :where() keeps this as weak as .wpfw-canvas-item, so the hover / selected / error colours above still win. */
+:where(.wpfw-column-fields) .wpfw-canvas-item {
+	padding: 14px 16px; /* Same as fields outside containers. */
+	margin-bottom: 8px;
+	border-color: #d5dae1;
+	background: #fff;
+}
+
+.wpfw-column-fields .wpfw-canvas-item:last-child {
+	margin-bottom: 0;
+}
+
+.wpfw-column-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 58px;
+	color: #a0a4ab;
+	font-size: 12px;
+	text-align: center;
+}
+
+/* Hide the "Drop fields here" text while something is being dropped into the column. */
+.wpfw-column-fields .wpfw-sort-placeholder ~ .wpfw-column-empty,
+.wpfw-column-fields .wpfw-column-empty:has(~ .wpfw-sort-placeholder) {
+	display: none;
+}
+
+.wpfw-col-icon {
+	flex: 0 0 auto;
+	color: var(--wpfw-muted);
+}
+
+/*
+ * Header row of a canvas item: label (or container name) on the left, action icons on the right.
+ * The icons are part of the layout, so they never cover the field preview below.
+ */
+.wpfw-item-head {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap; /* In a narrow column the icons move under the label instead of overlapping it. */
+	gap: 6px 12px;
+	min-height: 30px;
+	margin-bottom: 8px;
+}
+
+.wpfw-canvas-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: 600;
+	color: var(--wpfw-text);
+	overflow-wrap: anywhere;
+}
+
+.wpfw-canvas .wpfw-required {
+	color: var(--wpfw-danger);
+}
+
+.wpfw-preview-input {
+	display: block;
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid #dadbdd;
+	border-radius: 6px;
+	background: #fff;
+	pointer-events: none;
+	resize: none;
+}
+
+/* WordPress admin caps every <select> at 400px (forms.css: max-width: 25rem). The dropdown preview
+   must be as wide as the other fields, like on the real form. */
+.wpfw-canvas select.wpfw-preview-input {
+	max-width: none;
+}
+
+.wpfw-canvas .wpfw-preview-input:disabled {
+	color: var(--wpfw-text);
+	background: #fff;
+	border-color: #dadbdd;
+	box-shadow: none;
+}
+
+
+.wpfw-canvas-label.is-muted {
+	color: var(--wpfw-muted);
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+/* Previews of Dropdown / Radio / Checkboxes / File Upload / Custom HTML. */
+.wpfw-preview-choices {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.wpfw-preview-choices.is-inline {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+}
+
+.wpfw-preview-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--wpfw-text);
+}
+
+.wpfw-preview-choice input {
+	margin: 0;
+	pointer-events: none;
+}
+
+.wpfw-preview-file {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 14px;
+	border: 1px dashed #c9ced6;
+	border-radius: 6px;
+	color: var(--wpfw-muted);
+	background: var(--wpfw-bg-soft);
+}
+
+.wpfw-preview-html {
+	padding: 10px 12px;
+	border-left: 3px solid #c9ced6;
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-text);
+	white-space: pre-line;
+}
+
+.wpfw-preview-html.is-empty {
+	color: var(--wpfw-muted);
+	font-style: italic;
+}
+
+/* Advanced field previews. */
+.wpfw-preview-section-title {
+	margin: 0 0 4px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-preview-section-description {
+	margin: 0 0 8px;
+	color: var(--wpfw-muted);
+	white-space: pre-line;
+}
+
+.wpfw-preview-section-line {
+	border-top: 1px solid #dadbdd;
+}
+
+.wpfw-preview-code {
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: var(--wpfw-bg-soft);
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	color: var(--wpfw-text);
+	word-break: break-all;
+}
+
+.wpfw-preview-code.is-empty {
+	font-family: inherit;
+	font-style: italic;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-preview-agreement {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	color: var(--wpfw-text);
+}
+
+.wpfw-preview-agreement input {
+	flex: none;
+	margin: 2px 0 0;
+	pointer-events: none;
+}
+
+.wpfw-preview-stars {
+	color: #d4d7dd;
+	font-size: 24px;
+	letter-spacing: 2px;
+	line-height: 1;
+}
+
+.wpfw-preview-nps {
+	display: grid;
+	grid-template-columns: repeat(11, minmax(0, 1fr));
+	border: 1px solid #dadbdd;
+	border-radius: 6px;
+	overflow: hidden;
+	background: #fff;
+}
+
+.wpfw-preview-nps span {
+	padding: 7px 0;
+	text-align: center;
+	color: var(--wpfw-text);
+}
+
+.wpfw-preview-nps span + span {
+	border-left: 1px solid #dadbdd;
+}
+
+.wpfw-preview-nps-labels {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: 4px;
+	color: var(--wpfw-muted);
+	font-size: 12px;
+}
+
+.wpfw-preview-range {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.wpfw-preview-range input {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	pointer-events: none;
+}
+
+.wpfw-preview-range-value {
+	flex: none;
+	min-width: 40px;
+	padding: 3px 8px;
+	border: 1px solid #dadbdd;
+	border-radius: 6px;
+	background: #fff;
+	text-align: center;
+	color: var(--wpfw-text);
+}
+
+.wpfw-preview-color {
+	display: flex;
+	gap: 8px;
+}
+
+.wpfw-preview-swatch {
+	flex: none;
+	width: 38px;
+	border: 1px solid #dadbdd;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.wpfw-preview-hidden {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--wpfw-muted);
+	font-size: 12px;
+}
+
+.wpfw-preview-hidden code {
+	font-size: 12px;
+}
+
+.wpfw-canvas-help {
+	margin-top: 5px;
+	color: var(--wpfw-muted);
+	font-size: 12px;
+}
+
+/* Hidden until hover / selection, but they keep their space so nothing shifts. */
+.wpfw-canvas-actions {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 8px;
+	margin-left: auto;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+
+/* ">" so a field's buttons don't show when only its container is hovered (and vice versa). */
+.wpfw-canvas-item:hover > .wpfw-item-head > .wpfw-canvas-actions,
+.wpfw-canvas-item.is-selected > .wpfw-item-head > .wpfw-canvas-actions,
+.wpfw-canvas-item:focus > .wpfw-item-head > .wpfw-canvas-actions,
+.wpfw-canvas-actions:focus-within {
+	opacity: 1;
+}
+
+.wpfw-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 1px solid var(--wpfw-border);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--wpfw-muted);
+	cursor: pointer;
+}
+
+.wpfw-icon-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.wpfw-icon-btn:hover {
+	border-color: var(--wpfw-primary);
+	color: var(--wpfw-primary);
+}
+
+.wpfw-icon-btn.wpfw-icon-danger:hover {
+	border-color: var(--wpfw-danger);
+	color: var(--wpfw-danger);
+}
+
+.wpfw-sort-placeholder {
+	height: 64px;
+	margin-bottom: 8px;
+	border: 2px dashed var(--wpfw-primary);
+	border-radius: var(--wpfw-radius);
+	background: #f3f8ff;
+	visibility: visible !important;
+}
+
+/* A palette item while being dropped on the canvas or into a column. */
+.wpfw-sortable > .wpfw-palette-item {
+	width: 100%;
+	margin-bottom: 8px;
+}
+
+/* Submit Button item: looks like a field on the canvas, but it is not draggable; a click opens its popup. */
+.wpfw-canvas-item.wpfw-canvas-submit {
+	margin-top: 12px;
+	margin-bottom: 0;
+	cursor: pointer;
+}
+
+.wpfw-canvas-submit:hover > .wpfw-item-head > .wpfw-canvas-actions,
+.wpfw-canvas-submit.is-selected > .wpfw-item-head > .wpfw-canvas-actions,
+.wpfw-canvas-submit:focus > .wpfw-item-head > .wpfw-canvas-actions {
+	opacity: 1;
+}
+
+.wpfw-preview-submit {
+	display: inline-block;
+	padding: 10px 22px;
+	border-radius: 7px;
+	background: var(--wpfw-primary);
+	color: #fff;
+	font-weight: 500;
+}
+
+/* ---------- Sidebar ---------- */
+
+.wpfw-sidebar {
+	position: sticky;
+	top: 48px;
+	max-height: calc(100vh - 64px);
+	overflow-y: auto;
+	background: #fff;
+	border: 1px solid var(--wpfw-border);
+	border-radius: var(--wpfw-radius);
+}
+
+.wpfw-sidebar-panel {
+	padding: 16px;
+}
+
+/* ---------- Settings popup (gear icon on a canvas item) ---------- */
+
+/* Header and footer stay in place; only the body scrolls. */
+.wpfw-settings-modal .wpfw-modal-dialog {
+	display: flex;
+	flex-direction: column;
+	max-width: 620px;
+	overflow: hidden;
+	animation: wpfw-modal-in 0.18s ease-out;
+}
+
+/* Header: icon + field label + type badge. */
+.wpfw-settings-heading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.wpfw-settings-icon .dashicons {
+	color: var(--wpfw-primary);
+}
+
+.wpfw-settings-icon:empty {
+	display: none;
+}
+
+.wpfw-settings-modal .wpfw-modal-header h2 {
+	overflow: hidden;
+	color: var(--wpfw-text);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wpfw-settings-badge {
+	flex: 0 0 auto;
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: #e8f2ff;
+	color: var(--wpfw-primary);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.wpfw-settings-badge[hidden] {
+	display: none;
+}
+
+/* Tabs inside the popup body: General / Validation / Advanced. */
+.wpfw-settings-tabs {
+	position: sticky;
+	top: -20px; /* Stick to the top of the scrolling body (cancels its padding). */
+	z-index: 1;
+	display: flex;
+	gap: 4px;
+	margin: -20px -20px 18px;
+	padding: 0 20px;
+	background: #fff;
+	border-bottom: 1px solid var(--wpfw-border);
+}
+
+.wpfw-settings-tab {
+	position: relative;
+	margin-bottom: -1px;
+	padding: 12px 14px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--wpfw-muted);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wpfw-settings-tab:hover {
+	color: var(--wpfw-primary);
+}
+
+.wpfw-settings-tab.is-active {
+	color: var(--wpfw-primary);
+	border-bottom-color: var(--wpfw-primary);
+}
+
+.wpfw-settings-tab:focus-visible {
+	outline: 2px solid var(--wpfw-primary);
+	outline-offset: -2px;
+}
+
+/* Red dot on a tab that has an error after saving. */
+.wpfw-settings-tab.has-error::after {
+	content: "";
+	position: absolute;
+	top: 9px;
+	right: 4px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--wpfw-danger);
+}
+
+.wpfw-settings-alert {
+	margin-bottom: 16px;
+	padding: 10px 12px;
+	border-left: 3px solid var(--wpfw-danger);
+	border-radius: 4px;
+	background: #fff6f6;
+	color: var(--wpfw-danger);
+}
+
+.wpfw-settings-alert p {
+	margin: 0;
+}
+
+.wpfw-settings-alert p + p {
+	margin-top: 4px;
+}
+
+/* The alert sits above the tabs: let the tabs keep their normal top margin. */
+.wpfw-settings-alert + .wpfw-settings-tabs {
+	margin-top: 0;
+}
+
+#wpfw-field-settings input.wpfw-code {
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+}
+
+.wpfw-settings-modal .wpfw-modal-body {
+	flex: 1 1 auto;
+	overflow-y: auto;
+}
+
+/* Field settings (with tabs): fixed height, so switching tabs doesn't resize the popup.
+   Longer tabs scroll inside the body. Container settings keep their natural height. */
+.wpfw-settings-modal.has-tabs .wpfw-modal-dialog {
+	height: min(640px, calc(100vh - 32px));
+}
+
+.wpfw-settings-modal .wpfw-modal-footer {
+	justify-content: space-between;
+	align-items: center;
+}
+
+.wpfw-settings-modal .wpfw-modal-footer .wpfw-help {
+	margin: 0;
+}
+
+@keyframes wpfw-modal-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wpfw-settings-modal .wpfw-modal-dialog {
+		animation: none;
+	}
+}
+
+.wpfw-help {
+	margin: 4px 0 0;
+	color: var(--wpfw-muted);
+	font-size: 12px;
+}
+
+.wpfw-sidebar-panel > .wpfw-help {
+	margin: 0 0 12px;
+}
+
+/* Collapsible palette groups (Field Container / General Fields / Advanced Fields). */
+.wpfw-sidebar-panel-fields {
+	padding-bottom: 0;
+}
+
+.wpfw-palette-group {
+	margin: 0 -16px;
+	border-top: 1px solid var(--wpfw-border);
+}
+
+.wpfw-palette-group:last-child {
+	border-bottom: 1px solid var(--wpfw-border);
+}
+
+.wpfw-palette-group-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 12px 16px;
+	border: 0;
+	background: none;
+	color: var(--wpfw-primary);
+	font-size: 14px;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+
+.wpfw-palette-group-toggle:hover {
+	background: var(--wpfw-bg-soft);
+}
+
+.wpfw-palette-group-toggle:focus-visible {
+	outline: 2px solid var(--wpfw-primary);
+	outline-offset: -2px;
+}
+
+.wpfw-palette-group-toggle .dashicons {
+	transition: transform 0.2s;
+}
+
+.wpfw-palette-group.is-collapsed .wpfw-palette-group-toggle {
+	color: var(--wpfw-text);
+}
+
+.wpfw-palette-group.is-collapsed .wpfw-palette-group-toggle .dashicons {
+	transform: rotate(180deg);
+}
+
+.wpfw-palette {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	padding: 4px 16px 16px;
+}
+
+.wpfw-palette[hidden] {
+	display: none;
+}
+
+/* Form Header section: normal form fields instead of the 2-column grid of palette buttons. */
+.wpfw-palette.wpfw-header-settings {
+	display: block;
+	padding-top: 8px;
+}
+
+.wpfw-palette.wpfw-header-settings[hidden] {
+	display: none;
+}
+
+.wpfw-header-settings .wpfw-admin-field {
+	margin-bottom: 14px;
+}
+
+.wpfw-header-settings .wpfw-admin-field:last-child {
+	margin-bottom: 0;
+}
+
+.wpfw-header-settings .wpfw-help {
+	margin: 6px 0 0;
+}
+
+.wpfw-palette-empty {
+	grid-column: 1 / -1;
+	margin: 0;
+	color: var(--wpfw-muted);
+	font-size: 12px;
+}
+
+.wpfw-palette-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	font-size: 13px;
+	line-height: 1.3;
+	border: 1px solid var(--wpfw-border);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--wpfw-text);
+	text-align: left;
+	cursor: grab;
+	transition: border-color 0.15s, color 0.15s;
+}
+
+.wpfw-palette-item .dashicons {
+	color: var(--wpfw-muted);
+}
+
+.wpfw-palette-item:hover,
+.wpfw-palette-item:focus {
+	border-color: var(--wpfw-primary);
+	color: var(--wpfw-primary);
+	outline: none;
+}
+
+.wpfw-palette-item:hover .dashicons,
+.wpfw-palette-item:focus .dashicons,
+.wpfw-palette-item:hover .wpfw-col-icon,
+.wpfw-palette-item:focus .wpfw-col-icon {
+	color: var(--wpfw-primary);
+}
+
+/* Field types that are not built yet: greyed out with a "Soon" badge, like Fluent Forms' Pro fields. */
+.wpfw-palette-item.is-coming-soon,
+.wpfw-palette-item.is-coming-soon:hover {
+	position: relative;
+	border-color: var(--wpfw-border);
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-muted);
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+.wpfw-palette-item.is-coming-soon:hover .dashicons {
+	color: var(--wpfw-muted);
+}
+
+.wpfw-soon-badge {
+	position: absolute;
+	top: -7px;
+	right: 6px;
+	padding: 0 5px;
+	border-radius: 8px;
+	background: #e7e9ee;
+	color: #50575e;
+	font-size: 10px;
+	line-height: 15px;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+}
+
+.wpfw-palette-item.ui-draggable-dragging {
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.wpfw-settings-type {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 16px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--wpfw-border);
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-settings-type .dashicons {
+	color: var(--wpfw-primary);
+}
+
+.wpfw-settings-empty {
+	margin: 24px 0;
+	color: var(--wpfw-muted);
+	text-align: center;
+}
+
+#wpfw-field-settings .wpfw-admin-field {
+	margin-bottom: 16px;
+}
+
+#wpfw-field-settings textarea.wpfw-control {
+	min-height: 70px;
+}
+
+#wpfw-field-settings textarea.wpfw-code {
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* Options editor (Dropdown / Radio / Checkboxes). */
+.wpfw-option-head,
+.wpfw-option-row {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) 28px;
+	gap: 6px;
+	align-items: center;
+}
+
+.wpfw-option-head {
+	margin-bottom: 4px;
+	color: var(--wpfw-muted);
+	font-size: 11px;
+	text-transform: uppercase;
+}
+
+.wpfw-option-head span:first-child {
+	grid-column: 2;
+}
+
+.wpfw-options-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.wpfw-option-row {
+	background: #fff;
+}
+
+.wpfw-option-row .wpfw-control {
+	min-height: 32px;
+	padding: 4px 8px;
+}
+
+.wpfw-option-handle {
+	color: #a0a4ab;
+	cursor: grab;
+}
+
+.wpfw-option-row.ui-sortable-helper {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* "Add option" uses the shared .wpfw-btn style (admin.css); it only needs space above it. */
+#wpfw-field-settings .wpfw-add-option {
+	margin-top: 4px;
+}
+
+/* Conditional Logic (Advanced tab): switch, "Show this field if [any] of these conditions match:", rows. */
+.wpfw-cond-body {
+	margin-top: 14px;
+}
+
+.wpfw-cond-body[hidden] {
+	display: none;
+}
+
+.wpfw-cond-intro {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 10px;
+}
+
+/*
+ * Every box here (the any / all dropdown and each row's dropdowns and value box) has the same height as the other
+ * fields of the popup (.wpfw-control: 38px). WordPress' own <select> styles (line-height, padding) would otherwise
+ * make the dropdowns taller than the text box.
+ */
+#wpfw-field-settings .wpfw-cond-body .wpfw-control {
+	box-sizing: border-box;
+	height: 38px;
+	min-height: 38px;
+	margin: 0;
+	padding: 0 12px;
+	line-height: normal;
+	vertical-align: middle;
+}
+
+#wpfw-field-settings .wpfw-cond-body select.wpfw-control {
+	padding-right: 28px; /* Room for the arrow. */
+}
+
+#wpfw-field-settings .wpfw-cond-intro .wpfw-cond-match {
+	width: auto;
+}
+
+.wpfw-cond-rules {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.wpfw-cond-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) 28px;
+	gap: 6px;
+	align-items: center;
+}
+
+#wpfw-field-settings .wpfw-cond-row .wpfw-control {
+	width: 100%;
+}
+
+/* No value for "is empty" / "is not empty": keep the column so the rows line up. */
+.wpfw-cond-value[hidden] {
+	display: block;
+	visibility: hidden;
+}
+
+#wpfw-field-settings .wpfw-add-condition {
+	margin-top: 4px;
+}
+
+/* Small icon after the label on the canvas: this field has conditional logic. */
+.wpfw-cond-badge.dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	color: var(--wpfw-muted);
+	vertical-align: -3px;
+}
+
+/* ---------- "Submit Button" popup (form settings) ---------- */
+
+.wpfw-section-title {
+	margin: 0 0 14px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--wpfw-border);
+	font-size: 15px;
+}
+
+.wpfw-admin-field + .wpfw-section-title {
+	margin-top: 24px;
+}
+
+.wpfw-choice-group {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.wpfw-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 2px solid var(--wpfw-border);
+	border-radius: var(--wpfw-radius);
+	cursor: pointer;
+}
+
+.wpfw-choice input {
+	margin-top: 2px;
+}
+
+.wpfw-choice strong,
+.wpfw-choice small {
+	display: block;
+}
+
+.wpfw-choice small {
+	margin-top: 2px;
+	color: var(--wpfw-muted);
+}
+
+.wpfw-choice:has(input:checked) {
+	border-color: var(--wpfw-primary);
+	background: #f3f8ff;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1100px) {
+	.wpfw-editor-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.wpfw-sidebar {
+		position: static;
+		max-height: none;
+		order: -1;
+	}
+
+	.wpfw-editor-actions {
+		margin-left: 0;
+	}
+}
+
+@media (max-width: 600px) {
+	.wpfw-choice-group {
+		grid-template-columns: 1fr;
+	}
+
+	.wpfw-editor-actions .wpfw-shortcode {
+		display: none;
+	}
+}
+
+/*
+ * Visual editor in the field settings popup (e.g. Terms & Conditions text). The popup sits at z-index 100000,
+ * so TinyMCE's small toolbars and menus are lifted above it. WordPress' link dialog (100100+) is already above.
+ */
+body.wpfw-modal-open .mce-floatpanel,
+body.wpfw-modal-open .mce-inline-toolbar-grp,
+body.wpfw-modal-open .mce-tooltip {
+	z-index: 100050 !important;
+}
+
+.wpfw-modal .wp-editor-wrap {
+	margin: 0;
+}
+
+.wpfw-modal .wp-editor-container {
+	border-color: #dadbdd;
+}
