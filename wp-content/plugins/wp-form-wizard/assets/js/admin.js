@@ -321,4 +321,33 @@
 		el.setSelectionRange(start + tag.length, start + tag.length);
 		$target.trigger('input');
 	});
+
+	/*
+	 * Setting type "code" (Form Settings > Custom CSS/JS): WordPress' own code editor (CodeMirror, bundled with
+	 * WordPress; settings from wpfw_custom_code_editor_assets()). Without them (syntax highlighting switched off
+	 * in the user's profile) the plain text box stays. The textarea is still what the form sends.
+	 * Started on DOM ready: the editor's scripts may be printed after this file.
+	 */
+	$(function () {
+		var editors = window.wpfwCodeEditors;
+		if (!editors || !window.wp || !window.wp.codeEditor) {
+			return;
+		}
+
+		$('textarea[data-wpfw-code]').each(function () {
+			var settings = editors[$(this).attr('data-wpfw-code')];
+			if (!settings) {
+				return;
+			}
+
+			settings = $.extend(true, {}, settings);
+			settings.codemirror = $.extend({}, settings.codemirror, { readOnly: this.readOnly }); // Read-only for users without unfiltered_html.
+
+			var instance = window.wp.codeEditor.initialize(this, settings);
+			$(instance.codemirror.getWrapperElement()).toggleClass('is-readonly', this.readOnly);
+			instance.codemirror.on('change', function (cm) {
+				cm.save(); // Keep the textarea up to date.
+			});
+		});
+	});
 })(jQuery);

@@ -18,7 +18,9 @@ Redirects plugins -
 
 ==============  SEO Plugin ======================
 
-edit robots.txt, .htaccess file, redirections
-llms.txt, llms-full.txt, entitymap.json, entitymap.html,
-sitemap.xml, sitemap.html
-breadcrumbs
+edit robots.txt, .htaccess file, redirections, llms.txt, llms-full.txt, entitymap.json, entitymap.html, sitemap.xml, sitemap.html, breadcrumbs
+
+SEO plugin sections : this plugin will contain several section i want 
+Crawling section - it should contain 
+
+

@@ -17,6 +17,8 @@
  *     These settings were in the editor's Submit Button popup until 2026-12-14.
  *   - Email Notifications: a list of notifications with its own screens (admin/form-notifications.php).
  *     A section with a 'render' callback prints its own content: function ( $form, $section ).
+ *   - Custom CSS/JS: code printed with the form on the website (includes/frontend.php), like Fluent Forms.
+ *     Only users with "unfiltered_html" can change it (setting type "code", admin/settings.php).
  *   - Integrations: "Coming soon" placeholder in the menu (no settings yet).
  *     A section with 'coming_soon' => true shows a placeholder instead of a form.
  *
@@ -55,6 +57,10 @@ function wpfw_form_settings_groups() {
 			'integrations'  => array(
 				'title' => __( 'Integrations', 'wp-form-wizard' ),
 				'icon'  => 'dashicons-admin-plugins',
+			),
+			'custom_code'   => array(
+				'title' => __( 'Custom CSS/JS', 'wp-form-wizard' ),
+				'icon'  => 'dashicons-editor-code',
 			),
 		)
 	);
@@ -165,6 +171,8 @@ function wpfw_form_settings_sections( $form ) {
 				'render'      => 'wpfw_render_notifications_section',
 				'fields'      => array(),
 			),
+			// Code printed with this form on the website (owner, 2026-12-21, like Fluent Forms > Custom CSS/JS).
+			'custom_css_js'       => wpfw_custom_code_section( $form ),
 			// Placeholder (owner, 2026-12-14: "create the screen with dummy data"). No settings yet.
 			'integrations'        => array(
 				'group'       => 'integrations',
@@ -177,6 +185,93 @@ function wpfw_form_settings_sections( $form ) {
 		$form
 	);
 }
+
+/**
+ * Form Settings > Custom CSS/JS: CSS and JavaScript for this form only, printed with the form on the website.
+ *
+ * @param object $form Form row.
+ * @return array Section definition.
+ */
+function wpfw_custom_code_section( $form ) {
+	$form_id  = absint( $form->id );
+	$selector = '#wpfw-form-' . $form_id;
+
+	$section = array(
+		'group'       => 'custom_code',
+		'title'       => __( 'Custom CSS/JS', 'wp-form-wizard' ),
+		'description' => __( 'Add your own CSS and JavaScript to this form. They are added to every page that shows the form, and only there.', 'wp-form-wizard' ),
+		'fields'      => array(
+			'custom_css' => array(
+				'type'        => 'code',
+				'language'    => 'css',
+				'label'       => __( 'Custom CSS', 'wp-form-wizard' ),
+				'help'        => sprintf(
+					/* translators: 1: CSS selector of this form, e.g. #wpfw-form-11, 2: the {form_id} tag */
+					__( 'Start your selectors with %1$s to change only this form. %2$s is replaced with the form ID, so the CSS still works on a copy of the form.', 'wp-form-wizard' ),
+					$selector,
+					'{form_id}'
+				),
+				'rows'        => 12,
+				'max_length'  => 50000,
+				'placeholder' => "#wpfw-form-{form_id} .wpfw-submit {\n\tbackground: #1a7efb;\n}",
+			),
+			'custom_js'  => array(
+				'type'        => 'code',
+				'language'    => 'js',
+				'label'       => __( 'Custom JavaScript', 'wp-form-wizard' ),
+				'help'        => __( 'Runs once the form is ready on the page. You can use "form" (the form element) and "formId". To run code after a submission, listen to the "wpfw:success" event of the form ("wpfw:error" when it failed); event.detail holds the server\'s answer, such as entry_id. Plain JavaScript: jQuery is only there if your theme loads it. Code with errors can break the form, so test it on the preview first.', 'wp-form-wizard' ),
+				'rows'        => 14,
+				'max_length'  => 50000,
+				'placeholder' => "// form = the <form> element, formId = " . $form_id . "\nform.addEventListener('wpfw:success', function (event) {\n\t// After a successful submission. event.detail.entry_id = the new entry.\n});",
+			),
+		),
+	);
+
+	if ( ! current_user_can( 'unfiltered_html' ) ) {
+		$section['note'] = __( 'Only users who may add unfiltered HTML (administrators) can change this code. You can read it, but your changes are not saved.', 'wp-form-wizard' );
+	}
+
+	return $section;
+}
+
+/**
+ * Form Settings > Custom CSS/JS: load WordPress' own code editor (CodeMirror with CSS / JavaScript highlighting
+ * and hints, bundled with WordPress) and pass its settings to admin.js as window.wpfwCodeEditors = { css, js }.
+ * Nothing is loaded when the user switched syntax highlighting off in their profile: the plain boxes stay.
+ */
+function wpfw_custom_code_editor_assets() {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only decides which scripts to load.
+	$page    = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+	$action  = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+	$section = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '';
+	// phpcs:enable
+
+	if ( 'wpfw-forms' !== $page || 'settings' !== $action || 'custom_css_js' !== $section ) {
+		return;
+	}
+
+	$editors = array();
+	foreach ( array( 'css' => 'text/css', 'js' => 'text/javascript' ) as $language => $type ) {
+		$settings = wp_enqueue_code_editor(
+			array(
+				'type'       => $type,
+				'codemirror' => array(
+					'indentUnit'     => 4,
+					'tabSize'        => 4,
+					'indentWithTabs' => true,
+					'lineWrapping'   => false,
+				),
+			)
+		);
+		if ( false === $settings ) {
+			return; // Syntax highlighting is off for this user.
+		}
+		$editors[ $language ] = $settings;
+	}
+
+	wp_add_inline_script( 'wpfw-admin', 'window.wpfwCodeEditors = ' . wp_json_encode( $editors ) . ';', 'before' );
+}
+add_action( 'admin_enqueue_scripts', 'wpfw_custom_code_editor_assets', 20 ); // After wpfw-admin is enqueued.
 
 /**
  * Confirmation checks: each type needs its own setting. Settings of the other types are not checked.

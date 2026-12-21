@@ -84,7 +84,14 @@ foreach ( $args['fields'] as $key => $def ) :
 				<?php endif; ?>
 			</div>
 
-			<?php if ( 'textarea' === $def['type'] ) : ?>
+			<?php if ( 'code' === $def['type'] ) : ?>
+				<?php
+				// Custom CSS / JavaScript. Read-only for users who may not post unfiltered HTML (see the sanitizer).
+				$readonly = ! current_user_can( 'unfiltered_html' );
+				?>
+				<textarea id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" class="wpfw-control wpfw-code-input" data-wpfw-code="<?php echo esc_attr( isset( $def['language'] ) ? $def['language'] : 'css' ); ?>" rows="<?php echo absint( ! empty( $def['rows'] ) ? $def['rows'] : 12 ); ?>" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="<?php echo esc_attr( isset( $def['placeholder'] ) ? $def['placeholder'] : '' ); ?>"<?php echo $readonly ? ' readonly' : ''; ?><?php echo $described; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>><?php echo esc_textarea( $value ); ?></textarea>
+
+			<?php elseif ( 'textarea' === $def['type'] ) : ?>
 				<textarea id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" class="wpfw-control" rows="<?php echo absint( ! empty( $def['rows'] ) ? $def['rows'] : 3 ); ?>"<?php echo $described; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>><?php echo esc_textarea( $value ); ?></textarea>
 
 			<?php elseif ( 'radio' === $def['type'] ) : ?>
@@ -173,6 +180,14 @@ foreach ( $args['fields'] as $key => $def ) :
 
 		<?php if ( ! empty( $def['help'] ) ) : ?>
 			<p class="wpfw-setting-help" id="<?php echo esc_attr( $help_id ); ?>"><?php echo esc_html( $def['help'] ); ?></p>
+		<?php endif; ?>
+
+		<?php if ( 'code' === $def['type'] && ! empty( $def['placeholder'] ) ) : ?>
+			<!-- The code editor doesn't show the box's placeholder, so the example is also here. -->
+			<details class="wpfw-code-example">
+				<summary><?php esc_html_e( 'Example', 'wp-form-wizard' ); ?></summary>
+				<pre><code><?php echo esc_html( $def['placeholder'] ); ?></code></pre>
+			</details>
 		<?php endif; ?>
 
 		<?php if ( ! empty( $def['tags'] ) && is_array( $def['tags'] ) ) : ?>

@@ -54,6 +54,12 @@ Containers are allowed at the top level only.
   `match` is `any` | `all`; `operator` is one of `wpfw_condition_operators()` (`=`, `!=`, `>`, `<`, `>=`, `<=`,
   `contains`, `not_contains`, `starts_with`, `ends_with`, `empty`, `not_empty`); `field` is another field's `name`.
   Kept when switched off (`enabled: false`) so the rules aren't lost.
+- **Form Step** (multi-step forms; `type: "form_step"`, top level only, never in a column, no `name`):
+  `{ "type": "form_step", "step_title": "Your details", "step_next_text": "Next", "step_prev_text": "Previous",
+  "step_progress": "bar", "step_first_title": "Contact" }`. It starts a new step: the elements before the first one
+  are step 1. `step_progress` (`bar` | `titles` | `none`, default `bar`) and `step_first_title` are form-wide and
+  stored on the **first** Form Step only (`wpfw_keep_first_only_settings()`). Not an input field: left out of
+  `wpfw_get_input_fields()`, entries and emails.
 - **`name`** is unique within a form and matches `^[A-Za-z_][A-Za-z0-9_]{0,63}$`. It is the key used in the entry tables.
 - **Built-in type rules** (e.g. `email`, `url`, `numeric`, `phone`) come from `wpfw_field_types()` at validation time.
   They are not stored in the JSON.
@@ -66,7 +72,8 @@ Read fields with `wpfw_get_form_fields( $form )` (the layout with containers) or
 { "form_heading": "Contact Us", "form_content": "We reply within one working day.",
   "submit_text": "Submit", "submit_class": "btn btn-primary", "confirmation_type": "message",
   "confirmation_message": "<strong>Thank you!</strong> ...", "after_submit": "reset_form", "redirect_page": 0,
-  "redirect_url": "", "redirect_query": 0, "redirect_query_string": "", "redirect_message": "" }
+  "redirect_url": "", "redirect_query": 0, "redirect_query_string": "", "redirect_message": "",
+  "custom_css": "#wpfw-form-{form_id} .wpfw-submit { ... }", "custom_js": "form.addEventListener(...)" }
 ```
 Confirmation keys (Form Settings > Confirmation Settings, used by `includes/confirmation.php`):
 `confirmation_type` message (Same Page) | page (To a Page) | redirect (To a Custom URL); `confirmation_message` and
@@ -74,6 +81,8 @@ Confirmation keys (Form Settings > Confirmation Settings, used by `includes/conf
 `after_submit` hide_form | reset_form; `redirect_page` a page ID; `redirect_query_string` e.g.
 `name={field:full_name}&email={field:email}`. Defaults: `wpfw_default_form_settings()`.
 `form_heading` and `form_content` are the optional text above the form (editor sidebar > Form Header).
+`custom_css` / `custom_js` (Form Settings > Custom CSS/JS) are stored as typed; `{form_id}` in the CSS is replaced
+when printed. Only users with `unfiltered_html` can change them.
 Both are plain text; line breaks in `form_content` are kept.
 Read with `wpfw_get_form_settings( $form )`, which fills in defaults from `wpfw_default_form_settings()`.
 

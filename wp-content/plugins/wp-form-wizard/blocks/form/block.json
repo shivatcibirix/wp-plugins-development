@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-form-wizard/form",
+	"title": "WP Form Wizard",
+	"category": "widgets",
+	"icon": "feedback",
+	"description": "Insert one of your forms. Pick it from the list instead of copying a shortcode.",
+	"keywords": [ "form", "contact", "shortcode", "enquiry" ],
+	"textdomain": "wp-form-wizard",
+	"attributes": {
+		"formId": {
+			"type": "integer",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"customClassName": true,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"formId": 0
+		}
+	},
+	"editorScript": "wpfw-block-editor",
+	"editorStyle": "wpfw-public"
+}

@@ -16,6 +16,7 @@ require_once WPFW_PATH . 'admin/form-editor.php';
 require_once WPFW_PATH . 'admin/entries.php';
 require_once WPFW_PATH . 'admin/entries-export.php';
 require_once WPFW_PATH . 'admin/settings.php';
+require_once WPFW_PATH . 'admin/test-email.php'; // Global Settings > SMTP: "Send Test Email".
 require_once WPFW_PATH . 'admin/form-settings.php'; // Uses the settings screen helpers above.
 require_once WPFW_PATH . 'admin/form-notifications.php';
 

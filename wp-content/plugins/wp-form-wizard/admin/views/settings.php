@@ -12,6 +12,7 @@
  *   $args['values']       Current values (or the values typed in a failed save).
  *   $args['errors']       Errors from a failed save, keyed by setting key.
  *   $args['notice']       array( 'type' => success|error, 'message' => ... ) or null.
+ *   $args['test_email']   SMTP section only: data of the "Send Test Email" box (admin/test-email.php), else null.
  *
  * Menu links load the page again (?section=...). assets/js/admin.js opens and closes the menu groups
  * and shows/hides settings with "show_if"; without JavaScript everything stays visible.
@@ -96,7 +97,21 @@ wpfw_admin_view( 'header' );
 						<?php esc_html_e( 'Save Settings', 'wp-form-wizard' ); ?>
 					</button>
 				</div>
+
+				<?php
+				// SMTP: "Send Test Email" box. Its inputs belong to the separate form below (form="wpfw-test-email-form").
+				if ( ! empty( $args['test_email'] ) ) {
+					wpfw_admin_view( 'settings-test-email', $args['test_email'] );
+				}
+				?>
 			</form>
+
+			<?php if ( ! empty( $args['test_email'] ) ) : ?>
+				<form id="wpfw-test-email-form" method="post" action="<?php echo esc_url( wpfw_settings_url( 'smtp' ) ); ?>" novalidate>
+					<?php wp_nonce_field( 'wpfw_send_test_email' ); ?>
+					<input type="hidden" name="wpfw_send_test_email" value="1">
+				</form>
+			<?php endif; ?>
 		<?php endif; ?>
 
 	</div>

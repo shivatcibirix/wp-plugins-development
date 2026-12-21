@@ -73,6 +73,7 @@ function wpfw_form_editor_data( $form ) {
 			'multiple'   => wpfw_is_multiple_type( $key ),
 			'required'   => ! empty( $type['rules']['required'] ), // Always required (GDPR Agreement).
 			'agreement'  => wpfw_is_agreement_type( $key ), // One "I agree" checkbox (value "accepted").
+			'topLevel'   => wpfw_is_top_level_type( $key ), // Only directly on the form, not in a column (Form Step).
 			'settings'   => (object) wpfw_field_type_setting_groups( $type ), // tab => setting keys.
 			'defaults'   => ! empty( $type['defaults'] ) ? $type['defaults'] : new stdClass(),
 		);
@@ -131,6 +132,12 @@ function wpfw_form_editor_data( $form ) {
 				'noHookName'             => __( 'No hook name entered yet.', 'wp-form-wizard' ),
 				'pickColour'             => __( 'Pick a colour', 'wp-form-wizard' ),
 				'dropHere'               => __( 'Drop fields here', 'wp-form-wizard' ),
+				/* translators: %d: step number */
+				'stepN'                  => __( 'Step %d', 'wp-form-wizard' ),
+				'stepNext'               => __( 'Next', 'wp-form-wizard' ),
+				'stepPrev'               => __( 'Previous', 'wp-form-wizard' ),
+				'stepStartsHere'         => __( 'A new step starts here', 'wp-form-wizard' ),
+				'stepWebsiteSoon'        => __( 'Steps are saved, but the website still shows this form as one page until multi-step forms are finished.', 'wp-form-wizard' ),
 				'confirmDeleteContainer' => __( 'Remove this container and all fields inside it?', 'wp-form-wizard' ),
 				'save'               => __( 'Save Form', 'wp-form-wizard' ),
 				'saving'             => __( 'Saving...', 'wp-form-wizard' ),

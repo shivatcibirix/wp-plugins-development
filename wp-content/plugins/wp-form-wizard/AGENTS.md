@@ -100,20 +100,25 @@ includes/                 Loaded on front end and admin
   notifications.php       Email notifications: storage (wpfw_form_meta), tags, sending via wp_mail (+ SMTP)
   confirmation.php        After a submission: message (tags, safe HTML), Hide / Reset Form, redirect + query string
   frontend.php            Shortcode [wp_form_wizard id="X"], rendering, preview (/?wpfw_preview=X)
+  block.php               Block editor block "WP Form Wizard" (blocks/form/block.json + assets/js/block.js): dynamic,
+                          renders through the shortcode
   ajax.php                Front-end submit handler (wp_ajax(_nopriv)_wpfw_submit)
 admin/                    Admin only
   admin.php               Menu, assets, shared admin helpers, URL helpers
   forms.php               All Forms screen + its AJAX actions
   form-editor.php         Form editor data, palette, save AJAX
-  form-settings.php       A form's Form Settings screen: sections (Confirmation, Email Notifications, placeholder), save
+  form-settings.php       A form's Form Settings screen: sections (Confirmation, Email Notifications, Custom CSS/JS,
+                          placeholder), save
   form-notifications.php  Form Settings > Email Notifications: list, editor, actions
   entries.php             Entries list + single entry, actions, bulk actions, notices
   entries-export.php      CSV export
   settings.php            Global Settings screen: setting definitions, validation, save
                           (views/settings-secrets.php: "How passwords and secret keys are stored" box)
+  test-email.php          Global Settings > SMTP: "Send a Test Email" box (views/settings-test-email.php)
   views/                  Screen templates (plain PHP/HTML). settings-nav / settings-section-head / settings-fields
                           are shared by Global Settings and Form Settings
-assets/css, assets/js     admin.css/admin.js (all screens), form-editor.*, public.*
+assets/css, assets/js     admin.css/admin.js (all screens), form-editor.*, public.*, block.js (block editor, no build step)
+blocks/form/block.json    Block definition (name, attribute formId, editor script / style handles)
 public/templates/         Front-end form template (themes can override in /wp-form-wizard/)
 tools/seed-entries.php    CLI only: adds demo entries for testing
 docs/                     Notes for developers / AI agents (not needed at runtime)
@@ -129,6 +134,8 @@ docs/                     Notes for developers / AI agents (not needed at runtim
   5. A choice-like type (fixed list of allowed values)? Add it to `wpfw_field_choice_labels()` and use the `in` rule.
   6. If it was listed in `wpfw_coming_soon_field_types()` (greyed out "Soon" in the palette), remove it there.
   - Password values are never saved: `wpfw_mask_password_values()` masks them before the entry is stored.
+  - `'top_level' => true` keeps a type out of container columns (Form Step); a control with `'first_only' => true`
+    is shown and kept only on the first element of its type (Form Step's progress setting).
   - Conditional Logic is added to its Advanced tab automatically; it works if the field's HTML is printed through
     `wpfw_render_field()` and its inputs are named `wpfw[name]` / `wpfw[name][]`.
 - **Conditional logic rules** exist twice: `includes/conditions.php` (decides on submit) and `assets/js/public.js`

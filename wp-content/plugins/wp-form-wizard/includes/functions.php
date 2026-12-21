@@ -124,6 +124,9 @@ function wpfw_default_form_settings() {
 		'redirect_query'        => 0, // 1 = add redirect_query_string to the redirect address.
 		'redirect_query_string' => '', // e.g. name={field:full_name}&email={field:email}
 		'redirect_message'      => '', // HTML shown while redirecting.
+		// Form Settings > Custom CSS/JS (printed with the form on the website; includes/frontend.php).
+		'custom_css'            => '', // {form_id} is replaced with the form ID.
+		'custom_js'             => '', // Runs when the form is ready: variables form, formId.
 	);
 }
 

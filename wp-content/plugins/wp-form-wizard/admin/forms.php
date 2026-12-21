@@ -182,6 +182,9 @@ function wpfw_handle_new_form() {
 		wp_die( esc_html__( 'Could not create the form. Please try again.', 'wp-form-wizard' ), '', array( 'response' => 500 ) );
 	}
 
+	// A new form emails the site admin about every entry without any setup (includes/notifications.php).
+	wpfw_add_default_notification( $form_id );
+
 	wp_safe_redirect( wpfw_form_edit_url( $form_id ) );
 	exit;
 }

@@ -399,6 +399,59 @@
 	border-top: 1px solid #dadbdd;
 }
 
+/* Form Step (multi-step forms): the end of one step (its buttons) and the start of the next. */
+.wpfw-preview-step-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.wpfw-preview-step-btn {
+	display: inline-block;
+	padding: 6px 14px;
+	border: 1px solid var(--wpfw-primary);
+	border-radius: 6px;
+	background: var(--wpfw-primary);
+	color: #fff;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.wpfw-preview-step-btn.is-secondary {
+	background: #fff;
+	color: var(--wpfw-primary);
+}
+
+.wpfw-preview-step-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 12px;
+	padding-top: 8px;
+	border-top: 2px dashed var(--wpfw-primary);
+}
+
+.wpfw-preview-step-title {
+	font-weight: 600;
+	color: var(--wpfw-primary);
+}
+
+.wpfw-preview-step-hint {
+	color: var(--wpfw-muted);
+	font-size: 12px;
+}
+
+/* "Step 1" label at the top of the canvas when the form has Form Steps (not draggable). */
+.wpfw-canvas-step-start {
+	margin: 0 0 10px;
+	padding-bottom: 8px;
+	border-bottom: 2px dashed var(--wpfw-primary);
+	color: var(--wpfw-primary);
+	font-weight: 600;
+}
+
 .wpfw-preview-code {
 	padding: 8px 12px;
 	border-radius: 6px;
@@ -730,6 +783,20 @@
 
 .wpfw-settings-alert p {
 	margin: 0;
+}
+
+/* Information line at the top of a field's settings popup (e.g. Form Step: "the website still shows one page"). */
+.wpfw-settings-note {
+	margin: 0 0 16px;
+	padding: 10px 12px;
+	border-left: 3px solid var(--wpfw-primary);
+	border-radius: 4px;
+	background: #f0f6ff;
+	color: var(--wpfw-text);
+}
+
+.wpfw-settings-note + .wpfw-settings-tabs {
+	margin-top: 0;
 }
 
 .wpfw-settings-alert p + p {

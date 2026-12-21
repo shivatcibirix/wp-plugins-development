@@ -46,6 +46,10 @@
  *   editor   (required, max_length, rows) WordPress' visual editor (wp_editor()). Saved with wp_kses_post().
  *   page                                A published page (dropdown). Saved as the page ID; 0 = none, also when
  *                                       the page no longer exists (check it in the section's 'validate').
+ *   code     (language => css | js, max_length, rows, placeholder) Custom CSS / JavaScript, stored as typed.
+ *                                       Shown in WordPress' code editor where it is loaded (wp_enqueue_code_editor()).
+ *                                       Only users with the "unfiltered_html" capability may change it (others see it
+ *                                       read-only and the saved value is kept). <style> / <script> tags are refused.
  *
  * Extra keys for any setting:
  *   width    full (default) | half | third: share of the row. Settings next to each other in the list sit side
@@ -646,6 +650,26 @@ function wpfw_sanitize_setting_fields( $fields, $raw, $clear = array(), $stored 
 				$clean[ $key ] = $value;
 				break;
 
+			case 'code':
+				// Custom CSS / JavaScript is printed on the website as code, so only users who may post unfiltered
+				// HTML (administrators on a normal site) can change it, like WordPress' Custom HTML block and Fluent
+				// Forms. Anyone else keeps the saved value, whatever was sent.
+				if ( ! current_user_can( 'unfiltered_html' ) ) {
+					$clean[ $key ] = isset( $stored[ $key ] ) ? (string) $stored[ $key ] : '';
+					break;
+				}
+				$value = rtrim( str_replace( "\r\n", "\n", $value ) );
+				if ( ! empty( $def['max_length'] ) && mb_strlen( $value ) > (int) $def['max_length'] ) {
+					/* translators: 1: setting name, 2: maximum characters */
+					$errors[ $key ] = sprintf( __( '%1$s must not exceed %2$d characters.', 'wp-form-wizard' ), $label, (int) $def['max_length'] );
+				} elseif ( ! wpfw_is_safe_custom_code( $value, isset( $def['language'] ) ? $def['language'] : 'css' ) ) {
+					$errors[ $key ] = 'js' === ( isset( $def['language'] ) ? $def['language'] : 'css' )
+						? __( 'Leave out the <script> tags (and HTML comments): enter only the JavaScript code.', 'wp-form-wizard' )
+						: __( 'Leave out the <style> tags and any other HTML: enter only the CSS code.', 'wp-form-wizard' );
+				}
+				$clean[ $key ] = $value;
+				break;
+
 			case 'page':
 				// Not an error when the page is gone: the setting may be hidden (another option chosen).
 				$page_id       = absint( $value );
@@ -922,6 +946,18 @@ function wpfw_render_settings_page() {
 		);
 	}
 
+	// SMTP section: "Send Test Email" box and the result of the last test (admin/test-email.php). The result is
+	// shown inside the box (the redirect jumps there), not at the top of the page.
+	$test_email = null;
+	if ( 'smtp' === $current ) {
+		$result     = 'test_email' === $key ? wpfw_get_test_email_result() : null;
+		$user       = wp_get_current_user();
+		$test_email = array(
+			'to'     => $result ? $result['to'] : (string) $user->user_email,
+			'result' => $result,
+		);
+	}
+
 	wpfw_admin_view(
 		'settings',
 		array(
@@ -931,6 +967,7 @@ function wpfw_render_settings_page() {
 			'values'      => $values,
 			'errors'      => $errors,
 			'notice'      => $notice,
+			'test_email'  => $test_email,
 		)
 	);
 }

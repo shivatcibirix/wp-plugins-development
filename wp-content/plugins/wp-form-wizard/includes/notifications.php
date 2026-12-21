@@ -146,6 +146,53 @@ function wpfw_delete_form_notification( $form_id, $notification_id ) {
 }
 
 /**
+ * Give a new form its "Admin Notification" (like Fluent Forms), so a new form emails the site admin
+ * without any setup. Called by "Add New Form" (wpfw_handle_new_form() in admin/forms.php) only: duplicated
+ * forms copy the original's notifications instead, and forms made by code get none unless they call this.
+ *
+ * Unlike Fluent Forms (which adds it switched off), it starts switched on: the owner wants new forms to email
+ * without setup. Switch it off or delete it on Form Settings > Email Notifications.
+ *
+ * @param int $form_id Form ID.
+ * @return int The notification id, or 0 when none was added.
+ */
+function wpfw_add_default_notification( $form_id ) {
+	/**
+	 * Add the default Admin Notification to a new form? Return false to start new forms without one.
+	 *
+	 * @param bool $add     Default true.
+	 * @param int  $form_id Form ID.
+	 */
+	if ( ! apply_filters( 'wpfw_add_default_notification', true, $form_id ) ) {
+		return 0;
+	}
+
+	$notification = array_merge(
+		wpfw_default_notification(),
+		array(
+			'name'    => __( 'Admin Notification', 'wp-form-wizard' ),
+			/* translators: Keep the tags in {} as they are: they are replaced by the answers, the page address, the date and a link to the entry. */
+			'message' => __( "{all_fields}\n\nSent from {page_url} on {submission_date}.\nView the entry: {entry_url}", 'wp-form-wizard' ),
+		)
+	);
+
+	/**
+	 * The default notification of a new form (same keys as wpfw_default_notification()).
+	 *
+	 * @param array $notification Settings.
+	 * @param int   $form_id      Form ID.
+	 */
+	$notification = apply_filters( 'wpfw_new_form_notification', $notification, $form_id );
+
+	// No valid address to send to (e.g. an unusual admin email): add nothing rather than a notification that fails.
+	if ( ! is_array( $notification ) || ( 'email' === $notification['send_to_type'] && ! wpfw_parse_email_list( $notification['send_to_emails'] ) ) ) {
+		return 0;
+	}
+
+	return wpfw_save_form_notification( $form_id, $notification );
+}
+
+/**
  * The form's input fields that collect an email address (for "Send To: Email field" and {field:...} in Reply-To).
  *
  * @param object $form Form row.
@@ -375,14 +422,10 @@ function wpfw_send_notification( $notification_id, $notification, $entry_id, $fo
 
 	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
 
-	// Sender: Global Settings > SMTP "From email / From name" (when filled in); WordPress's default otherwise.
-	$from_email = sanitize_email( (string) wpfw_get_setting( 'smtp_from_email' ) );
-	$from_name  = wpfw_email_header_text( (string) wpfw_get_setting( 'smtp_from_name' ) );
-	if ( '' === $from_name ) {
-		$from_name = wpfw_email_header_text( wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
-	}
-	if ( '' !== $from_email && is_email( $from_email ) ) {
-		$headers[] = 'From: ' . $from_name . ' <' . $from_email . '>';
+	$sender    = wpfw_email_sender();
+	$from_name = $sender['name'];
+	if ( '' !== $sender['header'] ) {
+		$headers[] = $sender['header'];
 	}
 
 	$reply_to = wpfw_parse_email_list( wpfw_replace_email_tags( $notification['reply_to'], $text_tags ) );
@@ -429,6 +472,25 @@ function wpfw_send_notification( $notification_id, $notification, $entry_id, $fo
 	}
 
 	return $sent;
+}
+
+/**
+ * Sender of this plugin's emails: Global Settings > SMTP "From email / From name" when filled in,
+ * WordPress's default address otherwise. Shared by notifications and the test email, so both look the same.
+ *
+ * @return array name (From name, never empty when the site has a title), header ("From: ..." or '' for the default).
+ */
+function wpfw_email_sender() {
+	$from_email = sanitize_email( (string) wpfw_get_setting( 'smtp_from_email' ) );
+	$from_name  = wpfw_email_header_text( (string) wpfw_get_setting( 'smtp_from_name' ) );
+	if ( '' === $from_name ) {
+		$from_name = wpfw_email_header_text( wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
+	}
+
+	return array(
+		'name'   => $from_name,
+		'header' => '' !== $from_email && is_email( $from_email ) ? 'From: ' . $from_name . ' <' . $from_email . '>' : '',
+	);
 }
 
 /**

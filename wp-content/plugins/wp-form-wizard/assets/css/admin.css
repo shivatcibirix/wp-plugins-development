@@ -1378,6 +1378,67 @@ tr:focus-within .wpfw-row-actions {
 }
 
 /* Visual editor (setting type "editor", wp_editor()) in the settings grid. */
+/* Setting type "code" (Form Settings > Custom CSS/JS): monospace, no wrapping, tabs kept. */
+.wpfw-settings textarea.wpfw-code-input {
+	font-family: Consolas, Monaco, "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.6;
+	white-space: pre;
+	overflow-wrap: normal;
+	overflow-x: auto;
+	tab-size: 4;
+	resize: vertical;
+}
+
+.wpfw-settings textarea.wpfw-code-input[readonly] {
+	background: #f6f7f7;
+	color: #50575e;
+}
+
+/* The same box as WordPress' code editor (CodeMirror). */
+.wpfw-setting-code .CodeMirror {
+	height: 320px;
+	border: 1px solid #dadbdd;
+	border-radius: 6px;
+	font-family: Consolas, Monaco, "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.wpfw-setting-code .CodeMirror-focused {
+	border-color: var(--wpfw-primary);
+	box-shadow: 0 0 0 1px var(--wpfw-primary);
+}
+
+.wpfw-setting-code.has-error .CodeMirror {
+	border-color: var(--wpfw-danger);
+}
+
+.wpfw-setting-code .CodeMirror.is-readonly,
+.wpfw-setting-code .CodeMirror.is-readonly .CodeMirror-gutters {
+	background: #f6f7f7;
+}
+
+/* "Example" under a code box. */
+.wpfw-code-example {
+	margin-top: 8px;
+}
+
+.wpfw-code-example summary {
+	color: var(--wpfw-primary);
+	cursor: pointer;
+}
+
+.wpfw-code-example pre {
+	margin: 6px 0 0;
+	padding: 10px 12px;
+	overflow-x: auto;
+	border-radius: 6px;
+	background: #f6f7f7;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
 .wpfw-setting-editor .wp-editor-wrap {
 	margin-top: 2px;
 }
@@ -1674,6 +1735,48 @@ tr:focus-within .wpfw-row-actions {
 	border-top: 1px solid var(--wpfw-border);
 	background: var(--wpfw-bg-soft);
 	border-radius: 0 0 var(--wpfw-radius) var(--wpfw-radius);
+}
+
+/* Global Settings > SMTP: "Send a Test Email" box below the Save button (admin/views/settings-test-email.php). */
+.wpfw-settings-actions:has(+ .wpfw-test-email) {
+	border-radius: 0;
+}
+
+.wpfw-test-email {
+	padding: 22px 24px 24px;
+	border-top: 1px solid var(--wpfw-border);
+}
+
+.wpfw-test-email-title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-test-email > .wpfw-setting-help {
+	margin: 4px 0 16px;
+}
+
+.wpfw-test-email > .notice.inline {
+	margin: 0 0 16px;
+}
+
+.wpfw-test-email-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.wpfw-test-email-row .wpfw-control {
+	flex: 0 1 380px;
+	min-width: 220px;
+}
+
+/* The button next to the box is as high as the box (settings boxes are 40px; buttons use this variable). */
+.wpfw-test-email-row {
+	--wpfw-control-height: 40px;
 }
 
 /* ---------- Modal ---------- */

@@ -139,6 +139,25 @@
 			}
 			return $preview.append('<div class="wpfw-preview-section-line"></div>');
 		},
+		// Form Step: where one step ends and the next starts. Shows the buttons of the step above (Previous only from
+		// step 2 on, with the text set on the Form Step that started that step) and the title of the new step.
+		form_step: function (field) {
+			var number = stepNumber(field);
+			var previous = formSteps()[number - 3]; // The Form Step that started the step above (none for step 1).
+			var label = i18n.stepN.replace('%d', number);
+			var title = $.trim(field.step_title || '');
+
+			return $('<div class="wpfw-preview-step"></div>').append(
+				$('<div class="wpfw-preview-step-buttons"></div>').append(
+					previous ? $('<span class="wpfw-preview-step-btn is-secondary"></span>').text($.trim(previous.step_prev_text || '') || i18n.stepPrev) : null,
+					$('<span class="wpfw-preview-step-btn"></span>').text($.trim(field.step_next_text || '') || i18n.stepNext)
+				),
+				$('<div class="wpfw-preview-step-line"></div>').append(
+					$('<span class="wpfw-preview-step-title"></span>').text(title ? label + ' \u00b7 ' + title : label),
+					$('<span class="wpfw-preview-step-hint"></span>').text(i18n.stepStartsHere)
+				)
+			);
+		},
 		shortcode: function (field) {
 			return codePreview(field.shortcode, i18n.noShortcode);
 		},
@@ -228,6 +247,23 @@
 
 	function isContainer(el) {
 		return !!el && 'container' === el.type;
+	}
+
+	/** Field types that may only sit directly on the form, never in a column (Form Step). */
+	function isTopLevelType(key) {
+		return !!(types[key] && types[key].topLevel);
+	}
+
+	/** Form Steps on the form, in order (they are always top level). */
+	function formSteps() {
+		return state.fields.filter(function (el) {
+			return el && 'form_step' === el.type;
+		});
+	}
+
+	/** Number of the step a Form Step starts: the first one starts step 2. */
+	function stepNumber(step) {
+		return formSteps().indexOf(step) + 2;
 	}
 
 	/** Columns of a container (always arrays, even if the saved JSON was incomplete). */
@@ -455,7 +491,8 @@
 		}
 
 		// Header row: label on the left, action icons on the right (never on top of the field).
-		var $item = canvasItem(field, 'wpfw-canvas-field').append(
+		var itemClass = 'wpfw-canvas-field' + (isTopLevelType(field.type) ? ' wpfw-canvas-top-level' : '') + ('form_step' === field.type ? ' wpfw-canvas-step' : '');
+		var $item = canvasItem(field, itemClass).append(
 			$('<div class="wpfw-item-head"></div>').append($label, itemActions()),
 			renderPreview(field)
 		);
@@ -505,6 +542,15 @@
 					'<span class="dashicons dashicons-plus-alt" aria-hidden="true"></span>',
 					$('<p></p>').text(i18n.emptyCanvas)
 				)
+			);
+		}
+
+		// Multi-step form: name step 1 at the top (Form Steps name the steps after them).
+		var steps = formSteps();
+		if (steps.length && state.fields[0] !== steps[0]) {
+			var firstTitle = $.trim(steps[0].step_first_title || '');
+			$canvas.append(
+				$('<div class="wpfw-canvas-step-start"></div>').text(i18n.stepN.replace('%d', 1) + (firstTitle ? ' \u00b7 ' + firstTitle : ''))
 			);
 		}
 
@@ -715,8 +761,8 @@
 		placeholder: 'wpfw-sort-placeholder',
 		tolerance: 'pointer',
 		receive: function (e, ui) {
-			// Containers can't go inside a column.
-			if ($(this).hasClass('wpfw-column-fields') && ui.item.hasClass('wpfw-canvas-container') && ui.sender) {
+			// Containers and Form Steps can't go inside a column.
+			if ($(this).hasClass('wpfw-column-fields') && (ui.item.hasClass('wpfw-canvas-container') || ui.item.hasClass('wpfw-canvas-top-level')) && ui.sender) {
 				$(ui.sender).sortable('cancel');
 			}
 		},
@@ -725,8 +771,8 @@
 
 	$canvas.addClass('wpfw-sortable').sortable(sortableOptions);
 
-	// While a container is dragged, columns stop accepting drops (so it can't land inside one).
-	$canvas.on('mousedown', '.wpfw-canvas-container', function (e) {
+	// While a container or a Form Step is dragged, columns stop accepting drops (so it can't land inside one).
+	$canvas.on('mousedown', '.wpfw-canvas-container, .wpfw-canvas-top-level', function (e) {
 		if ($(e.target).closest('.wpfw-canvas-item')[0] === this) {
 			$canvas.find('.wpfw-column-fields').sortable('option', 'disabled', true);
 		}
@@ -750,6 +796,11 @@
 					return;
 				}
 
+				if (inColumn && isTopLevelType(el.type)) {
+					ctx.misplaced.push(el); // Safety net: a Form Step dropped in a column goes back to the form.
+					return;
+				}
+
 				if (isContainer(el)) {
 					// Read the columns again: fields may have moved in or out.
 					var oldColumns = columnsOf(el);
@@ -765,7 +816,7 @@
 				out.push(el);
 			} else if ($node.hasClass('wpfw-palette-item')) {
 				var key = $node.attr('data-type');
-				if (inColumn && containerTypes[key]) {
+				if (inColumn && (containerTypes[key] || isTopLevelType(key))) {
 					return;
 				}
 				var created = createElement(key);
@@ -793,7 +844,8 @@
 	});
 
 	$('.wpfw-palette-item').not('.is-coming-soon').each(function () {
-		var isContainerItem = !!containerTypes[$(this).attr('data-type')];
+		var key = $(this).attr('data-type');
+		var isContainerItem = !!containerTypes[key] || isTopLevelType(key); // Form only, not into columns.
 
 		$(this).draggable({
 			connectToSortable: isContainerItem ? '#wpfw-canvas' : '.wpfw-sortable',
@@ -883,12 +935,23 @@
 
 		return (data.settingTabs || []).map(function (tab) {
 			var keys = (groups[tab.key] || []).filter(function (key) {
-				return !!controls[key];
+				// 'first_only' settings (e.g. the progress indicator) belong to the first element of the type only.
+				return !!controls[key] && !(controls[key].first_only && !isFirstOfType(el));
 			});
 			return { key: tab.key, label: tab.label, keys: keys, alwaysShow: tab.alwaysShow };
 		}).filter(function (tab) {
 			return tab.keys.length || tab.alwaysShow;
 		});
+	}
+
+	/** Is this the first top-level element of its type (e.g. the first Form Step)? */
+	function isFirstOfType(el) {
+		for (var i = 0; i < state.fields.length; i++) {
+			if (state.fields[i] && state.fields[i].type === el.type) {
+				return state.fields[i] === el;
+			}
+		}
+		return false;
 	}
 
 	/** First tab that contains one of these errors (to open after a failed save). */
@@ -966,6 +1029,14 @@
 			} else if ('wysiwyg' === control.type) {
 				// Becomes WordPress' visual editor once visible (initWysiwyg); stays a plain textarea without it.
 				$input = $('<textarea class="wpfw-control" rows="6" data-wysiwyg></textarea>');
+			} else if ('select' === control.type) {
+				$input = $('<select class="wpfw-control"></select>');
+				$.each(control.options || {}, function (optionValue, optionLabel) {
+					$input.append($('<option></option>').val(optionValue).text(optionLabel));
+				});
+				if (value === undefined || !(control.options || {}).hasOwnProperty(value)) {
+					value = Object.keys(control.options || {})[0]; // Same as the server's default.
+				}
 			} else if ('number' === control.type) {
 				$input = $('<input class="wpfw-control" type="number" step="any">');
 			} else if ('regex' === control.type) {
@@ -1098,7 +1169,13 @@
 			$panels.append($panel);
 		});
 
-		$fieldSettings.append(renderOtherErrors(errors, shownKeys), $nav, $panels);
+		$fieldSettings.append(
+			renderOtherErrors(errors, shownKeys),
+			// Until the multi-step front end is built: say that the website still shows one page.
+			'form_step' === el.type ? $('<p class="wpfw-settings-note"></p>').text(i18n.stepWebsiteSoon) : null,
+			$nav,
+			$panels
+		);
 		updateDependentSettings(el);
 		initWysiwyg();
 	}

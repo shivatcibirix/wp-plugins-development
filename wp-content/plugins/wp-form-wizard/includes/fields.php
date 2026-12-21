@@ -23,6 +23,7 @@
  *   input       false = content only (Custom HTML, Section Break, Shortcode, Action Hook): no name, never submitted.
  *   multiple    true = submits a list of values (Checkboxes, File Upload).
  *   agreement   true = one "I agree" checkbox with a text (Terms & Conditions, GDPR Agreement).
+ *   top_level   true = only directly on the form, never inside a container column (Form Step).
  *   rules       Validation rules always applied for this type (e.g. email => true).
  *   settings    Setting controls in the field settings popup, per tab (see wpfw_field_setting_tabs()):
  *               array( 'general' => array( 'label', ... ), 'validation' => array( 'required', ... ), 'advanced' => array() )
@@ -281,6 +282,28 @@ function wpfw_field_types() {
 			),
 			'defaults' => array( 'section_title' => __( 'Section Title', 'wp-form-wizard' ) ),
 		),
+		// Form Step: splits the form into steps (multi-step form, like Fluent Forms' "Form Step"). Everything after
+		// it, up to the next Form Step, is one step. Content only, and only directly on the form (not in a column).
+		// It holds the title of the step it starts and the Next / Previous texts; the FIRST Form Step also holds the
+		// form-wide settings (progress indicator, title of step 1): controls with 'first_only'.
+		// Shown as steps on the website from build step 2 (docs/progress.md); until then it prints nothing.
+		'form_step'       => array(
+			'label'             => __( 'Form Step', 'wp-form-wizard' ),
+			'icon'              => 'dashicons-editor-ol',
+			'group'             => 'advanced',
+			'input'             => false,
+			'top_level'         => true,
+			'conditional_logic' => false, // A step whose fields are all hidden is skipped instead.
+			'rules'             => array(),
+			'settings'          => array(
+				'general' => array( 'step_title', 'step_next_text', 'step_prev_text', 'step_progress', 'step_first_title' ),
+			),
+			'defaults'          => array(
+				'step_next_text' => __( 'Next', 'wp-form-wizard' ),
+				'step_prev_text' => __( 'Previous', 'wp-form-wizard' ),
+				'step_progress'  => 'bar',
+			),
+		),
 		// Shortcode: output of any shortcode, run when the form is shown. Content only.
 		'shortcode'       => array(
 			'label'    => __( 'Shortcode', 'wp-form-wizard' ),
@@ -423,7 +446,6 @@ function wpfw_field_types() {
  */
 function wpfw_coming_soon_field_types() {
 	$types = array(
-		'form_step'      => array( __( 'Form Step', 'wp-form-wizard' ), 'dashicons-editor-ol' ),
 		'checkable_grid' => array( __( 'Checkable Grid', 'wp-form-wizard' ), 'dashicons-grid-view' ),
 		'chained_select' => array( __( 'Chained Select', 'wp-form-wizard' ), 'dashicons-networking' ),
 		'repeat_field'   => array( __( 'Repeat Field', 'wp-form-wizard' ), 'dashicons-controls-repeat' ),
@@ -679,8 +701,12 @@ function wpfw_field_choice_labels( $field ) {
  *
  *   type     text | textarea | number | toggle | key (field name) | options | extensions | html | regex | hook |
  *            wysiwyg (WordPress' visual editor in the popup: bold, italic, links; saved with wp_kses_post()) |
- *            conditions (Conditional Logic rules, includes/conditions.php)
+ *            conditions (Conditional Logic rules, includes/conditions.php) |
+ *            select (dropdown of 'options' => value => label; any other value is not stored, so the first option /
+ *            the reader's default applies)
  *   path     Where the value lives in the field array, dot notation ("rules.required").
+ *   first_only  Shown and kept only on the first top-level element of its type (Form Step's progress setting):
+ *            wpfw_keep_first_only_settings(). Top-level paths only (no dots).
  *   label    Control label.
  *   help     Optional help text under the control.
  *   show_if  Optional path; control is shown only when that value is truthy.
@@ -870,6 +896,45 @@ function wpfw_field_setting_controls() {
 			'help'  => __( 'How much the value changes per move, e.g. 1, 5 or 0.5.', 'wp-form-wizard' ),
 			'min'   => 0.0001,
 		),
+		// Form Step.
+		'step_title'          => array(
+			'type'  => 'text',
+			'path'  => 'step_title',
+			'label' => __( 'Step Title', 'wp-form-wizard' ),
+			'help'  => __( 'Title of the step that starts here, e.g. "Your details". Shown with the step titles; empty = "Step 2", "Step 3"...', 'wp-form-wizard' ),
+		),
+		'step_next_text'      => array(
+			'type'  => 'text',
+			'path'  => 'step_next_text',
+			'label' => __( 'Next Button Text', 'wp-form-wizard' ),
+			'help'  => __( 'The button at the end of the step above, which opens this step.', 'wp-form-wizard' ),
+		),
+		'step_prev_text'      => array(
+			'type'  => 'text',
+			'path'  => 'step_prev_text',
+			'label' => __( 'Previous Button Text', 'wp-form-wizard' ),
+			'help'  => __( 'The button on this step that goes back to the step above.', 'wp-form-wizard' ),
+		),
+		// 'first_only': kept and shown only on the first element of its type (here: the first Form Step).
+		'step_progress'       => array(
+			'type'       => 'select',
+			'path'       => 'step_progress',
+			'label'      => __( 'Progress Indicator (whole form)', 'wp-form-wizard' ),
+			'help'       => __( 'Shown above the form. Set on the first Form Step only.', 'wp-form-wizard' ),
+			'options'    => array(
+				'bar'    => __( 'Progress bar ("Step 2 of 4")', 'wp-form-wizard' ),
+				'titles' => __( 'Step titles', 'wp-form-wizard' ),
+				'none'   => __( 'None', 'wp-form-wizard' ),
+			),
+			'first_only' => true,
+		),
+		'step_first_title'    => array(
+			'type'       => 'text',
+			'path'       => 'step_first_title',
+			'label'      => __( 'Title of Step 1', 'wp-form-wizard' ),
+			'help'       => __( 'The fields above the first Form Step. Empty = "Step 1".', 'wp-form-wizard' ),
+			'first_only' => true,
+		),
 		'nps_low_label'       => array(
 			'type'  => 'text',
 			'path'  => 'nps_low_label',
@@ -961,7 +1026,88 @@ function wpfw_sanitize_form_fields( $raw_elements ) {
 	// Conditions must use fields that are on the form (known only now that every field is read).
 	wpfw_check_conditional_logic_sources( $raw_elements, $elements, $errors );
 
+	$elements = wpfw_keep_first_only_settings( $elements );
+	wpfw_check_form_steps( $raw_elements, $errors );
+
 	return array( $elements, $errors );
+}
+
+/**
+ * Is this field type allowed only directly on the form (not inside a container)? E.g. Form Step.
+ *
+ * @param string $type Field type.
+ * @return bool
+ */
+function wpfw_is_top_level_type( $type ) {
+	$types = wpfw_field_types();
+	return ! empty( $types[ $type ]['top_level'] );
+}
+
+/**
+ * Settings marked 'first_only' (e.g. the progress indicator of a multi-step form) are kept only on the first
+ * top-level element of their type, so the form has one value. They are removed from the others.
+ *
+ * @param array $elements Sanitized form structure.
+ * @return array
+ */
+function wpfw_keep_first_only_settings( $elements ) {
+	$controls = wpfw_field_setting_controls();
+	$seen     = array();
+
+	foreach ( $elements as $i => $element ) {
+		$type = isset( $element['type'] ) ? $element['type'] : '';
+		if ( wpfw_is_container( $element ) || '' === $type ) {
+			continue;
+		}
+
+		if ( ! isset( $seen[ $type ] ) ) {
+			$seen[ $type ] = true;
+			continue;
+		}
+
+		foreach ( $controls as $control ) {
+			if ( ! empty( $control['first_only'] ) && false === strpos( $control['path'], '.' ) ) {
+				unset( $elements[ $i ][ $control['path'] ] );
+			}
+		}
+	}
+
+	return $elements;
+}
+
+/**
+ * Form Steps must split the form into steps that each have something in them: not the first or last element,
+ * and not two in a row. Errors are added to the Form Step that causes the empty step.
+ *
+ * @param array $raw_elements Raw structure (the error paths use the indexes the editor sent).
+ * @param array $errors       Errors (by reference).
+ */
+function wpfw_check_form_steps( $raw_elements, &$errors ) {
+	$raw_elements = array_values( (array) $raw_elements );
+	$is_step      = function ( $element ) {
+		return is_array( $element ) && isset( $element['type'] ) && 'form_step' === $element['type'];
+	};
+
+	$steps = array_filter( $raw_elements, $is_step );
+	if ( ! $steps ) {
+		return;
+	}
+
+	$last = count( $raw_elements ) - 1;
+	foreach ( array_keys( $steps ) as $index ) {
+		$message = '';
+		if ( 0 === $index ) {
+			$message = __( 'There are no fields before this Form Step, so step 1 would be empty. Move it below some fields, or delete it.', 'wp-form-wizard' );
+		} elseif ( $last === $index ) {
+			$message = __( 'There are no fields after this Form Step, so the last step would be empty. Add fields below it, or delete it.', 'wp-form-wizard' );
+		} elseif ( $is_step( $raw_elements[ $index - 1 ] ) ) {
+			$message = __( 'Two Form Steps in a row make an empty step. Add fields between them, or delete one.', 'wp-form-wizard' );
+		}
+
+		if ( '' !== $message && ! isset( $errors[ (string) $index ]['_element'] ) ) {
+			$errors[ (string) $index ]['_element'] = $message;
+		}
+	}
 }
 
 /**
@@ -1014,6 +1160,17 @@ function wpfw_sanitize_container( $raw, $path, &$names, &$errors ) {
 
 			if ( wpfw_is_container( $raw_field ) ) {
 				$errors[ $child_path ] = array( '_element' => __( 'A container cannot be placed inside another container.', 'wp-form-wizard' ) );
+				continue;
+			}
+
+			// Top-level only types (Form Step) can't sit in a column.
+			$child_type = ( is_array( $raw_field ) && isset( $raw_field['type'] ) && is_string( $raw_field['type'] ) ) ? sanitize_key( $raw_field['type'] ) : '';
+			if ( wpfw_is_top_level_type( $child_type ) ) {
+				$types                 = wpfw_field_types();
+				$errors[ $child_path ] = array(
+					/* translators: %s: field type, e.g. "Form Step" */
+					'_element' => sprintf( __( '%s cannot be placed inside a container. Drag it out, directly onto the form.', 'wp-form-wizard' ), $types[ $child_type ]['label'] ),
+				);
 				continue;
 			}
 
@@ -1227,6 +1384,11 @@ function wpfw_sanitize_field_setting( $value, $control ) {
 
 		case 'conditions':
 			return wpfw_sanitize_conditional_logic( $value );
+
+		case 'select':
+			// One of the control's options; anything else = not stored (the default is used).
+			$value = is_scalar( $value ) ? (string) $value : '';
+			return isset( $control['options'] ) && array_key_exists( $value, (array) $control['options'] ) ? $value : null;
 
 		default:
 			$value = is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';

@@ -27,7 +27,8 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
     on 2026-12-15). The server checks the value with rule `range` (`wpfw_is_valid_range_value()`: between min and
     max, on a step). A slider always sends a value, so it has no Required switch. The editor refuses min >= max
     and a Default Value off the scale. Message: Validation Messages > "Range Slider" (`{min}`, `{max}`).
-  - Greyed out with a "Soon" badge, can't be added (`wpfw_coming_soon_field_types()`): Form Step,
+  - **Form Step** (multi-step forms, editor part built 2026-12-21; website part not yet, see below).
+  - Greyed out with a "Soon" badge, can't be added (`wpfw_coming_soon_field_types()`):
     Checkable Grid, Chained Select, Repeat Field, Post/CPT Selection, Quiz Score, Dynamic Field, Rich Text Input.
   - **Not in the palette on purpose:** reCAPTCHA / hCaptcha / Turnstile. Captcha is switched on for every form in
     Global Settings > Security (owner's earlier decision), so no field is needed.
@@ -106,6 +107,22 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
     wp_kses_post()) and `page`; radio `style => boxed`; `show_if` with several values and several settings (JSON).
   - Not built (Fluent has them elsewhere): Double Opt-in, Admin Approval, Form Layout, Scheduling & Restrictions,
     Advanced Form Validation, Compliance, Other Confirmations (conditional).
+- **Custom CSS/JS** (own menu group, owner 2026-12-21, like Fluent Forms > Custom CSS/JS):
+  - **Custom CSS**: printed in a `<style id="wpfw-custom-css-{id}">` just before the form (once per page).
+    `{form_id}` is replaced with the form ID; help text suggests `#wpfw-form-{id}` as the selector prefix.
+  - **Custom JavaScript**: printed in the footer (`wp_footer` priority 100, after `public.js`), in its own
+    `<script>` per form, wrapped in try/catch. Runs once per copy of the form on the page with `form` (the
+    `<form>` element) and `formId`. After a submission: listen to the form's `wpfw:success` / `wpfw:error` events.
+    No jQuery is loaded by the plugin.
+  - Both boxes use **WordPress' own code editor** (CodeMirror with CSS / JS highlighting and hints, bundled with
+    WordPress; owner 2026-12-21): `wpfw_custom_code_editor_assets()` loads it only on this section with
+    `wp_enqueue_code_editor()`, `admin.js` starts it on `textarea[data-wpfw-code]`. Users who switched syntax
+    highlighting off in their profile keep the plain boxes. An "Example" under each box (the editor hides placeholders).
+  - Setting type `code` (shared settings code): monospace textarea. **Only users with `unfiltered_html`** can
+    change it (others see it read-only, a note explains it, and the saved value is kept whatever they send),
+    same rule as WordPress' Custom HTML block and Fluent Forms. `<style>` / `<script>` tags and HTML comments are
+    refused on save and checked again before printing (`wpfw_is_safe_custom_code()`), so the code can't close
+    its tag. Max 50,000 characters each.
 - **Integrations**: "Coming soon" placeholder (owner: "create the screen with dummy data"). A section with
   `coming_soon => true` shows a placeholder card and no Save button; saving it is refused.
 - A section with a `render` callback prints its own content (used by Email Notifications) and is not saved by
@@ -136,6 +153,18 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
     otherwise WordPress's default address with the site title as name.
   - Header values are cleaned (no line breaks / `<>`), all addresses checked with `is_email()`.
   - A failed email never stops the submission: `wpfw_notification_failed` fires (no log is stored yet).
+- **Default "Admin Notification" on new forms** (owner, 2026-12-21; like Fluent Forms): "Add New Form"
+  (`wpfw_handle_new_form()`) calls `wpfw_add_default_notification()`: name "Admin Notification", **switched on**
+  (Fluent adds it switched off; the owner wants new forms to email without setup), to the site admin email,
+  subject "New entry: {form_title}", message `{all_fields}` + page, date and entry link.
+  - Only "Add New Form": duplicates copy the original's notifications; forms made by code get none.
+    Existing forms were not changed.
+  - Not added when the admin email isn't valid. Filters `wpfw_add_default_notification` (false = none) and
+    `wpfw_new_form_notification`.
+  - Sender (From) is built by `wpfw_email_sender()`, shared with the test email.
+- Tested (2026-12-21) with a standalone PHP CLI script: 39 checks for the default notification, the shared
+  sender and the test email (handler, nonce / capability, address checks, SMTP on / off, error text, view).
+  **Not tested:** a real email, the database, the screens in a browser.
 - Tested with a standalone PHP CLI script (WordPress not loaded, fake `wp_mail()`): 32 checks incl. escaping,
   header injection, recipients, tags, SMTP hook only during sending, editor validation. **Not tested:** a real
   email, the SMTP connection, the database functions, the screens in a browser.
@@ -143,8 +172,27 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 - Tested with a standalone PHP CLI script (WordPress not loaded): Global Settings checks unchanged after the
   refactor (SMTP rules, number check, password keep / remove), confirmation rules, menus. Not tested in a browser.
 
+### Block editor block (owner, 2026-12-21; `blocks/form/block.json`, `includes/block.php`, `assets/js/block.js`)
+- Block **"WP Form Wizard"** (`wp-form-wizard/form`, category Widgets): pick a form from a dropdown instead of
+  copying the shortcode (like Fluent Forms' block). Plain JavaScript, no build step; texts from PHP (`window.wpfwBlock`).
+- **Dynamic:** the post stores only `{"formId":3}`; `wpfw_render_block()` prints the form through `wpfw_shortcode()`,
+  so block and shortcode always show the same. Wrapper `get_block_wrapper_attributes()` (class `wpfw-block`,
+  "Additional CSS class", margin / padding).
+- **Dropdown = published forms only**, newest first, "Title (#ID)" (like Fluent: everyone who can edit posts sees
+  the list, Contributors included). A draft / deleted form: the editor says so and offers the dropdown; the site
+  shows nothing (same as the shortcode).
+- **Editor:** no form → placeholder with the dropdown (no forms: a message, plus "Create a form" for managers).
+  Form chosen → live preview (`ServerSideRender` inside `Disabled`, styled by `public.css` = block.json
+  `editorStyle`); sidebar: dropdown, Form ID, and for users with `wpfw_capability()` "Edit this form" /
+  "Form Settings" links (new tab). The form's Custom JS does not run in the editor.
+- `wpfw_register_public_assets()` now runs once (also called on `init` by the block for the editor styles).
+- Needs WordPress 6.0+ (block.json with PHP `render_callback`, single `editorStyle` handle).
+- Tested (2026-12-21): PHP CLI script (17 checks: registration, render, forms query, editor data per role) and
+  block.js run in Node with a fake `wp` (22 checks: placeholder, dropdown, preview, links, missing form, no forms).
+  **Not tested in the block editor**, and not with the real REST preview.
+
 ### Front end (`includes/frontend.php`, `includes/ajax.php`, `public/`)
-- Shortcode `[wp_form_wizard id="X"]`, admin preview at `/?wpfw_preview=X`.
+- Shortcode `[wp_form_wizard id="X"]` or the block, admin preview at `/?wpfw_preview=X`.
 - AJAX submit; server-side validation only.
 - **Phone fields** have a built-in format check: optional leading +, then digits / spaces / ( ) - . with 7–15 digits.
   A field's own Regex replaces this check.
@@ -211,6 +259,11 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
     **Only for this plugin's emails** (owner, 2026-12-03); other WordPress emails are not changed.
     **Used by the email notifications** (2026-12-14). From email / From name are used for the plugin's emails
     even when SMTP is off.
+    - **Send a Test Email** box below Save Settings (owner, 2026-12-21; `admin/test-email.php`,
+      `admin/views/settings-test-email.php`): address (default: the current user's email) + button. Sent with
+      `wpfw_mail()` and the **saved** settings (same route and From as notifications). The result is shown in the
+      box: "sent" (accepted by the server; check spam) or the mail server's error caught from `wp_mail_failed`.
+      Its inputs belong to a separate empty form (`form="wpfw-test-email-form"`), so it never saves settings.
   - **Validation Messages** (below SMTP, like Fluent Forms > Validation Messages; owner, 2026-12-03): default
     error messages for all forms, one text box with an "i" tooltip per rule: Required Field, Email, URL, Numeric,
     Phone, Minimum/Maximum Value, Minimum/Maximum Length, Regex Pattern, Invalid Option, and File Upload
@@ -291,12 +344,12 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 
 ### Not built yet
 - Integrations (Form Settings shows a "Coming soon" placeholder).
-- Email notifications: conditional sending (only when a field has a value), a log of sent / failed emails,
-  a "Send test email" button, a default notification for new forms.
+- Email notifications: conditional sending (only when a field has a value), a log of sent / failed emails.
 - Capturing UTMs / click IDs / attribution on the front end and passing them to `wpfw_insert_entry()`.
 - Sending leads to CRMs, retries, and showing UTM / CRM data in the admin (entry page, list filters, CSV export).
 - Using the reCAPTCHA and Turnstile settings (the settings screen exists; nothing reads them yet).
-- Advanced fields marked "Soon" in the editor palette (Form Step, Checkable Grid, Chained Select,
+- Multi-step forms on the website (step 2 of the plan below): Form Steps are saved but print nothing yet.
+- Advanced fields marked "Soon" in the editor palette (Checkable Grid, Chained Select,
   Repeat Field, Post/CPT Selection, Quiz Score, Dynamic Field, Rich Text Input).
 
 ## Open questions (the owner said "we will discuss later")
@@ -304,9 +357,9 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 - **Form Settings screen content** (per form): Confirmation Settings and Email Notifications are built
   (2026-12-14). What goes into Integrations (a "Coming soon" placeholder), and whether other Fluent Forms sections
   (Form Layout, Scheduling & Restrictions, ...) are wanted, is not decided yet.
-- **Email notifications extras** not discussed yet: conditional sending, sent/failed log, "Send test email",
-  a default "Admin notification" on new forms (Fluent Forms adds one), and whether "From email / From name"
-  should move out of the SMTP section (they now apply even when SMTP is off).
+- **Email notifications extras** not discussed yet: conditional sending, sent/failed log, and whether
+  "From email / From name" should move out of the SMTP section (they now apply even when SMTP is off).
+  ("Send test email" and the default "Admin Notification" were built on 2026-12-21.)
 - **SMTP: gaps found in a review (2026-12-18)**, after a colleague said the SMTP feature "is not enough". The owner
   will implement these later; nothing changed yet. Code read only, nothing sent or tested. Suggested order: 1–3, 4, 5, 6, 7.
   1. **No timeout:** PHPMailer waits up to 300 s when the host doesn't answer, so the visitor's AJAX submit hangs.
@@ -316,7 +369,8 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
      the username when that is an email. Most servers also need From to belong to the login account.
   3. **Error text is lost:** `wpfw_notification_failed` only gets `'wp_mail'`. Listen to `wp_mail_failed` (a
      `WP_Error` with PHPMailer's message, e.g. "SMTP connect() failed", "535 Authentication failed") inside
-     `wpfw_mail()` and pass the message on.
+     `wpfw_mail()` and pass the message on. (2026-12-21: the **test email** now shows this message; notifications
+     still don't.) Note: with no timeout (gap 1), a test against a host that doesn't answer also waits up to 300 s.
   4. **SMTP values left on the shared PHPMailer:** WordPress reuses one global PHPMailer per request. After
      `wpfw_mail()`, `SMTPAuth`, `Username`, `Password`, `SMTPAutoTLS`, `Host` stay set. Core calls `isMail()` on the next
      `wp_mail()`, but another SMTP setup without authentication (e.g. WP Mail SMTP "Other SMTP" with auth off, which
@@ -371,6 +425,40 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 3. "Export selected" bulk action (CSV of the checked entries only).
 
 ## Decision log
+
+- **2026-12-21**
+  - Default "Admin Notification" on new forms, **switched on** (Fluent's is off; owner wants email without setup).
+  - "Send a Test Email" on Global Settings > SMTP (not per notification): it checks delivery, and shows the server's error.
+  - The owner also asked for a Gutenberg block and multi-step forms; built one at a time (rule 5), block next.
+  - Gutenberg block built (owner: "yes, build the Gutenberg block"): dynamic, published forms only (like Fluent),
+    live preview. Multi-step forms next.
+  - **Multi-step forms: design decided** (owner answered 4 questions; not built yet):
+    1. "Next" checks that step's fields **on the server** (a small AJAX request with the same rules and messages as
+       the submit); errors show on that step. The final submit still checks everything.
+    2. Progress indicator **chosen per form**: Progress bar ("Step 2 of 4" + bar, default), Step titles, or None.
+    3. Editor: **"Form Step" breaks** like Fluent (drag between fields; everything after it is the next step). Each
+       break holds its step title and Previous / Next texts; the progress setting sits in the first break's popup.
+    4. **No saving of progress** in the browser for now (maybe later as a per-form option, off by default).
+    Smaller defaults (not objected to): Submit only on the last step; Enter = Next; scroll to the form's top on a
+    step change, no animation; a step whose fields are all hidden by conditional logic is skipped and not counted;
+    after a failed final submit, jump to the first step with an error; forms without Form Steps work as before.
+  - **Multi-step step 1 (editor) built** (owner: "yes, start with the editor step"):
+    - "Form Step" in Advanced Fields (was "Soon"): `top_level` type (only directly on the form: columns refuse it
+      when dragged, the palette item only connects to the canvas, `wpfw_sanitize_container()` refuses it), content
+      only, no Conditional Logic (`'conditional_logic' => false`).
+    - Popup (General): Step Title, Next Button Text (the step above), Previous Button Text (this step); on the
+      **first** Form Step only also Progress Indicator (new `select` control type) and Title of Step 1. Controls
+      with `'first_only' => true` are hidden on other steps and removed from them when saved.
+    - Canvas: each Form Step shows the buttons of the step above and "Step N · title"; "Step 1 · title" at the top.
+      A note in its popup says the website still shows one page.
+    - Save refuses empty steps (a Form Step first, last, or two in a row), with the error on that Form Step.
+    - Website: a Form Step prints nothing yet (`wpfw_render_field_html()`), so forms still show as one page.
+    - Tested: PHP CLI script (19 checks: registry, select sanitizing, first-only settings, empty steps, steps in a
+      column, website output) and the editor helpers in Node (8 checks: step numbers, first-only settings). The
+      drag-and-drop and the popup were **not tested in a browser**. Two older checks updated (7 "Soon" types now;
+      Form Step has no Conditional Logic).
+  - Form Settings > Custom CSS/JS built (owner asked, reference: Fluent Forms). Only `unfiltered_html` users can
+    edit it; CSS before the form, JS in the footer with `form` / `formId`.
 
 - **2026-12-18**
   - Conditional Logic built in the field popup's Advanced tab (owner asked, like Fluent Forms). Hidden fields are not

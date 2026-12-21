@@ -21,11 +21,13 @@ WP Form Wizard lets you build as many forms as you need and manage everything th
 * Conditional logic: show a field only when other answers match (for example "Company name" only when "Are you a company?" is Yes). Hidden fields are not checked or saved.
 * Forms are sent by AJAX, without reloading the page. All validation happens on the server.
 * After submitting (Form Settings > Confirmation Settings): show a formatted message on the same page and hide or reset the form, or send the visitor to one of your pages or any URL, optionally with their answers in the address (for example `?name={field:full_name}`).
-* Add a form to any page with a shortcode: `[wp_form_wizard id="1"]`.
+* Add a form to any page with the "WP Form Wizard" block (pick the form from a list, with a live preview), or with a shortcode: `[wp_form_wizard id="1"]`.
+* Custom CSS and JavaScript per form (Form Settings > Custom CSS/JS), for example to restyle one form or to run code after a submission.
 
 = Email notifications =
 
 * Any number of email notifications per form: to you, your team, or the visitor (an automatic reply).
+* A new form already emails the site admin about every entry ("Admin Notification"). Change, switch off or delete it in Form Settings > Email Notifications.
 * Subject and message with tags that are replaced by the submission, such as `{all_fields}` or `{field:email}`.
 * Write the message in the visual editor: bold, lists, alignment and links.
 * Reply-To, CC and BCC.
@@ -39,7 +41,7 @@ WP Form Wizard lets you build as many forms as you need and manage everything th
 
 = Global settings =
 
-* SMTP settings for the plugin's emails.
+* SMTP settings for the plugin's emails, with a "Send Test Email" button that shows the mail server's error when sending fails.
 * Default validation messages for all forms.
 * Spam protection: a hidden honeypot field (on by default), plus Google reCAPTCHA and Cloudflare Turnstile settings.
 
@@ -61,9 +63,21 @@ WP Form Wizard lets you build as many forms as you need and manage everything th
 
 Yes. In Form Settings > Confirmation Settings, click a tag under "Message to show", for example `{field:full_name}` or `{all_fields}` (all answers as a table). The tags are replaced when the form is sent. Links to the entry in the admin and the admin email address are never shown to visitors.
 
+= How do I run my own JavaScript after a submission? =
+
+In Form Settings > Custom CSS/JS, add code to "Custom JavaScript". It runs when the form is ready, with `form` (the form element) and `formId`. For example:
+
+`form.addEventListener('wpfw:success', function (event) { console.log(event.detail.entry_id); });`
+
+Use `wpfw:error` for a submission that failed. Only administrators (users who may add unfiltered HTML) can change this code.
+
 = How do I show a form on a page? =
 
-Copy the form's shortcode from Form Wizard > All Forms, for example `[wp_form_wizard id="1"]`, and paste it into a page or post.
+In the block editor, add the "WP Form Wizard" block (search for "form") and choose the form from the list. The form is shown as a preview in the editor.
+
+Or copy the form's shortcode from Form Wizard > All Forms, for example `[wp_form_wizard id="1"]`, and paste it into a page or post (also works in the Classic editor and in widgets).
+
+Only published forms are listed and shown to visitors. A draft form must be published first.
 
 = Are the SMTP password and the secret keys stored safely? =
 

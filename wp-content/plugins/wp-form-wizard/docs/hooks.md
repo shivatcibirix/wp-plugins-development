@@ -33,6 +33,8 @@ editing the plugin's files. When you add a hook to the plugin, add it here too.
 | `wpfw_settings_saved` (A) | `$clean, $section_key` | After a section's settings are saved. Secrets in `$clean` are encrypted: read them with `wpfw_get_setting()` |
 | `wpfw_secret_setting_keys` (F) | `$keys` | Settings whose old plain-text values are encrypted automatically (default: SMTP password, reCAPTCHA / Turnstile Secret Keys). New `password` settings are encrypted on save anyway |
 | `wpfw_settings_screen_after` (A) | `$values, $errors, $section_key` | Print extra HTML after the settings of the section on screen, inside the form |
+| `wpfw_test_email_message` (F) | `$message, $to` | HTML body of the SMTP section's test email (`admin/test-email.php`) |
+| `wpfw_test_email_sent` (A) | `$sent, $to, $error` | After a test email: `$sent` true / false, `$error` = the mail server's message when it failed |
 
 ## Forms
 
@@ -95,6 +97,8 @@ custom field type (load the script before `form-editor.js`).
 | `{hook name}` (A) | `$form_id, $field` | Fired by an **Action Hook** field where it sits on the form; the admin chooses the name |
 | `wpfw_sanitized_data` (F) | `$clean, $fields, $data` | All sanitized values. The only place with the real value of Password fields: they are masked (`********`) right after this |
 | `wpfw_file_uploaded` (A) | `$upload, $field` | After a file is stored |
+| `wpfw_block_html` (F) | `$output, $form_id, $attributes` | HTML of the "WP Form Wizard" block (the form inside its wrapper) |
+| `wpfw_block_forms` (F) | `$forms` | Forms in the block's dropdown: list of `id`, `title` (default: published). Everyone who can edit posts sees it |
 | `wpfw_after_submission` (A) | `$entry_id, $form, $clean` | After a successful submission (e.g. send email, CRM). The email notifications run here (priority 10) |
 
 ## Email notifications (`includes/notifications.php`, `admin/form-notifications.php`)
@@ -102,6 +106,8 @@ custom field type (load the script before `form-editor.js`).
 | Hook | Args | Purpose |
 |---|---|---|
 | `wpfw_default_notification` (F) | `$defaults` | Settings of a new notification |
+| `wpfw_add_default_notification` (F) | `$add, $form_id` | Give a form made with "Add New Form" its "Admin Notification" (default true) |
+| `wpfw_new_form_notification` (F) | `$notification, $form_id` | That default notification's settings (switched on, to the admin email) |
 | `wpfw_notification_fields` (F) | `$fields, $form` | Settings in the notification editor (same definitions as Global Settings) |
 | `wpfw_notification_errors` (F) | `$errors, $clean, $form, $notification_id` | Errors when saving a notification. Any error stops the save |
 | `wpfw_sanitize_notification` (F) | `$clean, $raw, $form` | A notification's settings before they are saved |
@@ -113,6 +119,8 @@ custom field type (load the script before `form-editor.js`).
 | `wpfw_notification_sent` (A) | `$notification_id, $notification, $entry_id, $form, $email` | After `wp_mail()` accepted the email |
 | `wpfw_notification_failed` (A) | `$notification_id, $notification, $entry_id, $form, $reason` | Not sent: `$reason` = `no_recipient` or `wp_mail` (e.g. to log it) |
 | `wpfw_submit_response` (F) | `$response, $entry_id, $form` | JSON sent back to the browser |
+| `wpfw_form_custom_css` (F) | `$css, $form` | The form's Custom CSS before it is printed (`{form_id}` already replaced) |
+| `wpfw_form_custom_js` (F) | `$js, $form` | The form's Custom JavaScript before it is printed |
 | `wpfw_confirmation_response` (F) | `$response, $form, $entry_id, $values` | Confirmation part of that JSON: `message` (safe HTML), `redirect_url`, `after_submit` (hide_form / reset_form) |
 | `wpfw_confirmation_placeholders` (F) | `$tags, $form, $for_html` | Tag buttons under the confirmation message / query string (`$for_html` false = query string) |
 | `wpfw_confirmation_tag_values` (F) | `$tags, $form, $entry_id, $values, $html` | Tag values in confirmations. `{entry_url}` and `{admin_email}` are always empty here |

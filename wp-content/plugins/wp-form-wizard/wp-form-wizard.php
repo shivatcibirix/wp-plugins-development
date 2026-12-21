@@ -62,6 +62,7 @@ require_once WPFW_PATH . 'includes/entry-crm.php';
 require_once WPFW_PATH . 'includes/notifications.php';
 require_once WPFW_PATH . 'includes/confirmation.php';
 require_once WPFW_PATH . 'includes/frontend.php';
+require_once WPFW_PATH . 'includes/block.php'; // Block editor block (uses frontend.php).
 require_once WPFW_PATH . 'includes/ajax.php';
 
 if ( is_admin() ) {

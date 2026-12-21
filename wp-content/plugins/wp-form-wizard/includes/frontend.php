@@ -11,8 +11,14 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Register (not enqueue) public assets. They are enqueued only when a form is shown.
+ * Called on wp_enqueue_scripts and, earlier, by wpfw_register_block() on init (the block editor shows the
+ * form styles in its preview). Runs once.
  */
 function wpfw_register_public_assets() {
+	if ( wp_script_is( 'wpfw-public', 'registered' ) ) {
+		return;
+	}
+
 	wp_register_style( 'wpfw-public', WPFW_URL . 'assets/css/public.css', array(), wpfw_asset_version( 'assets/css/public.css' ) );
 	wp_register_script( 'wpfw-public', WPFW_URL . 'assets/js/public.js', array(), wpfw_asset_version( 'assets/js/public.js' ), true );
 
@@ -58,22 +64,117 @@ function wpfw_render_form( $form ) {
 	wp_enqueue_style( 'wpfw-public' );
 	wp_enqueue_script( 'wpfw-public' );
 
-	$fields = wpfw_get_form_fields( $form );
+	$fields   = wpfw_get_form_fields( $form );
+	$settings = wpfw_get_form_settings( $form );
 
 	// Which conditional fields start hidden (from the default values); public.js takes over after that.
 	wpfw_render_conditions_context( $fields );
 
 	ob_start();
+	echo wpfw_form_custom_css_html( $form, $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Checked in wpfw_form_custom_css_html().
 	wpfw_get_template(
 		'form.php',
 		array(
 			'form'     => $form,
 			'fields'   => $fields,
-			'settings' => wpfw_get_form_settings( $form ),
+			'settings' => $settings,
 		)
 	);
 	wpfw_render_conditions_context( null );
+	wpfw_queue_form_custom_js( $form, $settings );
 	return ob_get_clean();
+}
+
+/**
+ * Is this Custom CSS / JavaScript safe to print inside a <style> / <script> tag? It must not be able to close
+ * the tag and start HTML. Checked when it is saved (admin/settings.php, type "code") and again when it is printed.
+ *
+ * @param string $code     Code.
+ * @param string $language css | js.
+ * @return bool
+ */
+function wpfw_is_safe_custom_code( $code, $language ) {
+	if ( 'js' === $language ) {
+		return ! preg_match( '#<\s*/?\s*script|<!--#i', (string) $code );
+	}
+	return ! preg_match( '#</?[A-Za-z!\[]#', (string) $code ); // Same idea as Fluent Forms: no tags in CSS.
+}
+
+/**
+ * Form Settings > Custom CSS: a <style> tag printed just before the form (once per form and page).
+ * {form_id} in the CSS is replaced with the form's ID.
+ *
+ * @param object $form     Form row.
+ * @param array  $settings Form settings.
+ * @return string HTML.
+ */
+function wpfw_form_custom_css_html( $form, $settings ) {
+	static $printed = array();
+
+	$css = apply_filters( 'wpfw_form_custom_css', str_replace( '{form_id}', (string) absint( $form->id ), (string) $settings['custom_css'] ), $form );
+
+	if ( '' === trim( $css ) || isset( $printed[ $form->id ] ) || ! wpfw_is_safe_custom_code( $css, 'css' ) ) {
+		return '';
+	}
+	$printed[ $form->id ] = true;
+
+	return '<style id="wpfw-custom-css-' . absint( $form->id ) . '">' . "\n" . $css . "\n</style>\n";
+}
+
+/**
+ * Form Settings > Custom JavaScript: printed in the footer after the plugin's own script, once per form and page.
+ * It runs for each copy of the form on the page, with the variables "form" (the <form> element) and "formId".
+ * An error in it is caught and shown in the browser console, so other code on the page keeps working.
+ *
+ * @param object $form     Form row.
+ * @param array  $settings Form settings.
+ */
+function wpfw_queue_form_custom_js( $form, $settings ) {
+	$js = apply_filters( 'wpfw_form_custom_js', (string) $settings['custom_js'], $form );
+
+	if ( '' === trim( $js ) || did_action( 'wp_footer' ) || ! wpfw_is_safe_custom_code( $js, 'js' ) ) {
+		return;
+	}
+
+	wpfw_custom_js_queue( absint( $form->id ), $js );
+
+	if ( ! has_action( 'wp_footer', 'wpfw_print_custom_js' ) ) {
+		add_action( 'wp_footer', 'wpfw_print_custom_js', 100 ); // After the footer scripts (priority 20).
+	}
+}
+
+/**
+ * The Custom JavaScript waiting to be printed: form ID => code.
+ *
+ * @param int    $form_id Form ID to add (0 = only read).
+ * @param string $js      Code.
+ * @return array
+ */
+function wpfw_custom_js_queue( $form_id = 0, $js = '' ) {
+	static $queue = array();
+	if ( $form_id && ! isset( $queue[ $form_id ] ) ) {
+		$queue[ $form_id ] = $js;
+	}
+	return $queue;
+}
+
+/**
+ * Print the queued Custom JavaScript (wp_footer). Each form gets its own <script>, so a mistake in one
+ * form's code doesn't stop another form's code.
+ */
+function wpfw_print_custom_js() {
+	foreach ( wpfw_custom_js_queue() as $form_id => $js ) {
+		$form_id = absint( $form_id );
+		// The code is the admin's own JavaScript (saved only by users with "unfiltered_html"), printed as it is.
+		echo "<script id=\"wpfw-custom-js-{$form_id}\">\n(function () {\n"
+			. "\tvar formId = {$form_id};\n"
+			. "\tdocument.querySelectorAll('form.wpfw-form[data-form-id=\"{$form_id}\"]').forEach(function (form) {\n"
+			. "\t\ttry {\n\t\t\t(function (form, formId) {\n"
+			. $js // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Admin's code; can't close the tag (wpfw_is_safe_custom_code()).
+			. "\n\t\t\t})(form, formId);\n\t\t} catch (error) {\n"
+			. "\t\t\twindow.console && console.error('WP Form Wizard: error in the Custom JavaScript of form ' + formId, error);\n"
+			. "\t\t}\n\t});\n})();\n</script>\n";
+	}
 }
 
 /**
@@ -210,6 +311,12 @@ function wpfw_render_field_html( $field, $form_id ) {
 		if ( ! empty( $field['html_content'] ) ) {
 			echo '<div class="' . esc_attr( $class_attr ) . '">' . $field['html_content'] . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
+		return;
+	}
+
+	// Form Step: splits the form into steps. Not shown yet: the website shows the whole form as one page until
+	// the multi-step front end is built (docs/progress.md, "Multi-step forms").
+	if ( 'form_step' === $type ) {
 		return;
 	}
 
