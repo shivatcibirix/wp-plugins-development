@@ -69,7 +69,7 @@ foreach ( $args['fields'] as $key => $def ) :
 		<?php else : ?>
 
 			<div class="wpfw-setting-label-row">
-				<?php if ( 'radio' === $def['type'] ) : ?>
+				<?php if ( in_array( $def['type'], array( 'radio', 'key_value' ), true ) ) : ?>
 					<span class="wpfw-admin-label" id="<?php echo esc_attr( $id ); ?>-label"><?php echo esc_html( $def['label'] ); ?></span>
 				<?php else : ?>
 					<label class="wpfw-admin-label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $def['label'] ); ?></label>
@@ -90,6 +90,45 @@ foreach ( $args['fields'] as $key => $def ) :
 				$readonly = ! current_user_can( 'unfiltered_html' );
 				?>
 				<textarea id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" class="wpfw-control wpfw-code-input" data-wpfw-code="<?php echo esc_attr( isset( $def['language'] ) ? $def['language'] : 'css' ); ?>" rows="<?php echo absint( ! empty( $def['rows'] ) ? $def['rows'] : 12 ); ?>" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="<?php echo esc_attr( isset( $def['placeholder'] ) ? $def['placeholder'] : '' ); ?>"<?php echo $readonly ? ' readonly' : ''; ?><?php echo $described; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>><?php echo esc_textarea( $value ); ?></textarea>
+
+			<?php elseif ( 'key_value' === $def['type'] ) : ?>
+				<?php
+				// Rows of key + value (e.g. HTTP headers). Saved rows, then two empty rows to fill in (enough without
+				// JavaScript); admin.js adds and removes rows. Inputs: wpfw_settings[key][n][key|value].
+				$kv_rows   = is_array( $value ) ? array_values( $value ) : array();
+				$kv_rows[] = array();
+				$kv_rows[] = array();
+				$kv_key    = ! empty( $def['key_label'] ) ? $def['key_label'] : __( 'Key', 'wp-form-wizard' );
+				$kv_value  = ! empty( $def['value_label'] ) ? $def['value_label'] : __( 'Value', 'wp-form-wizard' );
+				?>
+				<div class="wpfw-kv" id="<?php echo esc_attr( $id ); ?>" role="group" aria-labelledby="<?php echo esc_attr( $id ); ?>-label"<?php echo $described; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>>
+					<div class="wpfw-kv-head" aria-hidden="true">
+						<span><?php echo esc_html( $kv_key ); ?></span>
+						<span><?php echo esc_html( $kv_value ); ?></span>
+					</div>
+					<div class="wpfw-kv-rows">
+						<?php foreach ( $kv_rows as $kv_index => $kv_row ) : ?>
+							<div class="wpfw-kv-row">
+								<input type="text" class="wpfw-control" name="<?php echo esc_attr( $name . '[' . $kv_index . '][key]' ); ?>"
+									value="<?php echo esc_attr( isset( $kv_row['key'] ) ? $kv_row['key'] : '' ); ?>"
+									placeholder="<?php echo esc_attr( isset( $def['key_placeholder'] ) ? $def['key_placeholder'] : '' ); ?>"
+									aria-label="<?php echo esc_attr( $kv_key ); ?>" autocomplete="off" spellcheck="false">
+								<input type="text" class="wpfw-control" name="<?php echo esc_attr( $name . '[' . $kv_index . '][value]' ); ?>"
+									value="<?php echo esc_attr( isset( $kv_row['value'] ) ? $kv_row['value'] : '' ); ?>"
+									placeholder="<?php echo esc_attr( isset( $def['value_placeholder'] ) ? $def['value_placeholder'] : '' ); ?>"
+									aria-label="<?php echo esc_attr( $kv_value ); ?>" autocomplete="off"<?php echo ! empty( $def['tag_target'] ) ? ' data-wpfw-tag-target="1"' : ''; ?>>
+								<button type="button" class="wpfw-icon-btn wpfw-kv-remove" title="<?php esc_attr_e( 'Remove row', 'wp-form-wizard' ); ?>">
+									<span class="dashicons dashicons-trash" aria-hidden="true"></span>
+									<span class="screen-reader-text"><?php esc_html_e( 'Remove row', 'wp-form-wizard' ); ?></span>
+								</button>
+							</div>
+						<?php endforeach; ?>
+					</div>
+					<button type="button" class="button-link wpfw-kv-add">
+						<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+						<?php esc_html_e( 'Add row', 'wp-form-wizard' ); ?>
+					</button>
+				</div>
 
 			<?php elseif ( 'textarea' === $def['type'] ) : ?>
 				<textarea id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" class="wpfw-control" rows="<?php echo absint( ! empty( $def['rows'] ) ? $def['rows'] : 3 ); ?>"<?php echo $described; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>><?php echo esc_textarea( $value ); ?></textarea>
@@ -143,7 +182,7 @@ foreach ( $args['fields'] as $key => $def ) :
 				<?php
 				// Secrets are never printed (and stored encrypted). Empty = keep the saved value.
 				$has_saved  = '' !== (string) $value;
-				$unreadable = wpfw_secret_unreadable( $key );
+				$unreadable = isset( $def['unreadable'] ) ? (bool) $def['unreadable'] : wpfw_secret_unreadable( $key );
 				?>
 				<input type="password" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="" class="wpfw-control" autocomplete="new-password"
 					placeholder="<?php echo $has_saved ? esc_attr__( 'Saved. Leave empty to keep it.', 'wp-form-wizard' ) : ''; ?>"<?php echo $described; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>>
@@ -172,6 +211,9 @@ foreach ( $args['fields'] as $key => $def ) :
 					} elseif ( 'url' === $def['type'] ) {
 						echo 'inputmode="url" placeholder="https://"';
 					}
+					if ( 'url' !== $def['type'] && ! empty( $def['placeholder'] ) ) {
+						echo ' placeholder="' . esc_attr( $def['placeholder'] ) . '"';
+					}
 					?>
 					<?php echo $described; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>>
 			<?php endif; ?>
@@ -193,7 +235,7 @@ foreach ( $args['fields'] as $key => $def ) :
 		<?php if ( ! empty( $def['tags'] ) && is_array( $def['tags'] ) ) : ?>
 			<!-- Placeholder tags: a click inserts the tag where the cursor was last (this box or another "tag_target" box). -->
 			<div class="wpfw-tags" data-wpfw-tags-for="<?php echo esc_attr( $id ); ?>">
-				<p class="wpfw-tags-help"><?php esc_html_e( 'Click a tag to insert it where the cursor is (in this box or in another box that accepts tags). Tags are replaced by the submission\'s data when the email is sent.', 'wp-form-wizard' ); ?></p>
+				<p class="wpfw-tags-help"><?php echo esc_html( ! empty( $def['tags_help'] ) ? $def['tags_help'] : __( 'Click a tag to insert it where the cursor is (in this box or in another box that accepts tags). Tags are replaced by the submission\'s data when the email is sent.', 'wp-form-wizard' ) ); ?></p>
 				<div class="wpfw-tags-list">
 					<?php foreach ( $def['tags'] as $tag => $tag_label ) : ?>
 						<button type="button" class="wpfw-tag" data-wpfw-tag="<?php echo esc_attr( $tag ); ?>" title="<?php echo esc_attr( $tag_label ); ?>">

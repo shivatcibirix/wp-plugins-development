@@ -26,6 +26,8 @@
  *   includes/notifications.php  Email notifications: storage, placeholder tags, sending (SMTP).
  *   includes/confirmation.php   What visitors see after submitting: message, Hide / Reset Form, redirects.
  *   includes/entry-crm.php   CRM results per entry (stored in wpfw_entry_details as "crm:{slug}").
+ *   includes/integrations.php  Integrations registry (Webhook, CRMs): definitions, on/off state.
+ *   includes/webhooks.php    Global webhooks (every entry of every form): storage (option wpfw_webhooks).
  *   includes/frontend.php    Shortcode, field rendering, public assets.
  *   includes/ajax.php        AJAX submit handler.
  *   admin/admin.php          Admin menu, admin assets, URL helpers, page callbacks.
@@ -59,7 +61,9 @@ require_once WPFW_PATH . 'includes/validation.php';
 require_once WPFW_PATH . 'includes/security.php';
 require_once WPFW_PATH . 'includes/entries.php';
 require_once WPFW_PATH . 'includes/entry-crm.php';
+require_once WPFW_PATH . 'includes/integrations.php'; // Uses entry-crm.php (slugs, labels).
 require_once WPFW_PATH . 'includes/notifications.php';
+require_once WPFW_PATH . 'includes/webhooks.php';
 require_once WPFW_PATH . 'includes/confirmation.php';
 require_once WPFW_PATH . 'includes/frontend.php';
 require_once WPFW_PATH . 'includes/block.php'; // Block editor block (uses frontend.php).

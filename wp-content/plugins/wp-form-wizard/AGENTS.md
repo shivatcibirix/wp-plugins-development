@@ -43,6 +43,9 @@ privacy need a setting and sensible defaults):
    Keep steps small. Don't build ahead. Ask before larger redesigns.
 6. **WordPress.org standards.** Sanitize all input, escape all output, nonce plus `current_user_can( wpfw_capability() )`
    on every action, `$wpdb->prepare()` for every query with values, no external requests or CDNs.
+   **Exception** (owner, 2026-12-22): Integrations (`includes/integrations.php`) may send entry data from the
+   server (`wp_remote_*`) to services the admin set up themselves: a Webhook URL, a CRM's API. Never to us or to
+   any service the admin didn't configure, and never from the visitor's browser.
 7. **Never read anything outside `wp-content/plugins/`.** Don't open, grep, list or cat files elsewhere: not the
    WordPress root, WordPress core (`wp-admin/`, `wp-includes/`), `wp-content/uploads/`, or the owner's other folders.
    This applies even if the editor shows such a file as open. If something outside seems needed, ask the owner.
@@ -97,6 +100,8 @@ includes/                 Loaded on front end and admin
   uploads.php             File upload checks and storage (uploads/wp-form-wizard/)
   entries.php             Entry insert / query / count / trash / delete, lead tracking columns (UTM etc.)
   entry-crm.php           CRM results per entry, stored in wpfw_entry_details as "crm:{slug}"
+  integrations.php        Integrations registry (Webhook, later CRMs): definitions, on/off state (option wpfw_integrations)
+  webhooks.php            Global webhooks, every entry of every form: storage (option wpfw_webhooks; secret encrypted)
   notifications.php       Email notifications: storage (wpfw_form_meta), tags, sending via wp_mail (+ SMTP)
   confirmation.php        After a submission: message (tags, safe HTML), Hide / Reset Form, redirect + query string
   frontend.php            Shortcode [wp_form_wizard id="X"], rendering, preview (/?wpfw_preview=X)
@@ -107,9 +112,11 @@ admin/                    Admin only
   admin.php               Menu, assets, shared admin helpers, URL helpers
   forms.php               All Forms screen + its AJAX actions
   form-editor.php         Form editor data, palette, save AJAX
-  form-settings.php       A form's Form Settings screen: sections (Confirmation, Email Notifications, Custom CSS/JS,
-                          placeholder), save
+  form-settings.php       A form's Form Settings screen: sections (Confirmation, Email Notifications, Custom CSS/JS),
+                          save
   form-notifications.php  Form Settings > Email Notifications: list, editor, actions
+  integrations.php        Form Wizard > Integrations screen (menu item below Global Settings): cards + on/off switch
+  webhooks.php            Integrations > Webhook > Settings: list of global webhooks, editor, actions
   entries.php             Entries list + single entry, actions, bulk actions, notices
   entries-export.php      CSV export
   settings.php            Global Settings screen: setting definitions, validation, save
@@ -155,6 +162,9 @@ docs/                     Notes for developers / AI agents (not needed at runtim
 - **New per-form setting:** add it to a section in `wpfw_form_settings_sections()` (`admin/form-settings.php`), same
   definitions as global settings, plus a default in `wpfw_default_form_settings()`. Read it with
   `wpfw_get_form_settings( $form )`. A new menu group goes in `wpfw_form_settings_groups()`.
+- **New integration** (CRM, webhook...): add a definition to `wpfw_integrations()` (`includes/integrations.php`,
+  keys explained at the top of that file) or with the `wpfw_integrations` filter. It then gets a card on the
+  Integrations screen. `auth` is `none`, `api_key` or `oauth2` (the last two are not built yet).
 - **New admin screen:** add it to `wpfw_admin_pages()` and the menu in `admin/admin.php`, and create `admin/views/{name}.php`.
 - **Table change:** edit the SQL in `includes/install.php` **and** bump `WPFW_DB_VERSION`.
 

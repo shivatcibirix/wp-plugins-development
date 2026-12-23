@@ -7,7 +7,7 @@
  *   1. Helpers   send(), toast(); row links, confirm prompts, entries checkboxes
  *   2. Shortcode copy
  *   3. All Forms: duplicate, delete, status toggle
- *   4. Settings: sidebar menu groups, show_if rows
+ *   4. Settings: sidebar menu groups, show_if rows, tag buttons, key / value rows ("Add row")
  */
 (function ($) {
 	'use strict';
@@ -227,6 +227,7 @@
 	/*
 	 * Settings with "show_if" (data-wpfw-show-if='{"other_key":["v1","v2"],"toggle_key":["1"]}'):
 	 * shown only while EVERY listed setting has one of its values. Toggles count as "1" (on) / "0" (off).
+	 * Any element can use it, not only setting rows (e.g. the webhook editor's OAuth "Test Connection" box).
 	 * Display only; the server saves everything.
 	 */
 	function settingValue(key) {
@@ -242,7 +243,7 @@
 	}
 
 	function applySettingsShowIf() {
-		$('.wpfw-setting-row[data-wpfw-show-if]').each(function () {
+		$('[data-wpfw-show-if]').each(function () {
 			var conditions = {};
 			var show = true;
 
@@ -263,7 +264,7 @@
 		});
 	}
 
-	if ($('.wpfw-setting-row[data-wpfw-show-if]').length) {
+	if ($('[data-wpfw-show-if]').length) {
 		applySettingsShowIf();
 		$(document).on('change', '.wpfw-settings [name^="wpfw_settings["]', applySettingsShowIf);
 	}
@@ -298,7 +299,15 @@
 	});
 
 	$(document).on('click', '.wpfw-tag', function () {
-		var $target = $lastTagTarget && $lastTagTarget.length ? $lastTagTarget : $('#' + $(this).closest('.wpfw-tags').attr('data-wpfw-tags-for'));
+		var $target = $lastTagTarget && $lastTagTarget.length && document.body.contains($lastTagTarget.get(0)) ? $lastTagTarget : $('#' + $(this).closest('.wpfw-tags').attr('data-wpfw-tags-for'));
+
+		// Key / value rows: the tags belong to the whole group; use its first empty value box (else the last one).
+		if ($target.is('.wpfw-kv')) {
+			var $boxes = $target.find('[data-wpfw-tag-target]');
+			var $empty = $boxes.filter(function () { return this.value === ''; });
+			$target = $empty.length ? $empty.first() : $boxes.last();
+		}
+
 		var el = $target.get(0);
 		var tag = $(this).attr('data-wpfw-tag');
 
@@ -320,6 +329,42 @@
 		el.focus();
 		el.setSelectionRange(start + tag.length, start + tag.length);
 		$target.trigger('input');
+	});
+
+	/*
+	 * Setting type "key_value" (e.g. a webhook's headers): "Add row" copies the last row with empty boxes,
+	 * the bin removes a row (the last one is only emptied). Only helps typing: empty rows are dropped and
+	 * every row is checked on the server. Row numbers in the input names don't need to be in order.
+	 */
+	$(document).on('click', '.wpfw-kv-add', function () {
+		var $rows = $(this).closest('.wpfw-kv').find('.wpfw-kv-rows');
+		var next = 0;
+
+		$rows.find('input[name]').each(function () {
+			var match = /\[(\d+)\]\[(?:key|value)\]$/.exec(this.name);
+			if (match) {
+				next = Math.max(next, parseInt(match[1], 10) + 1);
+			}
+		});
+
+		var $row = $rows.children('.wpfw-kv-row').last().clone();
+		$row.find('input').each(function () {
+			this.value = '';
+			this.name = this.name.replace(/\[\d+\](\[(?:key|value)\])$/, '[' + next + ']$1');
+		});
+		$rows.append($row);
+		$row.find('input').first().trigger('focus');
+	});
+
+	$(document).on('click', '.wpfw-kv-remove', function () {
+		var $row = $(this).closest('.wpfw-kv-row');
+
+		if ($row.siblings('.wpfw-kv-row').length) {
+			$row.closest('.wpfw-kv').find('.wpfw-kv-add').trigger('focus');
+			$row.remove();
+		} else {
+			$row.find('input').val('').first().trigger('focus');
+		}
 	});
 
 	/*

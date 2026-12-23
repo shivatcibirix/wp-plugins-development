@@ -14,7 +14,7 @@ editing the plugin's files. When you add a hook to the plugin, add it here too.
 | `wpfw_hide_admin_notices` (F) | `$hide` (true) | Hide other plugins' / WordPress' admin notices on the plugin's screens. Return false to show them |
 | `wpfw_form_tabs` (F) | `$tabs, $form_id` | Tabs in the top bar on a form's screens (key => `label`, `url`): Form Editor, Form Settings, Form Entries |
 | `wpfw_form_settings_screen` (A) | `$form, $section_key` | Print extra content in a section of a form's Form Settings screen (inside its form, after the settings) |
-| `wpfw_form_settings_groups` (F) | `$groups` | Groups of a form's Form Settings sidebar menu (`title`, `icon`): Settings, Email Notifications, Integrations |
+| `wpfw_form_settings_groups` (F) | `$groups` | Groups of a form's Form Settings sidebar menu (`title`, `icon`): Settings, Email Notifications, Custom CSS/JS |
 | `wpfw_form_settings_sections` (F) | `$sections, $form` | Sections and settings of a form's Form Settings screen (same definitions as Global Settings; `coming_soon` = placeholder) |
 | `wpfw_form_settings_screen_errors` (F) | `$errors, $clean, $form, $section_key` | Errors of a Form Settings save (one section at a time). Any error stops the save |
 | `wpfw_form_settings_saved` (A) | `$form_id, $settings, $section_key` | After a section of a form's Form Settings is saved |
@@ -100,6 +100,29 @@ custom field type (load the script before `form-editor.js`).
 | `wpfw_block_html` (F) | `$output, $form_id, $attributes` | HTML of the "WP Form Wizard" block (the form inside its wrapper) |
 | `wpfw_block_forms` (F) | `$forms` | Forms in the block's dropdown: list of `id`, `title` (default: published). Everyone who can edit posts sees it |
 | `wpfw_after_submission` (A) | `$entry_id, $form, $clean` | After a successful submission (e.g. send email, CRM). The email notifications run here (priority 10) |
+
+## Integrations (`includes/integrations.php`, `admin/integrations.php`)
+
+| Hook | Args | Purpose |
+|---|---|---|
+| `wpfw_integrations` (F) | `$integrations` | Available integrations, slug => definition (`title`, `description`, `icon`, `category`, `auth`, `is_ready`, `settings`). Each one gets a card on Form Wizard > Integrations; with a `settings` callback also a "Settings" link |
+| `wpfw_integration_categories` (F) | `$categories` | Category labels on the cards (key => label): `crm`, `marketing`, `automation`, `other` |
+| `wpfw_integration_toggled` (A) | `$slug, $enabled` | After an integration was switched on or off |
+
+## Webhooks (`includes/webhooks.php`, `admin/webhooks.php`)
+
+Webhooks are global: each one gets every entry of every form.
+
+| Hook | Args | Purpose |
+|---|---|---|
+| `wpfw_default_webhook` (F) | `$defaults` | Settings of a new webhook |
+| `wpfw_webhook_fields` (F) | `$fields` | Settings in the webhook editor (same definitions as Global Settings) |
+| `wpfw_webhook_errors` (F) | `$errors, $clean, $webhook_id` | Errors when saving a webhook. Any error stops the save |
+| `wpfw_sanitize_webhook` (F) | `$clean, $raw` | A webhook's settings before they are saved (the secret is encrypted after this) |
+| `wpfw_webhook_saved` (A) | `$webhook_id, $clean` | After a webhook is saved (`$clean` without the secret) |
+| `wpfw_webhook_action_{action}` (A) | `$webhook_id, $webhook` | Custom list action (GET link with nonce `wpfw_webhook_{action}_{id}`) |
+| `wpfw_oauth_token_request` (F) | `$args, $webhook` | Arguments of the OAuth token request (`wp_safe_remote_post()`): `timeout`, `redirection`, `headers`, `body`. E.g. add an `audience` to the body |
+| `wpfw_oauth_tested` (A) | `$webhook_id, $result` | After "Test Connection": `ok`, `message` (failure), `expires_in`, `scope`. Never the token |
 
 ## Email notifications (`includes/notifications.php`, `admin/form-notifications.php`)
 

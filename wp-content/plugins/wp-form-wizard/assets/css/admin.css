@@ -1737,7 +1737,8 @@ tr:focus-within .wpfw-row-actions {
 	border-radius: 0 0 var(--wpfw-radius) var(--wpfw-radius);
 }
 
-/* Global Settings > SMTP: "Send a Test Email" box below the Save button (admin/views/settings-test-email.php). */
+/* Global Settings > SMTP: "Send a Test Email" box below the Save button (admin/views/settings-test-email.php).
+   The webhook editor's OAuth "Test Connection" box (admin/views/webhook-oauth-test.php) uses the same classes. */
 .wpfw-settings-actions:has(+ .wpfw-test-email) {
 	border-radius: 0;
 }
@@ -1970,4 +1971,246 @@ body.wpfw-modal-open {
 	vertical-align: -2px;
 	border: 1px solid rgba(0, 0, 0, 0.15);
 	border-radius: 3px;
+}
+
+/* ---------- Integrations screen (admin/views/integrations.php) ----------
+   A grid of cards, one per integration, like Fluent Forms > Integrations. */
+
+.wpfw-integrations-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 20px;
+}
+
+.wpfw-integration-card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 20px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wpfw-integration-card.is-enabled {
+	border-color: #b9dcff;
+	box-shadow: 0 1px 3px rgba(26, 126, 251, 0.08);
+}
+
+.wpfw-integration-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.wpfw-integration-icon.dashicons {
+	flex: 0 0 auto;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--wpfw-radius);
+	background: #e8f2ff;
+	color: var(--wpfw-primary);
+	font-size: 24px;
+	line-height: 44px;
+	text-align: center;
+}
+
+.wpfw-wrap .wpfw-integration-title {
+	margin: 0 0 2px;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--wpfw-text);
+}
+
+.wpfw-integration-category {
+	color: var(--wpfw-muted);
+	font-size: 12px;
+}
+
+.wpfw-integration-desc {
+	flex: 1 1 auto;
+	margin: 0;
+	color: var(--wpfw-text);
+}
+
+.wpfw-integration-auth {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	font-size: 12px;
+}
+
+.wpfw-integration-auth .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.wpfw-integration-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--wpfw-border);
+}
+
+.wpfw-integration-foot form {
+	margin: 0;
+}
+
+/* "Settings" link of a card: sits right, next to the switch. */
+.wpfw-integration-settings {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	margin-left: auto;
+	color: var(--wpfw-primary);
+	text-decoration: none;
+}
+
+.wpfw-integration-settings .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.wpfw-integration-status-off {
+	background: var(--wpfw-bg-soft);
+	color: var(--wpfw-muted);
+}
+
+.wpfw-integration-status-needs_setup {
+	background: #fff4e0;
+	color: #a15c00;
+}
+
+.wpfw-integration-status-active {
+	background: #e3f8f1;
+	color: #007a57;
+}
+
+/* The on/off switch as a submit button (role="switch", aria-checked): same look as .wpfw-switch with a checkbox. */
+.wpfw-switch-button {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.wpfw-switch-button[aria-checked="true"] .wpfw-switch-slider {
+	background: var(--wpfw-success);
+}
+
+.wpfw-switch-button[aria-checked="true"] .wpfw-switch-slider::after {
+	transform: translateX(16px);
+}
+
+.wpfw-switch-button:focus {
+	outline: none;
+}
+
+.wpfw-switch-button:focus-visible .wpfw-switch-slider {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wpfw-primary);
+}
+
+/* ---------- Setting type "key_value" (admin/views/settings-fields.php): rows of key + value ----------
+   Used by a webhook's headers and "Fields to Send". Two inputs and a bin button per row. */
+
+.wpfw-kv-head,
+.wpfw-kv-row {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 32px;
+	gap: 8px;
+	align-items: center;
+}
+
+.wpfw-kv-head {
+	margin-bottom: 4px;
+	color: var(--wpfw-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.wpfw-kv-row + .wpfw-kv-row {
+	margin-top: 8px;
+}
+
+.wpfw-kv-row .wpfw-control {
+	width: 100%;
+}
+
+.wpfw-kv-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: var(--wpfw-muted);
+	cursor: pointer;
+}
+
+.wpfw-kv-remove:hover,
+.wpfw-kv-remove:focus-visible {
+	background: #fdecec;
+	color: var(--wpfw-danger);
+}
+
+.wpfw-kv .wpfw-kv-add {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin-top: 10px;
+	color: var(--wpfw-primary);
+	text-decoration: none;
+}
+
+.wpfw-kv .wpfw-kv-add .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+/* Without JavaScript "Add row" and the bins do nothing, so they are hidden (WordPress keeps "no-js" on the admin
+   <body> until its script runs). Two empty rows are always printed instead. */
+.no-js .wpfw-kv-add,
+.no-js .wpfw-kv-remove {
+	display: none;
+}
+
+@media (max-width: 600px) {
+	.wpfw-kv-head {
+		display: none;
+	}
+
+	.wpfw-kv-row {
+		grid-template-columns: minmax(0, 1fr) 32px;
+	}
+
+	.wpfw-kv-row .wpfw-control + .wpfw-control {
+		grid-row: 2;
+	}
+}
+
+/* Webhooks list: the request method in front of the URL. */
+.wpfw-webhook-method {
+	margin-right: 4px;
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: var(--wpfw-bg-soft);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+/* Elements with data-wpfw-show-if outside setting rows (e.g. the OAuth "Test Connection" box) are hidden by admin.js. */
+.wpfw-test-email[hidden] {
+	display: none;
+}
+
+/* The OAuth "Test Connection" box's help lines. */
+.wpfw-oauth-test > .wpfw-setting-help + .wpfw-setting-help {
+	margin-top: -8px;
 }

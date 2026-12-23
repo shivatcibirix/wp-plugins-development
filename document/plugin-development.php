@@ -12,8 +12,9 @@ css/js/media may be different for admin and public use, so write these like ment
 ├── public/
 │   ├── css/
 │   └── js/
-
-
+do not write huge code in one file, try to break them in chunks.
+hide notice from other plugins.
+follow all wordpress coding standard with security, sanitization everything.
 
 Wordpress doesn't read .env files.
 We have 50 plus websites some site uses custom forms, some site uses gravity forms.

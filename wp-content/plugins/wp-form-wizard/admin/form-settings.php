@@ -19,8 +19,9 @@
  *     A section with a 'render' callback prints its own content: function ( $form, $section ).
  *   - Custom CSS/JS: code printed with the form on the website (includes/frontend.php), like Fluent Forms.
  *     Only users with "unfiltered_html" can change it (setting type "code", admin/settings.php).
- *   - Integrations: "Coming soon" placeholder in the menu (no settings yet).
- *     A section with 'coming_soon' => true shows a placeholder instead of a form.
+ *   - A section with 'coming_soon' => true shows a placeholder instead of a form (none at the moment).
+ *     Integrations (CRM, mailing lists, webhooks) were a placeholder here until 2026-12-21; the owner removed them.
+ *     Webhooks are global (Form Wizard > Integrations > Webhook, owner 2026-12-22), not per form.
  *
  * Add a section from other code:
  *   add_filter( 'wpfw_form_settings_sections', function ( $sections, $form ) {
@@ -53,10 +54,6 @@ function wpfw_form_settings_groups() {
 			'notifications' => array(
 				'title' => __( 'Email Notifications', 'wp-form-wizard' ),
 				'icon'  => 'dashicons-email-alt',
-			),
-			'integrations'  => array(
-				'title' => __( 'Integrations', 'wp-form-wizard' ),
-				'icon'  => 'dashicons-admin-plugins',
 			),
 			'custom_code'   => array(
 				'title' => __( 'Custom CSS/JS', 'wp-form-wizard' ),
@@ -173,14 +170,6 @@ function wpfw_form_settings_sections( $form ) {
 			),
 			// Code printed with this form on the website (owner, 2026-12-21, like Fluent Forms > Custom CSS/JS).
 			'custom_css_js'       => wpfw_custom_code_section( $form ),
-			// Placeholder (owner, 2026-12-14: "create the screen with dummy data"). No settings yet.
-			'integrations'        => array(
-				'group'       => 'integrations',
-				'title'       => __( 'Integrations', 'wp-form-wizard' ),
-				'description' => __( 'Send the entries of this form to other services, such as a CRM or a mailing list.', 'wp-form-wizard' ),
-				'coming_soon' => true,
-				'fields'      => array(),
-			),
 		),
 		$form
 	);

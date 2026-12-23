@@ -19,6 +19,8 @@ require_once WPFW_PATH . 'admin/settings.php';
 require_once WPFW_PATH . 'admin/test-email.php'; // Global Settings > SMTP: "Send Test Email".
 require_once WPFW_PATH . 'admin/form-settings.php'; // Uses the settings screen helpers above.
 require_once WPFW_PATH . 'admin/form-notifications.php';
+require_once WPFW_PATH . 'admin/integrations.php'; // Form Wizard > Integrations (cards with on/off switches).
+require_once WPFW_PATH . 'admin/webhooks.php'; // Integrations > Webhook > Settings: the list of global webhooks.
 
 /**
  * Admin pages shown in the plugin's top navigation (slug => label).
@@ -29,9 +31,10 @@ function wpfw_admin_pages() {
 	return apply_filters(
 		'wpfw_admin_pages',
 		array(
-			'wpfw-forms'    => __( 'All Forms', 'wp-form-wizard' ),
-			'wpfw-entries'  => __( 'Entries', 'wp-form-wizard' ),
-			'wpfw-settings' => __( 'Global Settings', 'wp-form-wizard' ),
+			'wpfw-forms'        => __( 'All Forms', 'wp-form-wizard' ),
+			'wpfw-entries'      => __( 'Entries', 'wp-form-wizard' ),
+			'wpfw-settings'     => __( 'Global Settings', 'wp-form-wizard' ),
+			'wpfw-integrations' => __( 'Integrations', 'wp-form-wizard' ),
 		)
 	);
 }
@@ -55,6 +58,7 @@ function wpfw_admin_menu() {
 	add_submenu_page( 'wpfw-forms', __( 'All Forms', 'wp-form-wizard' ), __( 'All Forms', 'wp-form-wizard' ), $cap, 'wpfw-forms', 'wpfw_render_forms_page' );
 	add_submenu_page( 'wpfw-forms', __( 'Entries', 'wp-form-wizard' ), __( 'Entries', 'wp-form-wizard' ), $cap, 'wpfw-entries', 'wpfw_render_entries_page' );
 	add_submenu_page( 'wpfw-forms', __( 'Global Settings', 'wp-form-wizard' ), __( 'Global Settings', 'wp-form-wizard' ), $cap, 'wpfw-settings', 'wpfw_render_settings_page' );
+	add_submenu_page( 'wpfw-forms', __( 'Integrations', 'wp-form-wizard' ), __( 'Integrations', 'wp-form-wizard' ), $cap, 'wpfw-integrations', 'wpfw_render_integrations_page' );
 }
 add_action( 'admin_menu', 'wpfw_admin_menu' );
 
@@ -124,6 +128,7 @@ add_action( 'in_admin_header', 'wpfw_hide_admin_notices', 1000 );
 function wpfw_removable_query_args( $args ) {
 	$args[] = 'wpfw_notice';
 	$args[] = 'wpfw_count'; // Number shown in bulk notices.
+	$args[] = 'wpfw_integration'; // Integration named in the Integrations screen's notice.
 	return $args;
 }
 add_filter( 'removable_query_args', 'wpfw_removable_query_args' );

@@ -50,6 +50,12 @@
  *                                       Shown in WordPress' code editor where it is loaded (wp_enqueue_code_editor()).
  *                                       Only users with the "unfiltered_html" capability may change it (others see it
  *                                       read-only and the saved value is kept). <style> / <script> tags are refused.
+ *   key_value (key_label, value_label, key_placeholder, value_placeholder, required, max_rows, key_max_length,
+ *             max_length, key_pattern + key_pattern_message, unique_keys) Rows of key + value, e.g. HTTP headers.
+ *                                       Saved as a list of array( 'key', 'value' ); empty rows are dropped
+ *                                       (wpfw_sanitize_key_value_rows()). "Add row" / remove buttons need JavaScript;
+ *                                       without it, two empty rows are always there to fill in.
+ *                                       'tag_target' => true lets tag buttons insert into the value boxes.
  *
  * Extra keys for any setting:
  *   width    full (default) | half | third: share of the row. Settings next to each other in the list sit side
@@ -60,6 +66,9 @@
  *   style    (radio) 'boxed': each option in a bordered box, like Fluent Forms' radio buttons.
  *   tags     array( '{tag}' => description ): tag buttons under the control that insert a tag at the cursor
  *            (also into a visual editor). Give other boxes 'tag_target' => true to let the buttons insert there.
+ *            tags_help: the text above the buttons (default: about emails).
+ *   unreadable (password) true: show "the saved value can no longer be read". Default: checks the global
+ *            settings (wpfw_secret_unreadable()); secrets stored elsewhere (a webhook's) pass their own answer.
  *   tooltip  Text in an "i" icon next to the label (like Fluent Forms).
  *   show_if  array( 'other_key' => 'value' ): shown only while that setting has that value. A list of values
  *            means "one of these"; several keys mean "all of them", e.g.
@@ -563,6 +572,15 @@ function wpfw_sanitize_setting_fields( $fields, $raw, $clear = array(), $stored 
 	$errors = array();
 
 	foreach ( $fields as $key => $def ) {
+		// Rows of key + value (e.g. a webhook's headers): an array, not a string.
+		if ( 'key_value' === $def['type'] ) {
+			list( $clean[ $key ], $error ) = wpfw_sanitize_key_value_rows( isset( $raw[ $key ] ) ? $raw[ $key ] : array(), $def );
+			if ( '' !== $error ) {
+				$errors[ $key ] = $error;
+			}
+			continue;
+		}
+
 		$value = isset( $raw[ $key ] ) ? $raw[ $key ] : '';
 		$value = is_array( $value ) ? '' : (string) $value;
 		$label = $def['label'];
@@ -698,6 +716,80 @@ function wpfw_sanitize_setting_fields( $fields, $raw, $clear = array(), $stored 
 	}
 
 	return array( $clean, $errors );
+}
+
+/**
+ * Clean the rows of a "key_value" setting: array( array( 'key' => ..., 'value' => ... ), ... ).
+ *
+ * Rows with neither key nor value are dropped (the screen always prints a few empty rows). Line breaks and other
+ * control characters are removed (the values may become HTTP headers). Definition options:
+ *   required           At least one row.
+ *   max_rows           Default 50.
+ *   key_max_length     Default 100.  max_length  Most characters of a value, default 1000.
+ *   key_pattern        Regex a key must match, with key_pattern_message as the error.
+ *   unique_keys        Default true: a key may be used once (compared without upper / lower case).
+ *
+ * @param mixed $rows Submitted rows (unslashed).
+ * @param array $def  Setting definition.
+ * @return array( array $rows, string $error ) $error is '' when the rows are fine.
+ */
+function wpfw_sanitize_key_value_rows( $rows, $def ) {
+	$label     = $def['label'];
+	$max_rows  = isset( $def['max_rows'] ) ? (int) $def['max_rows'] : 50;
+	$key_max   = isset( $def['key_max_length'] ) ? (int) $def['key_max_length'] : 100;
+	$value_max = isset( $def['max_length'] ) ? (int) $def['max_length'] : 1000;
+	$unique    = ! isset( $def['unique_keys'] ) || $def['unique_keys'];
+	$clean     = array();
+	$errors    = array();
+	$seen      = array();
+
+	$strip = function ( $text ) {
+		return trim( (string) preg_replace( '/[\x00-\x1F\x7F]/', '', wp_check_invalid_utf8( is_scalar( $text ) ? (string) $text : '' ) ) );
+	};
+
+	foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+		$row_key   = is_array( $row ) && isset( $row['key'] ) ? $strip( $row['key'] ) : '';
+		$row_value = is_array( $row ) && isset( $row['value'] ) ? $strip( $row['value'] ) : '';
+
+		if ( '' === $row_key && '' === $row_value ) {
+			continue;
+		}
+
+		$clean[] = array(
+			'key'   => $row_key,
+			'value' => $row_value,
+		);
+
+		if ( '' === $row_key ) {
+			/* translators: %s: setting name */
+			$errors[] = sprintf( __( '%s: every row with a value needs a key.', 'wp-form-wizard' ), $label );
+		} elseif ( mb_strlen( $row_key ) > $key_max ) {
+			/* translators: 1: setting name, 2: maximum characters */
+			$errors[] = sprintf( __( '%1$s: a key must not exceed %2$d characters.', 'wp-form-wizard' ), $label, $key_max );
+		} elseif ( ! empty( $def['key_pattern'] ) && ! preg_match( $def['key_pattern'], $row_key ) ) {
+			$errors[] = isset( $def['key_pattern_message'] ) ? sprintf( $def['key_pattern_message'], $row_key ) : $label;
+		} elseif ( $unique && isset( $seen[ strtolower( $row_key ) ] ) ) {
+			/* translators: 1: setting name, 2: the key */
+			$errors[] = sprintf( __( '%1$s: the key "%2$s" is used more than once.', 'wp-form-wizard' ), $label, $row_key );
+		}
+		$seen[ strtolower( $row_key ) ] = true;
+
+		if ( mb_strlen( $row_value ) > $value_max ) {
+			/* translators: 1: setting name, 2: maximum characters */
+			$errors[] = sprintf( __( '%1$s: a value must not exceed %2$d characters.', 'wp-form-wizard' ), $label, $value_max );
+		}
+	}
+
+	if ( count( $clean ) > $max_rows ) {
+		/* translators: 1: setting name, 2: maximum number of rows */
+		$errors[] = sprintf( __( '%1$s: use at most %2$d rows.', 'wp-form-wizard' ), $label, $max_rows );
+	} elseif ( ! empty( $def['required'] ) && ! $clean ) {
+		/* translators: %s: setting name */
+		$errors[] = sprintf( __( '%s: add at least one row.', 'wp-form-wizard' ), $label );
+	}
+
+	// One message is enough: the first problem found.
+	return array( $clean, $errors ? reset( $errors ) : '' );
 }
 
 /**

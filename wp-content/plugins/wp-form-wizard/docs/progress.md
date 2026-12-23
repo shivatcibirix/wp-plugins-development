@@ -123,8 +123,10 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
     same rule as WordPress' Custom HTML block and Fluent Forms. `<style>` / `<script>` tags and HTML comments are
     refused on save and checked again before printing (`wpfw_is_safe_custom_code()`), so the code can't close
     its tag. Max 50,000 characters each.
-- **Integrations**: "Coming soon" placeholder (owner: "create the screen with dummy data"). A section with
-  `coming_soon => true` shows a placeholder card and no Save button; saving it is refused.
+- **Integrations** placeholder **removed** (owner, 2026-12-21: "we will do this in another section"). Sending
+  entries to CRMs / mailing lists / webhooks is being built as its own menu item, Form Wizard > Integrations
+  (2026-12-22). Webhooks there are global (all forms), so Form Settings has no Integrations section. The generic `coming_soon => true`
+  section option stays (placeholder card, no Save button, saving refused), unused for now.
 - A section with a `render` callback prints its own content (used by Email Notifications) and is not saved by
   the Form Settings save handler.
 
@@ -342,8 +344,67 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
   **Not tested:** the table upgrade/cleanup and the CRM functions against the database.
   They run on the site's next page load; check in phpMyAdmin.
 
+### Integrations, step 1: menu and cards (owner, 2026-12-22; `includes/integrations.php`, `admin/integrations.php`)
+- **Own menu item** "Integrations", below Global Settings (also in the plugin's top bar; owner's choice).
+- **Screen:** a grid of cards like Fluent Forms > Integrations: icon, name, category, description, how it connects
+  ("Set up in each form" / "API key" / "OAuth sign-in"), a status badge (Off / Needs setup / Active) and an on/off switch.
+  - The switch is a submit button (`role="switch"`) in a small POST form per card: full page load, nonce
+    `wpfw_toggle_integration_{slug}` + capability, redirect with `?wpfw_notice=integration_on|integration_off`.
+- **Registry:** `wpfw_integrations()` (filter `wpfw_integrations`). Each definition has `title`, `description`, `icon`,
+  `category`, `auth` (`none` | `api_key` | `oauth2`) and an optional `is_ready` callback.
+  Only one integration so far: **Webhook** (`auth` = `none`; its webhooks and their keys are on its Settings screen).
+- **State:** option `wpfw_integrations` = `array( slug => array( 'enabled' => 0|1 ) )`.
+  `wpfw_active_integrations()` = switched on and set up (the ones entries can be sent to).
+- **Nothing is sent yet.** A card with a `settings` callback gets a "Settings" link (`&integration={slug}`), see steps 2-3.
+- **Tested:** `php -l` on the changed PHP files, CSS braces balanced. **Not checked in a browser yet.**
+
+### Integrations, steps 2-3: global webhooks (owner, 2026-12-22; `includes/webhooks.php`, `admin/webhooks.php`)
+- **Global, not per form** (owner changed it the same day, after per-form webhooks were built): every webhook receives
+  every entry of **every** form with **all** its fields; no per-form choice, no field mapping. Several webhooks allowed.
+- **Where:** Form Wizard > Integrations > Webhook card > **Settings** (`?page=wpfw-integrations&integration=webhook`).
+  Any integration with a `settings` callback gets that link and the frame `admin/views/integration-settings.php`.
+  Form Settings has no Integrations section any more.
+- **Card status:** "Needs setup" until at least one webhook is switched on and has a URL (`is_ready` =
+  `wpfw_has_enabled_webhooks()`). The list can be managed while the integration is off; a warning says nothing is sent.
+- **List** like Email Notifications: Name (Edit | Duplicate | Switch on/off | Delete with confirm), method + URL,
+  On/Off pill, "Add Webhook". An info note says webhooks are not sent yet (remove it in step 4).
+- **Editor** (like Fluent Forms' WebHook feed, without the body mapping): Name, Request URL (http/https), Request Method
+  (POST/GET/PUT/PATCH/DELETE), Request Format (JSON / Form data; hidden for GET), Authentication (None / Bearer token /
+  API key in a header / Basic auth) with Header Name, Username and a secret, Request Headers (No headers / With
+  headers + rows), "Send this webhook".
+- **OAuth 2.0** (owner, 2026-12-22: "add OAuth with the Test connection button"): Authentication option
+  "OAuth 2.0 (client ID and client secret)" = client credentials grant (server to server, no sign-in).
+  - Fields: Token URL, Client ID, Client Secret (encrypted, like the other secret), Scope (optional), Send Client
+    Details (in the body / as a Basic header: services differ). Custom headers can't add Authorization then.
+  - `wpfw_webhook_oauth_token()` (`includes/webhooks.php`): token from cache (transient, encrypted, keyed by a hash of
+    the OAuth settings) or from the token URL via `wp_safe_remote_post()` (no redirects, 15 s timeout). Errors show the
+    service's `error: error_description` or the HTTP status, never the secret. Only Bearer tokens accepted.
+  - **Test Connection** box under Save (like SMTP's "Send a Test Email"; shown only while OAuth is chosen): POST + nonce,
+    tests the SAVED webhook (asks for a fresh token), shows success with validity / scope or the error, once.
+    New webhooks: "save first". The token is never shown.
+  - Not decided yet: local / private token URLs are refused by `wp_safe_remote_post()` (same open question as sending).
+  - The "sign in with your account" OAuth (authorization code + redirect, refresh tokens) stays planned for CRMs.
+- **Storage:** option `wpfw_webhooks` (`next_id` + `webhooks`), not autoloaded; ids never reused.
+- **Secret:** a `password` setting: never printed, empty keeps the saved one, "Remove the saved value", stored encrypted
+  by `wpfw_save_webhook()`, dropped when Authentication is None, never kept in the failed-save transient.
+  Warning when it can't be decrypted any more (new `unreadable` option of password settings).
+- **Checks** (`wpfw_validate_webhook()`): header name format (RFC token), Basic username without ":", secret required
+  unless None, at least one row when "With headers", no custom header that the authentication already sends
+  (Authorization / the API key header). Hidden settings don't block saving.
+- **New shared setting type `key_value`** (`admin/views/settings-fields.php`, `wpfw_sanitize_key_value_rows()`):
+  rows of key + value, two empty rows always printed (works without JS), admin.js "Add row" / bin. Empty rows dropped,
+  control characters removed (no header injection), duplicate keys refused (any case), max rows. Also new:
+  `placeholder` for text settings, `tags_help`, and tag buttons that fill the first empty value box of a key_value.
+- **Leftovers of the per-form version:** none in the code. If webhooks were saved on a form while it existed, their
+  rows (`wpfw_form_meta`, meta_key `webhook`) are unused; nothing deletes them (owner to decide).
+- **Tested:** `php -l`, `node --check admin.js`, CSS braces, and a standalone PHP test (WordPress not loaded, HTTP faked;
+  64 checks incl. OAuth: request body / Basic header encoding, cache and forced refresh, cache key changes with settings,
+  401 / 500 / no token / non-Bearer / network errors with the secret hidden, editor box and results).
+  **Not checked in a browser yet**, and no real token server was called (the Test Connection handler itself, which
+  redirects, was not run). Also not the "Add row" JavaScript.
+
 ### Not built yet
-- Integrations (Form Settings shows a "Coming soon" placeholder).
+- Integrations step 4 (sending: queue, retries, log, Resend), then steps 5-6 (see "Integrations plan" under Decision log, 2026-12-22).
 - Email notifications: conditional sending (only when a field has a value), a log of sent / failed emails.
 - Capturing UTMs / click IDs / attribution on the front end and passing them to `wpfw_insert_entry()`.
 - Sending leads to CRMs, retries, and showing UTM / CRM data in the admin (entry page, list filters, CSV export).
@@ -355,7 +416,7 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 ## Open questions (the owner said "we will discuss later")
 
 - **Form Settings screen content** (per form): Confirmation Settings and Email Notifications are built
-  (2026-12-14). What goes into Integrations (a "Coming soon" placeholder), and whether other Fluent Forms sections
+  (2026-12-14). Where Integrations will live (removed from Form Settings on 2026-12-21), and whether other Fluent Forms sections
   (Form Layout, Scheduling & Restrictions, ...) are wanted, is not decided yet.
 - **Email notifications extras** not discussed yet: conditional sending, sent/failed log, and whether
   "From email / From name" should move out of the SMTP section (they now apply even when SMTP is off).
@@ -413,12 +474,16 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 - **How UTMs are captured:** proposed (2026-12-15): captured directly by a small script (not hidden fields),
   first touch in localStorage (expiry in days, setting), current visit in sessionStorage, no cookies; switchable in
   Global Settings, respects the WP Consent API when present. Waiting for the owner's go-ahead.
-- **CRMs:** which ones, and whether leads are sent right after submission or in the background with retries.
+- **CRMs:** decided 2026-12-22 (see Decision log): Webhook first, then HubSpot, then an OAuth CRM (Zoho or
+  Salesforce, not chosen yet). Sending goes through a background queue with retries.
 - **Hidden Field dynamic values** (page URL, user ID, UTM...) like Fluent's smart codes: not built. Fixed value only.
 - **Delete uploaded files on uninstall:** "Delete all data" currently keeps `uploads/wp-form-wizard/`. Not discussed yet.
 
 ## Next steps (proposed)
 
+0. Integrations step 4: send the webhooks in the background (WP-Cron queue, retries, results in the entry's CRM card,
+   Resend). To decide first: the JSON body (proposed: flat field names + entry_id, form_id, form_title, submitted_at),
+   and whether local / private URLs are allowed (`wp_safe_remote_*` refuses them, e.g. a local n8n).
 1. Lead tracking: capture UTMs / click ID / attribution / tracking on the front end and save them with the entry.
    Then show them on the single entry page and in the CSV export.
 2. reCAPTCHA / Turnstile on the front end, on every form when switched on.
@@ -426,6 +491,26 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 
 ## Decision log
 
+- **2026-12-22**
+  - **Integrations plan** (owner agreed; "this chat is for CRM integration only"):
+    1. Own menu item "Integrations" below Global Settings, with a card per integration and an on/off switch. **Built.**
+    2. Webhook as the first integration (works with Zapier, Make, n8n, custom scripts). Card built; sending not yet.
+    3. Form Settings > Integrations: "feeds" per form (like Email Notifications, stored in `wpfw_form_meta`) with
+       field mapping and conditions. **Hidden** while no integration is switched on and set up.
+    4. Sending in the background (WP-Cron queue) with retries (about 5 min / 30 min / 2 h), results in the entry's CRM
+       card, plus a Resend button. CRM results will be keyed per feed, so two feeds to one CRM don't overwrite each other.
+    5. HubSpot (private app token = `api_key`).
+    6. OAuth 2.0 (each site creates its own app at the CRM: Client ID / Secret, Redirect URL, Connect), then Zoho or Salesforce.
+  - Two ways to connect a CRM (owner): an endpoint with an API key, or OAuth.
+  - AGENTS.md rule 6 got an exception: integrations may send entry data to services the admin set up.
+  - Steps 2-3 first built per form (Form Settings > Integrations > Webhooks, with field mapping). The owner then
+    asked for **global webhooks** ("I want to send all forms to webhook") and chose: **global only** (per-form section
+    removed), **always all forms**, **all fields only** (no mapping), **a list** of webhooks. Rebuilt the same day.
+    Authentication stays per webhook (None / Bearer / API key header / Basic): each webhook can go to another app.
+  - OAuth 2.0 client credentials added to the webhook's Authentication, with "Test Connection" (owner chose it after
+    a comparison of None / Bearer / API key header / Basic / OAuth). Authorization-code OAuth stays for CRMs.
+  - This replaces plan item 3 above ("feeds" per form with field mapping) for the Webhook. Whether CRMs (step 5-6)
+    get per-form mapping is still open.
 - **2026-12-21**
   - Default "Admin Notification" on new forms, **switched on** (Fluent's is off; owner wants email without setup).
   - "Send a Test Email" on Global Settings > SMTP (not per notification): it checks delivery, and shows the server's error.
@@ -442,6 +527,7 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
     Smaller defaults (not objected to): Submit only on the last step; Enter = Next; scroll to the form's top on a
     step change, no animation; a step whose fields are all hidden by conditional logic is skipped and not counted;
     after a failed final submit, jump to the first step with an error; forms without Form Steps work as before.
+  - Form Settings > **Integrations placeholder removed** (owner): integrations will be built in another section.
   - **Multi-step step 1 (editor) built** (owner: "yes, start with the editor step"):
     - "Form Step" in Advanced Fields (was "Soon"): `top_level` type (only directly on the form: columns refuse it
       when dragged, the palette item only connects to the canvas, `wpfw_sanitize_container()` refuses it), content

@@ -230,6 +230,31 @@ Read / write only with `wpfw_get_form_notifications()`, `wpfw_save_form_notifica
     - They now have fixed values from `wpfw_default_global_settings()`: 20 entries per page, IP and browser always
       saved, data never deleted on uninstall. Developers can change them with the `wpfw_default_global_settings` filter.
     - `wpfw_remove_retired_settings()` (on `plugins_loaded`) deletes old saved values of these keys from the option.
+- **Option `wpfw_integrations`:** which integrations are switched on (Form Wizard > Integrations), one array per
+  slug: `array( 'webhook' => array( 'enabled' => 1 ) )`. Read it with `wpfw_is_integration_enabled()`,
+  `wpfw_integration_status()` or `wpfw_active_integrations()` (`includes/integrations.php`). Connection settings of
+  CRMs (API keys, OAuth tokens; secrets encrypted) will be stored here too when they are built.
+- **Option `wpfw_webhooks`** (not autoloaded; since 2026-12-22): the global webhooks (Form Wizard > Integrations >
+  Webhook > Settings). Every webhook gets every entry of every form with all its fields (owner: no per-form webhooks,
+  no field mapping).
+  ```json
+  { "next_id": 3, "webhooks": { "1": { "name": "Zapier", "enabled": 1, "request_url": "https://hooks.zapier.com/...",
+      "request_method": "POST", "request_format": "json", "auth_type": "bearer", "auth_header": "", "auth_username": "",
+      "auth_secret": "wpfw-enc:v1:...", "headers_type": "custom", "headers": [ { "key": "X-Source", "value": "website" } ] } } }
+  ```
+  - `next_id`: ids are never reused (results stored per webhook stay unambiguous).
+  - `request_method`: POST, GET, PUT, PATCH or DELETE. `request_format`: `json` or `form`; GET sends the data in the URL.
+  - `auth_type`: `none`, `bearer` (Authorization: Bearer), `header` (`auth_header`: secret), `basic` (`auth_username` +
+    secret) or `oauth2` (OAuth 2.0 client credentials: `oauth_token_url`, `oauth_client_id`, `oauth_client_secret`,
+    `oauth_scope`, `oauth_client_auth` = `body` | `basic`).
+  - Secrets (`wpfw_webhook_secret_keys()`): `auth_secret` (bearer / header / basic) and `oauth_client_secret` (oauth2).
+    Both are **encrypted** (`wpfw-enc:v1:`); the one the chosen `auth_type` doesn't use is emptied on save.
+    Decrypt them with `wpfw_decrypt()` only when sending; never print or log them.
+  - **OAuth access tokens** are not in this option: transient `wpfw_webhook_token_{id}_{hash of the OAuth settings}`,
+    encrypted, kept until a minute before `expires_in` (15 minutes when the service gives no expiry). Get one with
+    `wpfw_webhook_oauth_token( $id, $webhook, $force )`.
+  - Nothing is sent yet (Integrations step 4). Read / write only with `wpfw_get_webhooks()`, `wpfw_get_webhook()`,
+    `wpfw_save_webhook()` (encrypts the secret), `wpfw_delete_webhook()` (`includes/webhooks.php`).
 - **Option `wpfw_db_version`:** the installed table version. When it differs from `WPFW_DB_VERSION`, the tables are upgraded.
 - **Uninstall:** deleting the plugin keeps all data: tables, options and uploaded files.
   `uninstall.php` drops the tables and options only if a saved `delete_data_on_uninstall` is 1. That switch is retired

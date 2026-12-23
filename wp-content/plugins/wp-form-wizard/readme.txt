@@ -39,6 +39,13 @@ WP Form Wizard lets you build as many forms as you need and manage everything th
 * Read / unread status, favourites, Trash with restore, and bulk actions.
 * Export the entries to a CSV file.
 
+= Integrations =
+
+* Form Wizard > Integrations lists the services your entries can be sent to, each with an on/off switch. The first one is Webhook (send entries to any URL, such as Zapier, Make or n8n).
+* Webhook > Settings: add as many webhooks as you need. Each webhook receives every new entry of every form, with all its fields and the form's ID and title. Set its URL, method (POST, GET, PUT, PATCH, DELETE), format (JSON or form data), authentication (Bearer token, API key header, Basic auth, or OAuth 2.0 with a client ID and client secret; secrets are stored encrypted) and extra headers.
+* OAuth 2.0 webhooks get an access token from the service's token URL and renew it automatically. "Test Connection" checks the client ID and secret right away.
+* Sending entries is not available yet: it comes in a later version, followed by CRMs.
+
 = Global settings =
 
 * SMTP settings for the plugin's emails, with a "Send Test Email" button that shows the mail server's error when sending fails.
