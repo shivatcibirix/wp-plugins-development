@@ -1,6 +1,7 @@
 <?php
 /**
- * Tab: Upload Rules. Image quality, large-image limit, allowed image types, file size and dimensions.
+ * Tab: General Settings (slug upload-rules; called "Upload Rules" before 0.17.0). Image quality, large-image limit, allowed image types,
+ * file size and dimensions, file names / title / alt text on upload (includes/upload-names.php).
  * Handler: admin/upload-rules.php. Data and filters: includes/upload-rules.php, includes/upload-checks.php.
  *
  * @package WP_Media_Toolkit
@@ -147,6 +148,87 @@ $wpmt_num = static function ( $value ) {
 				<input type="number" id="wpmt-max-height" name="max_height" class="small-text" min="0" step="1" value="<?php echo esc_attr( $wpmt_num( $wpmt_rules['max_height'] ) ); ?>"> px
 				<p class="description">
 					<?php esc_html_e( 'Bigger images are refused, not resized. To shrink big images automatically instead, use the large-image limit above.', 'wp-media-toolkit' ); ?>
+				</p>
+			</td>
+		</tr>
+	</table>
+
+	<h3><?php esc_html_e( 'File names, titles and alt text', 'wp-media-toolkit' ); ?></h3>
+	<p class="description">
+		<?php esc_html_e( 'For new uploads only. Files already in the Media Library keep their names, titles and alt text.', 'wp-media-toolkit' ); ?>
+	</p>
+	<table class="form-table" role="presentation">
+		<tr>
+			<th scope="row"><?php esc_html_e( 'File names', 'wp-media-toolkit' ); ?></th>
+			<td>
+				<label>
+					<input type="checkbox" name="clean_names" value="1" <?php checked( $wpmt_rules['clean_names'] ); ?>>
+					<?php esc_html_e( 'Clean file names: lowercase, no spaces, accents or special characters', 'wp-media-toolkit' ); ?>
+				</label>
+				<p class="description">
+					<?php
+					printf(
+						/* translators: 1: example file name, 2: the cleaned file name. */
+						esc_html__( 'Example: %1$s is saved as %2$s. Applies to every uploaded file (images, PDFs...), not to icons of the icon library.', 'wp-media-toolkit' ),
+						'<code>Café Menu_Final (2).JPG</code>',
+						'<code>cafe-menu-final-2.jpg</code>'
+					);
+					?>
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<th scope="row"><?php esc_html_e( 'Title', 'wp-media-toolkit' ); ?></th>
+			<td>
+				<label>
+					<input type="checkbox" name="auto_title" value="1" <?php checked( $wpmt_rules['auto_title'] ); ?>>
+					<?php esc_html_e( 'Make a readable title from the file name', 'wp-media-toolkit' ); ?>
+				</label>
+				<p class="description">
+					<?php
+					printf(
+						/* translators: 1: title WordPress would use, 2: the readable title. */
+						esc_html__( 'WordPress uses the file name as the title (%1$s); this makes it %2$s. A title saved in the photo itself (e.g. by Lightroom) is kept.', 'wp-media-toolkit' ),
+						'<code>my-holiday_photo</code>',
+						'<code>My holiday photo</code>'
+					);
+					?>
+				</p>
+			</td>
+		</tr>
+		<tr>
+			<th scope="row"><?php esc_html_e( 'Alt text', 'wp-media-toolkit' ); ?></th>
+			<td>
+				<label>
+					<input type="checkbox" name="auto_alt" value="1" <?php checked( $wpmt_rules['auto_alt'] ); ?>>
+					<?php esc_html_e( 'Use the title as alt text when an image has none', 'wp-media-toolkit' ); ?>
+				</label>
+				<p class="description">
+					<?php esc_html_e( 'Not for camera, phone and screenshot names such as "IMG_1234" or "Screenshot 2026-12-25": they don\'t describe the picture, so the alt text stays empty for you to write. Alt text from a file name is a start; a real description is better for visitors who can\'t see the image.', 'wp-media-toolkit' ); ?>
+				</p>
+			</td>
+		</tr>
+	</table>
+
+	<h3><?php esc_html_e( 'Photo data (EXIF)', 'wp-media-toolkit' ); ?></h3>
+	<p class="description">
+		<?php esc_html_e( 'Photos from phones and cameras carry hidden data: often the exact place where they were taken (GPS), the camera and its serial number, dates and editing software. Anyone who downloads the image can read it.', 'wp-media-toolkit' ); ?>
+	</p>
+	<table class="form-table" role="presentation">
+		<tr>
+			<th scope="row"><?php esc_html_e( 'Remove photo data', 'wp-media-toolkit' ); ?></th>
+			<td>
+				<label>
+					<input type="checkbox" name="strip_meta" value="1" <?php checked( $wpmt_rules['strip_meta'] ); ?>>
+					<?php esc_html_e( 'Remove location, camera, dates and other hidden data from uploaded photos (JPEG, PNG, WebP)', 'wp-media-toolkit' ); ?>
+				</label>
+				<p class="description"><?php esc_html_e( 'No quality loss: the picture is not saved again, only the hidden data is cut out of the file. The orientation (so phone photos stay upright) and the color profile are kept. The camera details shown in the image details are read by WordPress before the data is removed. New uploads only.', 'wp-media-toolkit' ); ?></p>
+				<p>
+					<input type="hidden" name="strip_keep_copyright" value="0">
+					<label>
+						<input type="checkbox" name="strip_keep_copyright" value="1" <?php checked( $wpmt_rules['strip_keep_copyright'] ); ?>>
+						<?php esc_html_e( 'Keep the author and copyright', 'wp-media-toolkit' ); ?>
+					</label>
 				</p>
 			</td>
 		</tr>

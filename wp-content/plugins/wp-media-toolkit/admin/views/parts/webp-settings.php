@@ -110,8 +110,8 @@ $wpmt_stats     = wpmt_webp_stats();
 			<th scope="row"><?php esc_html_e( 'Quality', 'wp-media-toolkit' ); ?></th>
 			<td>
 				<strong><?php echo esc_html( wpmt_webp_quality() ); ?></strong>
-				<a href="<?php echo esc_url( wpmt_tab_url( 'upload-rules' ) ); ?>" class="wpmt-inline-gap"><?php esc_html_e( 'Change it in Upload Rules', 'wp-media-toolkit' ); ?></a>
-				<p class="description"><?php esc_html_e( 'WebP copies use the WebP quality set in Upload Rules (WordPress default: 86).', 'wp-media-toolkit' ); ?></p>
+				<a href="<?php echo esc_url( wpmt_tab_url( 'upload-rules' ) ); ?>" class="wpmt-inline-gap"><?php esc_html_e( 'Change it in General Settings', 'wp-media-toolkit' ); ?></a>
+				<p class="description"><?php esc_html_e( 'WebP copies use the WebP quality set in General Settings (WordPress default: 86).', 'wp-media-toolkit' ); ?></p>
 			</td>
 		</tr>
 	</table>

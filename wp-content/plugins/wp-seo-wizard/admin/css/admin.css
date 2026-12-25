@@ -1,0 +1,44 @@
+/**
+ * WP SEO Wizard: admin styles (loaded on WP SEO Wizard screens only).
+ */
+
+.wpsw-wrap h1 .wpsw-subtitle {
+	margin-left: 8px;
+	font-size: 14px;
+	font-weight: 400;
+	color: #646970;
+}
+
+.wpsw-panel {
+	margin-top: 16px;
+	padding: 20px 24px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.wpsw-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.wpsw-card {
+	padding: 16px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.wpsw-card h3 {
+	margin: 0 0 8px;
+}
+
+.wpsw-card p {
+	margin: 0;
+}
+
+.wpsw-readme {
+	max-width: 860px;
+}

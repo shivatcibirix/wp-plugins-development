@@ -1,0 +1,32 @@
+WP SEO Wizard - plugin features
+===============================
+
+all plugin development guildeline are here at root document folder plugin-development-guideline.php
+
+i want you to do a question answer session on this. this will help us to improve our plugin and adding new features. but a dedicated chat window should be for this. no clutter here. Work here as a SEO Expert.
+
+This is my dream SEO plugin. I want to manage complete SEO of my site from this plugin. This plugin must be super easy for every user technical or non-technical. i didn't like the layout of yoast plugin, i like the layout of rankmath plugin. So i will provide you the layout of each section, do no try to complete this plugin at once, we will discuss each topic in depth and then develop.
+
+Feature 1: Lorem ipsum
+----------------------
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Reference: rankmath-1.png
+
+Menus of plugin - Below are the menu item listed, for main plugin.
+Tools
+
+-------- REFERENCES ------------
+Site Kit plugin - 
+
+-------- RAW FEATURES BELOW THEY ARE NOT REFINE YET SO DO NOT READ BELOW THIS LINE -------
+
+XML Sitemaps 
+
+robots.txt and .htaccess file management - This feature allows admins to manage the robots.txt and .htaccess files directly from the WordPress admin panel. But before making any changes, the plugin will create a backup of the existing files. This ensures that if anything goes wrong, the admin can easily restore the original files from the backup. 
+
+Redirects plugins - 
+
+edit robots.txt, .htaccess file, redirections, llms.txt, llms-full.txt, entitymap.json, entitymap.html, sitemap.xml, sitemap.html, breadcrumbs
+
+SEO plugin sections : this plugin will contain several section i want 
+Crawling section - it should contain 

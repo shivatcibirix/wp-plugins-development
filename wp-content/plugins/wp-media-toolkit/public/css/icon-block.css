@@ -1,0 +1,33 @@
+/**
+ * WP Media Toolkit: "Icon" block (includes/icon-block.php), on the site and in the editor.
+ * Loaded by WordPress only on pages that contain the block.
+ */
+
+.wp-block-wpmt-icon {
+	line-height: 0;
+}
+
+.wp-block-wpmt-icon.is-justified-left {
+	text-align: left;
+}
+
+.wp-block-wpmt-icon.is-justified-center {
+	text-align: center;
+}
+
+.wp-block-wpmt-icon.is-justified-right {
+	text-align: right;
+}
+
+.wp-block-wpmt-icon .wpmt-icon-block__icon {
+	display: inline-block;
+	max-width: 100%;
+	height: auto;
+	vertical-align: middle;
+}
+
+.wp-block-wpmt-icon .wpmt-icon-block__link {
+	display: inline-block;
+	color: inherit;
+	line-height: 0;
+}

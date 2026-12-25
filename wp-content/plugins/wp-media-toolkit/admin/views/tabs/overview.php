@@ -25,7 +25,9 @@ $wpmt_wm_stats = wpmt_watermark_stats();
 $wpmt_wm_total = $wpmt_wm['types'] ? wpmt_batch_count_images( $wpmt_wm['types'] ) : 0;
 $wpmt_wm_done  = min( $wpmt_wm_stats['images'], $wpmt_wm_total );
 
-$wpmt_icons = wpmt_icons_stats();
+$wpmt_icons  = wpmt_icons_stats();
+$wpmt_alt    = wpmt_alt_stats();
+$wpmt_alt_ok = $wpmt_alt['images'] - $wpmt_alt['missing'];
 
 /**
  * Whole percentage, 0 when there is nothing to count.
@@ -114,6 +116,31 @@ $wpmt_state = function ( $on ) {
 		</p>
 		<p class="wpmt-stat-line"><?php esc_html_e( 'Add on upload:', 'wp-media-toolkit' ); ?> <?php echo wp_kses_post( $wpmt_state( $wpmt_wm['enabled'] ) ); ?></p>
 		<p class="wpmt-stat-link"><a href="<?php echo esc_url( wpmt_tab_url( 'watermark', wpmt_watermark_ready() ? 'bulk' : 'settings' ) ); ?>"><?php echo esc_html( wpmt_watermark_ready() ? __( 'Bulk watermark', 'wp-media-toolkit' ) : __( 'Choose a watermark', 'wp-media-toolkit' ) ); ?></a></p>
+	</div>
+
+	<div class="wpmt-stat-card">
+		<h3><span class="dashicons dashicons-universal-access-alt" aria-hidden="true"></span> <?php esc_html_e( 'Alt text', 'wp-media-toolkit' ); ?></h3>
+		<p class="wpmt-stat-number"><?php echo esc_html( $wpmt_percent( $wpmt_alt_ok, $wpmt_alt['images'] ) ); ?>%</p>
+		<div class="wpmt-stat-bar" role="presentation"><span style="width: <?php echo esc_attr( $wpmt_percent( $wpmt_alt_ok, $wpmt_alt['images'] ) ); ?>%"></span></div>
+		<p class="wpmt-stat-line">
+			<?php
+			printf(
+				/* translators: 1: images with alt text, 2: all images. */
+				esc_html__( '%1$s of %2$s images have alt text (icons not counted)', 'wp-media-toolkit' ),
+				esc_html( number_format_i18n( $wpmt_alt_ok ) ),
+				esc_html( number_format_i18n( $wpmt_alt['images'] ) )
+			);
+			?>
+		</p>
+		<p class="wpmt-stat-line">
+			<?php
+			/* translators: %s: number of images. */
+			echo esc_html( sprintf( _n( '%s image without alt text', '%s images without alt text', $wpmt_alt['missing'], 'wp-media-toolkit' ), number_format_i18n( $wpmt_alt['missing'] ) ) );
+			?>
+		</p>
+		<?php if ( $wpmt_alt['missing'] ) : ?>
+			<p class="wpmt-stat-link"><a href="<?php echo esc_url( admin_url( 'upload.php?mode=list&wpmt_alt=missing' ) ); ?>"><?php esc_html_e( 'Add the missing alt text', 'wp-media-toolkit' ); ?></a></p>
+		<?php endif; ?>
 	</div>
 
 	<div class="wpmt-stat-card">

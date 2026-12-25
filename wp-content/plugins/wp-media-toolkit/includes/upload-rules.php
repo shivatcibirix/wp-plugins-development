@@ -14,6 +14,11 @@
  *                        Stored as "blocked" so a type added to the list later is allowed by default.
  *   'max_file_size'   => MB (float), 0 = no limit (the server's own limit still applies).
  *   'min_width', 'min_height', 'max_width', 'max_height' => px, 0 = no limit.
+ *   'clean_names'     => bool, web-friendly file names on upload (includes/upload-names.php).
+ *   'auto_title'      => bool, readable title from the file name.
+ *   'auto_alt'        => bool, alt text from the title (images, not camera names like IMG_1234).
+ *   'strip_meta'      => bool, remove photo metadata (GPS, camera...) from uploaded JPEG/PNG/WebP (includes/photo-metadata.php).
+ *   'strip_keep_copyright' => bool, keep Artist/Author and Copyright when removing it (default on).
  *
  * @package WP_Media_Toolkit
  */
@@ -41,6 +46,11 @@ function wpmt_upload_rules_defaults() {
 		'min_height'      => 0,
 		'max_width'       => 0,
 		'max_height'      => 0,
+		'clean_names'     => false,
+		'auto_title'      => false,
+		'auto_alt'        => false,
+		'strip_meta'      => false,
+		'strip_keep_copyright' => true,
 	);
 }
 
@@ -54,6 +64,9 @@ function wpmt_upload_rules_settings() {
 	$rules = wp_parse_args( is_array( $rules ) ? $rules : array(), wpmt_upload_rules_defaults() );
 
 	$rules['blocked_types'] = is_array( $rules['blocked_types'] ) ? $rules['blocked_types'] : array();
+	foreach ( array( 'clean_names', 'auto_title', 'auto_alt', 'strip_meta', 'strip_keep_copyright' ) as $key ) {
+		$rules[ $key ] = (bool) $rules[ $key ];
+	}
 	return $rules;
 }
 

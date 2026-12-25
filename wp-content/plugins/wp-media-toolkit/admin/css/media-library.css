@@ -1,5 +1,6 @@
 /**
- * WP Media Toolkit: Media Library list view (Media > Library, list mode): columns and the Regenerate row action.
+ * WP Media Toolkit: Media Library list view (Media > Library, list mode): columns, the Regenerate row action
+ * and the always-visible action bar (at the end).
  * Columns added in admin/media-columns.php.
  */
 
@@ -108,4 +109,365 @@
 	margin-top: 2px;
 	font-size: 12px;
 	color: #646970;
+}
+
+/*
+ * Always-visible action bar (admin/media-actions-bar.php, admin/js/media-actions-bar.js).
+ * Only when the body has .wpmt-actions-bar. The #the-list id keeps these rules above WordPress' own list styles.
+ */
+
+/* Links always visible, also before the script moves them (or without JavaScript). */
+.wpmt-actions-bar #the-list .row-actions {
+	position: static;
+	left: auto;
+}
+
+/* Each file = its row (white) + its bar (coloured), so WordPress' zebra stripes are not needed. */
+.wpmt-actions-bar .wp-list-table.media > tbody#the-list > tr {
+	background-color: #fff;
+}
+
+.wpmt-actions-bar #the-list > tr.wpmt-has-actions-bar > th,
+.wpmt-actions-bar #the-list > tr.wpmt-has-actions-bar > td {
+	border-bottom: 0;
+	box-shadow: none;
+}
+
+.wpmt-actions-bar #the-list > tr.wpmt-actions-row > td {
+	display: table-cell;
+	padding: 8px 10px;
+	background: #dcebf8;
+	border-top: 1px solid #c3d9ee;
+	border-bottom: 1px solid #a9c7e4;
+}
+
+.wpmt-actions-bar #the-list > tr.wpmt-actions-row > td::before {
+	content: none;
+}
+
+/* The links as buttons. WordPress puts " | " between them as plain text: hidden with font-size 0. */
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	color: inherit;
+}
+
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span {
+	font-size: 0;
+}
+
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span > * {
+	font-size: 13px;
+}
+
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span > a,
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span .button-link {
+	display: inline-block;
+	padding: 3px 12px;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #2271b1;
+	background: #fff;
+	border: 1px solid #a9c7e4;
+	border-radius: 4px;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span > a:hover,
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span > a:focus,
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span .button-link:hover,
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span .button-link:focus {
+	color: #fff;
+	background: #2271b1;
+	border-color: #2271b1;
+}
+
+/* Delete / Trash in red. */
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span.delete > a,
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span.trash > a {
+	color: #b32d2e;
+	border-color: #f0c5c6;
+}
+
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span.delete > a:hover,
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span.delete > a:focus,
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span.trash > a:hover,
+.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span.trash > a:focus {
+	color: #fff;
+	background: #b32d2e;
+	border-color: #b32d2e;
+}
+
+/* "Copied!" message next to Copy URL. */
+.wpmt-actions-bar #the-list .wpmt-actions-row .copy-to-clipboard-container .success {
+	margin-left: 6px;
+	color: #008a20;
+}
+
+/* Regenerate result line: inside the bar, under the buttons. */
+.wpmt-actions-bar #the-list .wpmt-actions-row .wpmt-row-status {
+	margin-top: 6px;
+}
+
+/* Small screens: WordPress stacks the cells; keep the bar as one full-width block. */
+@media screen and (max-width: 782px) {
+	.wpmt-actions-bar #the-list > tr.wpmt-actions-row > td {
+		display: block;
+		width: auto;
+		padding: 8px 10px;
+	}
+
+	.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span > a,
+	.wpmt-actions-bar #the-list .wpmt-actions-row .row-actions > span .button-link {
+		padding: 6px 12px;
+	}
+}
+
+/*
+ * Compact columns (list view, wide screens). These columns hold short values, so the File column gets the room.
+ * Fixed pixel widths override the percentages above and WordPress' own widths for Date / Uploaded to / Author.
+ * On small screens WordPress stacks the cells, so no widths are needed there.
+ */
+@media screen and (min-width: 783px) {
+	.wp-list-table.media.fixed .column-wpmt_filesize {
+		width: 85px;
+	}
+
+	.wp-list-table.media.fixed .column-wpmt_dimensions {
+		width: 105px;
+	}
+
+	.wp-list-table.media.fixed .column-wpmt_webp,
+	.wp-list-table.media.fixed .column-wpmt_watermark {
+		width: 110px;
+	}
+
+	.wp-list-table.media.fixed .column-wpmt_alt {
+		width: 190px;
+	}
+
+	.wp-list-table.media.fixed .column-author {
+		width: 120px;
+	}
+
+	.wp-list-table.media.fixed .column-parent {
+		width: 160px;
+	}
+
+	.wp-list-table.media.fixed .column-comments {
+		width: 50px;
+	}
+
+	.wp-list-table.media.fixed .column-date {
+		width: 100px;
+	}
+
+	/* A little more space between columns (WordPress uses 10px on each side). */
+	.wp-list-table.media > thead > tr > th:not(.check-column),
+	.wp-list-table.media > tfoot > tr > th:not(.check-column),
+	.wp-list-table.media > tbody > tr:not(.wpmt-actions-row) > td {
+		padding-left: 14px;
+		padding-right: 14px;
+	}
+
+	/* Sortable headers (File, Uploaded to, Date) put the space on their link instead, so text stays aligned with the cells. */
+	.wp-list-table.media > thead > tr > th.sortable,
+	.wp-list-table.media > thead > tr > th.sorted,
+	.wp-list-table.media > tfoot > tr > th.sortable,
+	.wp-list-table.media > tfoot > tr > th.sorted {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.wp-list-table.media > thead > tr > th.sortable > a,
+	.wp-list-table.media > thead > tr > th.sorted > a,
+	.wp-list-table.media > tfoot > tr > th.sortable > a,
+	.wp-list-table.media > tfoot > tr > th.sorted > a {
+		padding-left: 14px;
+		padding-right: 14px;
+	}
+}
+
+/*
+ * "Files & sizes" popup (admin/media-files-popup.php), on the Media Library and the image edit screen.
+ * A native <dialog>: the browser darkens the page behind it (::backdrop).
+ */
+.wpmt-files-dialog {
+	width: min(980px, 94vw);
+	max-height: 88vh;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.wpmt-files-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.55);
+}
+
+.wpmt-files-dialog__head {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 16px 14px 20px;
+	background: #fff;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.wpmt-files-dialog__head h2 {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.4;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wpmt-files-dialog__close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	color: #50575e;
+	background: none;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.wpmt-files-dialog__close:hover,
+.wpmt-files-dialog__close:focus {
+	color: #1d2327;
+	background: #f0f0f1;
+}
+
+.wpmt-files-dialog__body {
+	padding: 16px 20px 20px;
+}
+
+.wpmt-files-dialog__loading {
+	margin: 24px 0;
+	text-align: center;
+	color: #646970;
+}
+
+.wpmt-files-summary {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 16px;
+}
+
+.wpmt-files-summary img {
+	width: 56px;
+	height: 56px;
+	object-fit: cover;
+	border-radius: 4px;
+	border: 1px solid #dcdcde;
+}
+
+.wpmt-files-summary strong,
+.wpmt-files-summary span {
+	display: block;
+}
+
+.wpmt-files-summary span {
+	margin-top: 2px;
+	font-size: 12px;
+	color: #646970;
+	word-break: break-all;
+}
+
+.wpmt-files-table {
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	box-shadow: none;
+}
+
+.wpmt-files-table th,
+.wpmt-files-table td {
+	padding: 10px 12px;
+	vertical-align: middle;
+}
+
+.wpmt-files-table thead th {
+	font-weight: 600;
+	background: #f6f7f7;
+}
+
+.wpmt-files-table tbody tr:nth-child(odd) {
+	background: #fbfbfc;
+}
+
+.wpmt-files-table code {
+	font-size: 11px;
+}
+
+.wpmt-files-table .wpmt-file-name {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	color: #646970;
+	word-break: break-all;
+}
+
+.wpmt-files-table .wpmt-muted {
+	color: #646970;
+}
+
+.wpmt-files-table tr.wpmt-file-missing td,
+.wpmt-files-table tr.wpmt-file-off td {
+	color: #8c8f94;
+}
+
+.wpmt-files-table .wpmt-file-view {
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* Alt text column (admin/media-alt.php): the text (3 lines at most), "Missing", and the in-place editor. */
+.wpmt-alt-text {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	word-break: break-word;
+}
+
+.wpmt-alt-cell .wpmt-alt-edit {
+	margin-top: 2px;
+}
+
+.wpmt-alt-form textarea {
+	display: block;
+	width: 100%;
+	min-height: 52px;
+}
+
+.wpmt-alt-form .wpmt-alt-help {
+	display: block;
+	margin: 4px 0 6px;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.wpmt-alt-form .wpmt-alt-status {
+	display: block;
+	margin-top: 4px;
+	font-size: 12px;
+}
+
+.wpmt-alt-form .wpmt-alt-status.is-error {
+	color: #b32d2e;
 }

@@ -5,7 +5,8 @@
  * - List view column "Watermark": Yes / No (with the reason when an image is skipped) / Excluded.
  * - Filter dropdown: With watermark / Without watermark / Excluded by you.
  * - Bulk actions (list view): "Exclude from watermark" (removes it if the image has one) and "Allow watermark".
- * - Image details (grid view pop-up and the edit screen): checkbox "Don't add a watermark".
+ * - Image details (grid view pop-up): checkbox "Don't add a watermark". On the image edit screen it is a switch
+ *   in the "Image tools" box instead (admin/attachment-edit.php).
  *
  * Shown only once the watermark is in use (turned on, chosen, or some image has one or is excluded),
  * and only to users with wpmt_capability(). Post meta format: header of includes/watermark.php.
@@ -285,7 +286,12 @@ function wpmt_media_watermark_removable_args( $args ) {
  * @return array
  */
 function wpmt_media_watermark_field( $fields, $post ) {
+	global $pagenow;
 	if ( ! wp_attachment_is_image( $post ) || ! array_key_exists( $post->post_mime_type, wpmt_watermark_types() ) || ! wpmt_media_watermark_in_use() ) {
+		return $fields;
+	}
+	// The image edit screen has this as a switch in the "Image tools" box (admin/attachment-edit.php).
+	if ( 'post.php' === $pagenow ) {
 		return $fields;
 	}
 	$name = 'attachments[' . $post->ID . ']';

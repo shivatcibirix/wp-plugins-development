@@ -649,6 +649,23 @@
 	display: none;
 }
 
+/* Watermark image upload: the file field is hidden, its label looks like a button. */
+.wpmt-wm-upload {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.wpmt-wm-upload:focus-within .button {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.wpmt-wm-file-name {
+	color: #50575e;
+}
+
 /* Position: a 3 x 3 grid of radio buttons, like the corners and edges of a photo.
    ".form-table" in the selectors beats WordPress' ".form-table td fieldset label" (!important margins). */
 .wpmt-position-grid {
@@ -1023,4 +1040,60 @@
 
 #wpmt-svg-add-status a {
 	margin-left: 4px;
+}
+
+/* Replace file page (admin/views/replace.php). */
+.wpmt-replace-nav a {
+	margin-right: 16px;
+}
+
+.wpmt-replace-layout {
+	display: grid;
+	grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+	margin-top: 16px;
+}
+
+.wpmt-replace-layout > div {
+	padding: 16px 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.wpmt-replace-layout h2 {
+	margin-top: 0;
+	font-size: 15px;
+}
+
+.wpmt-replace-thumb {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-bottom: 12px;
+	border: 1px solid #dcdcde;
+	background: repeating-conic-gradient(#f0f0f1 0% 25%, #fff 0% 50%) 50% / 16px 16px;
+}
+
+.wpmt-replace-facts {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 4px 12px;
+	margin: 0;
+}
+
+.wpmt-replace-facts dt {
+	color: #646970;
+}
+
+.wpmt-replace-facts dd {
+	margin: 0;
+	word-break: break-all;
+}
+
+@media screen and (max-width: 782px) {
+	.wpmt-replace-layout {
+		grid-template-columns: 1fr;
+	}
 }

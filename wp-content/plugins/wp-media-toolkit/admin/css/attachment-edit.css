@@ -1,0 +1,285 @@
+/**
+ * WP Media Toolkit: image edit screen (post.php for an attachment), loaded by admin/attachment-edit.php.
+ * Wider sidebar, card-style boxes, a framed image preview, and the plugin's "Image tools" box.
+ * The Files & sizes popup is styled in media-library.css (it opens on the Media Library too).
+ * Uses .post-type-attachment (WordPress' body class on this screen), so no other edit screen changes.
+ */
+
+/* Wider sidebar (WordPress: 280px). Below 851px WordPress shows one column, so nothing changes there. */
+@media screen and (min-width: 851px) {
+	.post-type-attachment #poststuff #post-body.columns-2 {
+		margin-right: 380px;
+	}
+
+	.post-type-attachment #post-body.columns-2 #postbox-container-1 {
+		margin-right: -380px;
+		width: 360px;
+	}
+
+	/* The boxes fill the wider column (WordPress gives them a fixed 280px). */
+	.post-type-attachment #poststuff #post-body.columns-2 #side-sortables,
+	.post-type-attachment #post-body.columns-2 #postbox-container-1 .postbox {
+		width: auto;
+		min-width: 0;
+	}
+}
+
+/* Boxes as cards. */
+.post-type-attachment #poststuff .postbox {
+	border-color: #dcdcde;
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	overflow: hidden;
+}
+
+.post-type-attachment #poststuff .postbox-header {
+	background: #f6f7f7;
+	border-bottom-color: #e5e5e5;
+}
+
+.post-type-attachment #poststuff .postbox-header .hndle {
+	font-size: 14px;
+}
+
+/* Image preview: centred on a light checkerboard (so transparent PNGs are visible), framed. */
+.post-type-attachment .wp_attachment_holder {
+	padding: 16px;
+	margin-bottom: 16px;
+	text-align: center;
+	background-color: #fff;
+	background-image:
+		linear-gradient(45deg, #f0f0f1 25%, transparent 25%),
+		linear-gradient(-45deg, #f0f0f1 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, #f0f0f1 75%),
+		linear-gradient(-45deg, transparent 75%, #f0f0f1 75%);
+	background-size: 20px 20px;
+	background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.post-type-attachment .wp_attachment_image img.thumbnail {
+	max-width: 100%;
+	max-height: 520px;
+	width: auto;
+	height: auto;
+	border-radius: 4px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Caption, alternative text, description: clear labels and roomier fields. */
+.post-type-attachment .wp_attachment_details {
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.post-type-attachment .wp_attachment_details label strong {
+	display: inline-block;
+	margin-bottom: 4px;
+	font-size: 13px;
+}
+
+.post-type-attachment .wp_attachment_details textarea {
+	min-height: 70px;
+	padding: 8px 10px;
+	border-radius: 4px;
+}
+
+/* Sidebar "Save" box: one item per line, file name and address can wrap. */
+.post-type-attachment #submitdiv .misc-pub-section {
+	padding: 8px 12px;
+	border-bottom: 1px solid #f0f0f1;
+	word-break: break-word;
+}
+
+.post-type-attachment #submitdiv .misc-pub-section:last-child {
+	border-bottom: 0;
+}
+
+.post-type-attachment #submitdiv .misc-pub-attachment input[type="text"] {
+	width: 100%;
+	margin: 4px 0 6px;
+}
+
+/* WordPress' attachment fields table (e.g. "Don't add a watermark"). */
+.post-type-attachment .compat-attachment-fields {
+	width: 100%;
+	margin-top: 8px;
+}
+
+.post-type-attachment .compat-attachment-fields th {
+	width: 160px;
+	padding: 10px 10px 10px 0;
+	text-align: left;
+	vertical-align: top;
+}
+
+/* "Image tools" box. */
+.wpmt-tools-status {
+	display: grid;
+	grid-template-columns: 90px 1fr;
+	gap: 8px 10px;
+	margin: 4px 0 14px;
+}
+
+.wpmt-tools-status dt {
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.wpmt-tools-status dd {
+	margin: 0;
+}
+
+.wpmt-tools-status .wpmt-original {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	color: #646970;
+}
+
+.wpmt-tools-actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.wpmt-tools-actions .button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 32px;
+	padding: 2px 8px;
+	text-align: center;
+	white-space: normal;
+	line-height: 1.3;
+}
+
+/* The first button (usually Regenerate sizes) and "Files & sizes" span the full width. */
+.wpmt-tools-actions .button:first-child,
+.wpmt-tools-actions .button.wpmt-button-wide {
+	grid-column: 1 / -1;
+}
+
+/* "Don't add a watermark" switch (saves at once). */
+.wpmt-tools-switch {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0 0 14px;
+	padding: 10px 12px;
+	background: #f6f7f7;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.wpmt-tools-switch-label {
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.wpmt-tools-switch-label .wpmt-original {
+	display: block;
+	font-weight: 400;
+	font-size: 12px;
+	color: #646970;
+}
+
+.wpmt-switch {
+	position: relative;
+	flex: 0 0 36px;
+	display: inline-block;
+	width: 36px;
+	height: 20px;
+	margin-top: 1px;
+}
+
+.wpmt-switch input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+	z-index: 1;
+}
+
+.wpmt-switch-slider {
+	position: absolute;
+	inset: 0;
+	background: #c3c4c7;
+	border-radius: 20px;
+	transition: background 0.15s;
+}
+
+.wpmt-switch-slider::before {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.15s;
+}
+
+.wpmt-switch input:checked + .wpmt-switch-slider {
+	background: #2271b1;
+}
+
+.wpmt-switch input:checked + .wpmt-switch-slider::before {
+	transform: translateX(16px);
+}
+
+.wpmt-switch input:focus-visible + .wpmt-switch-slider {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+}
+
+.wpmt-switch input:disabled + .wpmt-switch-slider {
+	opacity: 0.6;
+}
+
+.wpmt-tools-actions .button.wpmt-button-danger {
+	color: #b32d2e;
+	border-color: #e2a5a6;
+}
+
+.wpmt-tools-actions .button.wpmt-button-danger:hover,
+.wpmt-tools-actions .button.wpmt-button-danger:focus {
+	color: #fff;
+	background: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.wpmt-tools-actions .button.is-busy {
+	cursor: wait;
+	opacity: 0.7;
+}
+
+.wpmt-tools-note {
+	margin: 12px 0 0;
+	padding: 8px 10px;
+	background: #fcf9e8;
+	border-left: 3px solid #dba617;
+	font-size: 12px;
+}
+
+.wpmt-tools-more {
+	margin: 12px 0 0;
+	font-size: 12px;
+}
+
+.wpmt-tools-wrap .wpmt-row-status {
+	margin: 12px 0 0;
+	padding: 8px 10px;
+	background: #f0f6fc;
+	border-radius: 4px;
+}
+
+.wpmt-tools-wrap .wpmt-row-status.is-error {
+	background: #fcf0f1;
+}

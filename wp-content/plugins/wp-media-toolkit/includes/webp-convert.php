@@ -243,6 +243,52 @@ function wpmt_webp_save_record( $attachment_id, $record ) {
 }
 
 /**
+ * Delete all WebP copies of one image and its WebP record (e.g. "Delete WebP copies" on a single image).
+ * If "Convert on upload" is on, a later Regenerate makes them again.
+ *
+ * @param int $attachment_id Attachment ID.
+ * @return array Batch job result ('skipped' when the image had no copies).
+ */
+function wpmt_webp_delete_attachment( $attachment_id ) {
+	$had = '' !== (string) get_post_meta( $attachment_id, WPMT_WEBP_FLAG, true );
+	wpmt_webp_delete_files( $attachment_id );
+	delete_post_meta( $attachment_id, WPMT_WEBP_META );
+	delete_post_meta( $attachment_id, WPMT_WEBP_FLAG );
+	return wpmt_webp_result( $had ? 'done' : 'skipped' );
+}
+
+/**
+ * WebP summary of one image, from its record.
+ *
+ * @param int $attachment_id Attachment ID.
+ * @return array array( 'copies' => int, 'files' => int (files converted or tried), 'before' => bytes, 'after' => bytes,
+ *               'saved' => bytes, 'percent' => int, 'entries' => the record's 'files' array )
+ */
+function wpmt_webp_summary( $attachment_id ) {
+	$record = get_post_meta( $attachment_id, WPMT_WEBP_META, true );
+	$files  = is_array( $record ) && ! empty( $record['files'] ) && is_array( $record['files'] ) ? $record['files'] : array();
+	$sum    = array(
+		'copies'  => 0,
+		'files'   => count( $files ),
+		'before'  => 0,
+		'after'   => 0,
+		'saved'   => 0,
+		'percent' => 0,
+		'entries' => $files,
+	);
+	foreach ( $files as $entry ) {
+		if ( ! empty( $entry['webp'] ) ) {
+			$sum['copies']++;
+			$sum['before'] += (int) $entry['source_bytes'];
+			$sum['after']  += (int) $entry['webp_bytes'];
+		}
+	}
+	$sum['saved']   = max( 0, $sum['before'] - $sum['after'] );
+	$sum['percent'] = $sum['before'] ? (int) round( $sum['saved'] / $sum['before'] * 100 ) : 0;
+	return $sum;
+}
+
+/**
  * Result in the batch job format.
  *
  * @param string $status  'done' | 'skipped' | 'error'.

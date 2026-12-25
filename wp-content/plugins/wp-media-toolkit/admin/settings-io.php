@@ -41,7 +41,7 @@ function wpmt_settings_io_sections() {
 			'sanitize' => 'wpmt_sanitize_image_sizes_settings',
 		),
 		'upload_rules' => array(
-			'label'    => __( 'Upload Rules', 'wp-media-toolkit' ),
+			'label'    => __( 'General Settings', 'wp-media-toolkit' ),
 			'get'      => 'wpmt_upload_rules_settings',
 			'sanitize' => 'wpmt_sanitize_upload_rules',
 		),
@@ -174,6 +174,6 @@ function wpmt_handle_import_settings() {
  */
 function wpmt_watermark_export_settings() {
 	$settings = wpmt_watermark_settings();
-	unset( $settings['image_id'], $settings['text_file'] );
+	unset( $settings['image_id'], $settings['image_file'], $settings['text_file'] );
 	return $settings;
 }

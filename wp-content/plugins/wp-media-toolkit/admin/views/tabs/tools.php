@@ -17,7 +17,7 @@ $wpmt_sections = wpmt_settings_io_sections();
 <div class="wpmt-tool">
 	<h3><?php esc_html_e( 'Export settings', 'wp-media-toolkit' ); ?></h3>
 	<p class="description">
-		<?php esc_html_e( 'Download a small .json file with all settings: image sizes (including WordPress\' Thumbnail, Medium and Large), Upload Rules, WebP and Watermark. Images (including the watermark image) are not included.', 'wp-media-toolkit' ); ?>
+		<?php esc_html_e( 'Download a small .json file with all settings: image sizes (including WordPress\' Thumbnail, Medium and Large), General Settings, WebP and Watermark. Images (including the watermark image) are not included.', 'wp-media-toolkit' ); ?>
 	</p>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<input type="hidden" name="action" value="wpmt_export_settings">

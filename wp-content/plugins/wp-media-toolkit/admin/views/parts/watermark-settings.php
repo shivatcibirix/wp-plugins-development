@@ -16,15 +16,22 @@ $wpmt_image_url = '';
 $wpmt_full_url  = '';
 
 if ( 'text' === $wpmt_wm['type'] && $wpmt_wm['text_file'] && wpmt_watermark_mark_file() ) {
-	$wpmt_uploads  = wp_upload_dir( null, false );
-	$wpmt_mark_url = trailingslashit( $wpmt_uploads['baseurl'] ) . 'wp-media-toolkit/watermark/' . rawurlencode( $wpmt_wm['text_file'] );
+	$wpmt_mark_url = wpmt_watermark_file_url( $wpmt_wm['text_file'] );
 }
-if ( $wpmt_wm['image_id'] ) {
+// The watermark image lives in the plugin's folder, not in the Media Library (admin/watermark-image.php).
+$wpmt_old_item = 0;
+if ( $wpmt_wm['image_file'] && file_exists( wpmt_watermark_dir( 'watermark' ) . '/' . $wpmt_wm['image_file'] ) ) {
+	$wpmt_full_url  = wpmt_watermark_file_url( $wpmt_wm['image_file'] );
+	$wpmt_image_url = $wpmt_full_url;
+	// Copied from an old setup: the Media Library item is no longer used.
+	$wpmt_old_item = $wpmt_wm['image_id'] && 'attachment' === get_post_type( $wpmt_wm['image_id'] ) ? $wpmt_wm['image_id'] : 0;
+} elseif ( $wpmt_wm['image_id'] ) {
+	// Old setup not copied yet (e.g. the file could not be read): still shown, still used.
 	$wpmt_image_url = (string) wp_get_attachment_image_url( $wpmt_wm['image_id'], 'medium' );
 	$wpmt_full_url  = (string) wp_get_attachment_image_url( $wpmt_wm['image_id'], 'full' );
-	if ( 'image' === $wpmt_wm['type'] ) {
-		$wpmt_mark_url = $wpmt_full_url;
-	}
+}
+if ( 'image' === $wpmt_wm['type'] ) {
+	$wpmt_mark_url = $wpmt_full_url;
 }
 
 // Preview photo: the newest image without a watermark (so the preview shows only the new one).
@@ -50,19 +57,29 @@ $wpmt_sample_url = $wpmt_sample ? (string) wp_get_attachment_image_url( $wpmt_sa
 	<?php esc_html_e( 'Add your name, logo or website address to your images, so they are credited when shared.', 'wp-media-toolkit' ); ?>
 </p>
 
+<?php
+// Why no watermark can be added (no GD, nothing chosen, text not created yet...), see includes/watermark-warnings.php.
+$wpmt_not_ready = wpmt_watermark_not_ready_message();
+?>
 <?php if ( ! $wpmt_gd ) : ?>
 	<div class="notice notice-error inline">
-		<p><?php esc_html_e( 'This server has no GD image library, which the watermark needs. Ask your hosting provider to turn on the PHP "gd" extension.', 'wp-media-toolkit' ); ?></p>
+		<p><?php echo esc_html( $wpmt_not_ready ); ?></p>
 	</div>
-<?php elseif ( 'text' === $wpmt_wm['type'] && ! $wpmt_mark_url && $wpmt_wm['text'] && wpmt_get_setting( 'watermark' ) ) : ?>
+<?php elseif ( '' !== $wpmt_not_ready && ( $wpmt_wm['enabled'] || wpmt_get_setting( 'watermark' ) ) ) : ?>
 	<div class="notice notice-warning inline">
-		<p><?php esc_html_e( 'The text watermark is not created yet (for example after importing settings). Click Save Changes once.', 'wp-media-toolkit' ); ?></p>
+		<p>
+			<?php if ( $wpmt_wm['enabled'] ) : ?>
+				<strong><?php esc_html_e( '"Add on upload" is on, but new uploads don\'t get a watermark yet.', 'wp-media-toolkit' ); ?></strong>
+			<?php endif; ?>
+			<?php echo esc_html( $wpmt_not_ready ); ?>
+		</p>
 	</div>
 <?php endif; ?>
 
 <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="wpmt-watermark-form" data-wpmt-unsaved>
 	<input type="hidden" name="action" value="wpmt_save_watermark">
 	<input type="hidden" name="text_png" value="" id="wpmt-wm-text-png">
+	<input type="hidden" name="image_png" value="" id="wpmt-wm-image-png">
 	<?php wp_nonce_field( 'wpmt_save_watermark' ); ?>
 
 	<div class="wpmt-wm-layout">
@@ -76,6 +93,14 @@ $wpmt_sample_url = $wpmt_sample ? (string) wp_get_attachment_image_url( $wpmt_sa
 							<?php esc_html_e( 'Add the watermark to images when they are uploaded', 'wp-media-toolkit' ); ?>
 						</label>
 						<p class="description"><?php esc_html_e( 'For images you already uploaded, use Bulk watermark.', 'wp-media-toolkit' ); ?></p>
+						<p>
+							<input type="hidden" name="wm[warn_skipped]" value="0">
+							<label>
+								<input type="checkbox" name="wm[warn_skipped]" value="1" <?php checked( $wpmt_wm['warn_skipped'] ); ?>>
+								<?php esc_html_e( 'Tell me when a new upload doesn\'t get the watermark, and why', 'wp-media-toolkit' ); ?>
+							</label>
+						</p>
+						<p class="description"><?php esc_html_e( 'Shown once in Media > Library, for example "PNG is not ticked in Image types" or "smaller than the minimum size".', 'wp-media-toolkit' ); ?></p>
 					</td>
 				</tr>
 				<tr>
@@ -109,12 +134,24 @@ $wpmt_sample_url = $wpmt_sample ? (string) wp_get_attachment_image_url( $wpmt_sa
 						</div>
 
 						<div class="wpmt-wm-image" data-wpmt-wm-show="image">
-							<input type="hidden" name="wm[image_id]" id="wpmt-wm-image-id" value="<?php echo esc_attr( $wpmt_wm['image_id'] ); ?>">
 							<img src="<?php echo esc_url( $wpmt_image_url ); ?>" data-full="<?php echo esc_url( $wpmt_full_url ); ?>" alt="" class="wpmt-wm-thumb" id="wpmt-wm-thumb" <?php echo $wpmt_image_url ? '' : 'hidden'; ?>>
-							<p>
-								<button type="button" class="button" id="wpmt-wm-choose"><?php esc_html_e( 'Choose image', 'wp-media-toolkit' ); ?></button>
+							<p class="wpmt-wm-upload">
+								<label for="wpmt-wm-file" class="button"><?php echo $wpmt_image_url ? esc_html__( 'Upload a different image', 'wp-media-toolkit' ) : esc_html__( 'Upload image', 'wp-media-toolkit' ); ?></label>
+								<input type="file" id="wpmt-wm-file" class="screen-reader-text" accept="image/png,image/jpeg,image/webp">
+								<span class="wpmt-wm-file-name" id="wpmt-wm-file-name" aria-live="polite"></span>
 							</p>
-							<p class="description"><?php esc_html_e( 'A PNG with a transparent background works best. The watermark image itself never gets a watermark.', 'wp-media-toolkit' ); ?></p>
+							<p class="description"><?php esc_html_e( 'PNG, JPEG or WebP. A PNG with a transparent background works best. The image is kept in the plugin\'s own folder, not in the Media Library, and is saved when you click Save Changes.', 'wp-media-toolkit' ); ?></p>
+							<?php if ( $wpmt_old_item ) : ?>
+								<p class="description">
+									<?php
+									printf(
+										/* translators: %s: link to the old watermark image in the Media Library. */
+										esc_html__( 'Your watermark image was copied out of the Media Library. The Media Library item %s is not used any more: you can delete it if nothing else uses it.', 'wp-media-toolkit' ),
+										'<a href="' . esc_url( (string) get_edit_post_link( $wpmt_old_item ) ) . '">' . esc_html( get_the_title( $wpmt_old_item ) ) . '</a>'
+									);
+									?>
+								</p>
+							<?php endif; ?>
 						</div>
 					</td>
 				</tr>

@@ -135,6 +135,12 @@ function wpmt_sanitize_upload_rules( $value ) {
 		'min_height'      => absint( $get( 'min_height' ) ),
 		'max_width'       => absint( $get( 'max_width' ) ),
 		'max_height'      => absint( $get( 'max_height' ) ),
+		'clean_names'     => ! empty( $value['clean_names'] ),
+		'auto_title'      => ! empty( $value['auto_title'] ),
+		'auto_alt'        => ! empty( $value['auto_alt'] ),
+		'strip_meta'      => ! empty( $value['strip_meta'] ),
+		// Missing in files exported before 0.23.0 = the default (on).
+		'strip_keep_copyright' => ! isset( $value['strip_keep_copyright'] ) || ! empty( $value['strip_keep_copyright'] ),
 	);
 
 	if ( ! empty( $value['blocked_types'] ) && is_array( $value['blocked_types'] ) ) {
@@ -201,9 +207,11 @@ function wpmt_sanitize_watermark_settings( $value ) {
 
 	$image_id  = absint( $get( 'image_id' ) );
 	$text_file = (string) $get( 'text_file' );
+	$img_file  = (string) $get( 'image_file' );
 	$settings  = array(
 		'enabled'      => ! empty( $value['enabled'] ),
 		'type'         => 'image' === $get( 'type' ) ? 'image' : 'text',
+		'image_file'   => preg_match( '/^image-[a-f0-9]{12}\.png$/', $img_file ) ? $img_file : '',
 		'image_id'     => $image_id && wp_attachment_is_image( $image_id ) ? $image_id : 0,
 		'text'         => mb_substr( sanitize_text_field( (string) $get( 'text' ) ), 0, 100 ),
 		'font'         => array_key_exists( (string) $get( 'font' ), wpmt_watermark_fonts() ) ? (string) $get( 'font' ) : 'sans',
@@ -220,6 +228,8 @@ function wpmt_sanitize_watermark_settings( $value ) {
 		'min_width'    => $range( 'min_width', 0, 10000 ),
 		'min_height'   => $range( 'min_height', 0, 10000 ),
 		'skip_banners' => ! empty( $value['skip_banners'] ),
+		// Missing (older export files) = the default (on); the form always sends 0 or 1.
+		'warn_skipped' => ! empty( $get( 'warn_skipped' ) ),
 		'keywords'     => implode( ', ', wpmt_watermark_keywords( mb_substr( sanitize_text_field( (string) $get( 'keywords' ) ), 0, 500 ) ) ),
 	);
 

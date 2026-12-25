@@ -21,7 +21,15 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', 'wpmt_image_sizes_snapshot', 998 );
 add_action( 'init', 'wpmt_image_sizes_register', 999 );
-add_filter( 'intermediate_image_sizes_advanced', 'wpmt_image_sizes_skip_disabled' );
+// Turned-off sizes are never created (owner: "strictly follow the settings"). WordPress creates sizes in two ways,
+// so both are filtered, last (9999) so a theme or plugin can't add them back:
+// - on upload: the sizes list passes 'intermediate_image_sizes_advanced';
+// - "missing sizes": finishing a big upload in a second request, Regenerate, other plugins
+//   (wp_update_image_subsizes()) use 'wp_get_missing_image_subsizes', which skips the first filter.
+// A last check removes any turned-off size that still got created for a new upload.
+add_filter( 'intermediate_image_sizes_advanced', 'wpmt_image_sizes_skip_disabled', 9999 );
+add_filter( 'wp_get_missing_image_subsizes', 'wpmt_image_sizes_skip_disabled', 9999 );
+add_filter( 'wp_generate_attachment_metadata', 'wpmt_image_sizes_drop_disabled', 5, 3 );
 add_filter( 'image_size_names_choose', 'wpmt_image_sizes_names_choose', 999 );
 
 /**
@@ -175,17 +183,58 @@ function wpmt_image_sizes_register() {
 }
 
 /**
- * Don't create disabled sizes when an image is uploaded.
+ * Don't create turned-off sizes: on upload, and when WordPress creates "missing" sizes.
  *
- * @param array $sizes Sizes WordPress is about to create.
+ * @param array $sizes Sizes WordPress is about to create (slug => width, height, crop).
  * @return array
  */
 function wpmt_image_sizes_skip_disabled( $sizes ) {
+	if ( ! is_array( $sizes ) ) {
+		return $sizes;
+	}
 	$settings = wpmt_image_sizes_settings();
 	foreach ( $settings['disabled'] as $slug ) {
 		unset( $sizes[ $slug ] );
 	}
 	return $sizes;
+}
+
+/**
+ * Last check for NEW uploads: if a turned-off size was still created (e.g. by code that skips WordPress'
+ * filters), delete its file and remove it from the metadata, before the watermark (10) and WebP (20) run.
+ * Only for 'create': a new file can't be used in any post yet. Older images keep their files
+ * (Regenerate > "Also delete files of turned-off sizes" handles those, with a safety check).
+ * A file shared with a size that stays on, or the main/original file, is never deleted.
+ *
+ * @param array  $metadata      Attachment metadata.
+ * @param int    $attachment_id Attachment ID.
+ * @param string $context       'create' or 'update'.
+ * @return array
+ */
+function wpmt_image_sizes_drop_disabled( $metadata, $attachment_id, $context = 'create' ) {
+	if ( 'create' !== $context || ! is_array( $metadata ) || empty( $metadata['sizes'] ) || ! is_array( $metadata['sizes'] ) ) {
+		return $metadata;
+	}
+	$drop = array_intersect_key( $metadata['sizes'], array_flip( wpmt_image_sizes_settings()['disabled'] ) );
+	if ( ! $drop ) {
+		return $metadata;
+	}
+
+	$file   = (string) get_attached_file( $attachment_id );
+	$dir    = dirname( $file );
+	$keep   = array_diff_key( $metadata['sizes'], $drop );
+	$in_use = array_merge( wp_list_pluck( $keep, 'file' ), array( wp_basename( $file ) ) );
+	if ( ! empty( $metadata['original_image'] ) ) {
+		$in_use[] = wp_basename( $metadata['original_image'] );
+	}
+
+	foreach ( $drop as $size ) {
+		if ( ! empty( $size['file'] ) && ! in_array( $size['file'], $in_use, true ) && '' !== $file ) {
+			wp_delete_file_from_directory( path_join( $dir, wp_basename( $size['file'] ) ), $dir );
+		}
+	}
+	$metadata['sizes'] = $keep;
+	return $metadata;
 }
 
 /**

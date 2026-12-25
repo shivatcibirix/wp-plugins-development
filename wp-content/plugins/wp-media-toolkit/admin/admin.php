@@ -67,6 +67,11 @@ function wpmt_get_tabs() {
 			'label' => __( 'Overview', 'wp-media-toolkit' ),
 			'icon'  => 'dashicons-dashboard',
 		),
+		// "General Settings" (owner, 2026-12-25; was "Upload Rules"). Slug kept so old links still work.
+		'upload-rules' => array(
+			'label' => __( 'General Settings', 'wp-media-toolkit' ),
+			'icon'  => 'dashicons-admin-settings',
+		),
 		'image-sizes'  => array(
 			'label' => __( 'Image Sizes', 'wp-media-toolkit' ),
 			'icon'  => 'dashicons-images-alt2',
@@ -82,10 +87,6 @@ function wpmt_get_tabs() {
 		'icons'        => array(
 			'label' => __( 'SVG & Icons', 'wp-media-toolkit' ),
 			'icon'  => 'dashicons-art',
-		),
-		'upload-rules' => array(
-			'label' => __( 'Upload Rules', 'wp-media-toolkit' ),
-			'icon'  => 'dashicons-upload',
 		),
 		'tools'        => array(
 			'label' => __( 'Tools', 'wp-media-toolkit' ),
@@ -227,7 +228,8 @@ function wpmt_admin_messages() {
 		'watermark_saved'       => array( 'success', __( 'Changes saved. They apply to new uploads. To add or update the watermark on images you already uploaded, use:', 'wp-media-toolkit' ), __( 'Bulk watermark', 'wp-media-toolkit' ), wpmt_tab_url( 'watermark', 'bulk' ) ),
 		'watermark_error_text'  => array( 'error', __( 'Please enter the watermark text. Nothing was saved.', 'wp-media-toolkit' ) ),
 		'watermark_error_draw'  => array( 'error', __( 'The text watermark could not be created. Please make sure JavaScript is on and try again. Nothing was saved.', 'wp-media-toolkit' ) ),
-		'watermark_error_image' => array( 'error', __( 'Please choose a watermark image. Nothing was saved.', 'wp-media-toolkit' ) ),
+		'watermark_error_image' => array( 'error', __( 'Please upload a watermark image. Nothing was saved.', 'wp-media-toolkit' ) ),
+		'watermark_error_file'  => array( 'error', __( 'The watermark image could not be saved. Use a PNG, JPEG or WebP image, make sure JavaScript is on, and try again. Nothing was saved.', 'wp-media-toolkit' ) ),
 		'icons_set_added'       => array( 'success', __( 'Icon set created.', 'wp-media-toolkit' ) ),
 		'icons_set_renamed'     => array( 'success', __( 'Icon set renamed. Its folder and the icon addresses stay the same.', 'wp-media-toolkit' ) ),
 		'icons_set_deleted'     => array( 'success', __( 'Icon set and its icons deleted.', 'wp-media-toolkit' ) ),
@@ -302,6 +304,16 @@ function wpmt_admin_assets( $hook ) {
 function wpmt_render_page() {
 	if ( ! current_user_can( wpmt_capability() ) ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'wp-media-toolkit' ) );
+	}
+
+	// Replace file page (?wpmt_replace={ID}, admin/media-replace.php): its own page, without the tabs.
+	$replace_id = function_exists( 'wpmt_replace_requested_id' ) ? wpmt_replace_requested_id() : 0;
+	if ( $replace_id ) {
+		if ( ! wpmt_replace_supported( $replace_id ) ) {
+			wp_die( esc_html__( 'This file can\'t be replaced here (only images you may edit; not SVG files or library icons).', 'wp-media-toolkit' ) );
+		}
+		include WPMT_PATH . 'admin/views/replace.php';
+		return;
 	}
 
 	$tabs       = wpmt_get_tabs();

@@ -4,7 +4,7 @@ Tags: media, image sizes, watermark, webp, svg
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.14.0
+Stable tag: 0.24.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,11 +15,11 @@ Extra controls for the Media Library: image sizes, watermarks, WebP conversion, 
 Adds a **Media > Media Toolkit** screen with one tab per feature:
 
 * **Overview** - your Media Library at a glance: images, sizes, % with WebP, % watermarked, space saved.
+* **General Settings** - image quality, the large-image limit, the allowed image types, file sizes and dimensions, and clean file names, titles and alt text on upload.
 * **Image Sizes** - see, edit, enable/disable and add thumbnail sizes.
 * **Watermark** - add a text or image watermark to your images, and keep it off logos, banners and backgrounds.
 * **WebP Conversion** - convert images to WebP and see which ones are converted.
 * **SVG & Icons** - safe SVG uploads for administrators, and an icon library with sets, export and import.
-* **Upload Rules** - control allowed image types, file sizes and dimensions.
 * **Tools** - export and import the plugin's settings.
 
 It also adds **File size**, **Dimensions**, **WebP** and **Watermark** columns to the Media Library list.
@@ -34,7 +34,25 @@ The first tab shows your Media Library at a glance, with links to the tab where 
 * **Space saved** - how much smaller the WebP copies are than the originals, in total.
 * **WebP** - the share of JPEG/PNG images that have WebP copies.
 * **Watermark** - the share of images (of the chosen types) that have a watermark, how many you excluded, and the disk space used by the backups of the originals.
+* **Alt text** - the share of images that have alt text, how many don't, and a link to list them.
 * **Image sizes** - how many sizes are created for each upload, how many are turned off, and how many are your own.
+
+= General Settings =
+
+* **Image quality** - the JPEG and WebP quality (1-100) WordPress uses when it saves the image sizes. Lower means smaller files. Leave empty for the WordPress default (JPEG 82, WebP 86). The file you upload is not changed.
+* **Large images** - WordPress makes a smaller "-scaled" copy of photos bigger than 2560 px and uses it on your site. Keep that limit, set your own, or turn it off to always use the original.
+* **Allowed image types** - untick JPEG, PNG, GIF, WebP or AVIF to stop people uploading that type. SVG is not offered here because SVG files can contain code: see **SVG & Icons**.
+* **Maximum file size** - images bigger than this (in MB) are refused. Your server's own upload limit still applies.
+* **Minimum and maximum size** - images narrower, shorter, wider or taller than these limits (in pixels) are refused.
+* **Clean file names** - uploaded files get web-friendly names: "Café Menu_Final (2).JPG" is saved as "cafe-menu-final-2.jpg". All file types; icons of the icon library keep their names.
+* **Readable title** - WordPress uses the file name as the title ("my-holiday_photo"); this makes it "My holiday photo". Dates stay as they are, and a title saved in the photo itself (e.g. by Lightroom) is kept.
+* **Alt text** - images without alt text get their title as alt text. Camera, phone and screenshot names such as "IMG_1234" or "Screenshot 2026-12-25" are left empty, because they don't describe the picture.
+
+* **Remove photo data** - removes the hidden data phones and cameras put in photos: the place where it was taken (GPS), camera and serial number, dates, editing software, comments. JPEG, PNG and WebP. The orientation and color profile are kept; **Keep the author and copyright** (on by default) keeps those two as well.
+
+These are off by default and apply to new uploads only.
+
+When an image breaks a rule, the upload stops with a message that says why, for example "This image is 640 × 480 px. Images must be at least 800 px wide." The rules apply to new uploads only, and only to images: PDFs, videos and other files are not checked.
 
 = Image Sizes =
 
@@ -67,17 +85,7 @@ Unless you tick the option below, no files are deleted: old files stay on disk, 
 
 The space freed is shown under the progress bar. The option is greyed out when no sizes are turned off.
 
-**One image only:** in **Media > Library**, list view, hover over an image and click **Regenerate**. All sizes of that image are created again, without leaving the page; the result is shown under the file name.
-
-= Upload Rules =
-
-* **Image quality** - the JPEG and WebP quality (1-100) WordPress uses when it saves the image sizes. Lower means smaller files. Leave empty for the WordPress default (JPEG 82, WebP 86). The file you upload is not changed.
-* **Large images** - WordPress makes a smaller "-scaled" copy of photos bigger than 2560 px and uses it on your site. Keep that limit, set your own, or turn it off to always use the original.
-* **Allowed image types** - untick JPEG, PNG, GIF, WebP or AVIF to stop people uploading that type. SVG is not offered here because SVG files can contain code: see **SVG & Icons**.
-* **Maximum file size** - images bigger than this (in MB) are refused. Your server's own upload limit still applies.
-* **Minimum and maximum size** - images narrower, shorter, wider or taller than these limits (in pixels) are refused.
-
-When an image breaks a rule, the upload stops with a message that says why, for example "This image is 640 × 480 px. Images must be at least 800 px wide." The rules apply to new uploads only, and only to images: PDFs, videos and other files are not checked.
+**One image only:** in **Media > Library**, list view, click **Regenerate sizes** under an image. All sizes of that image are created again, without leaving the page; the result is shown under the file name. Hold the mouse over the button to see what it will do for that image (WebP copies made again, watermark kept...).
 
 = WebP Conversion =
 
@@ -87,7 +95,7 @@ WebP images are usually 25-35% smaller than JPEG or PNG. The tab has two section
 * Choose which types to convert (JPEG, PNG). GIF is not converted, because animated GIFs would lose their animation.
 * Choose which sizes to convert: the full-size image and each image size. For example, untick Thumbnail (150 × 150): small sizes save very little. Unticking a size keeps the copies already made.
 
-The quality is the **WebP quality** of Upload Rules (WordPress default 86).
+The quality is the **WebP quality** in General Settings (WordPress default 86).
 
 Good to know:
 
@@ -108,12 +116,43 @@ Like Regenerate images, it works a few images at a time with a progress bar, **S
 
 = Media Library columns =
 
-In **Media > Library**, list view (not the grid), two columns are added:
+In **Media > Library**, list view (not the grid), these columns are added:
 
 * **File size** - the size of the file your site uses.
 * **Dimensions** - width × height in pixels, for images and videos.
+* **Alt text** - the image's alt text, or **Missing**. Click **Add** or **Edit** to change it right there: type, then press Enter (or click Save); Esc cancels. Empty removes it.
 
-For an image WordPress made smaller (a "-scaled" copy, see **Upload Rules > Large images**), a second line shows the original's size and dimensions. To hide a column, untick it in **Screen Options** at the top of the screen.
+For an image WordPress made smaller (a "-scaled" copy, see **General Settings > Large images**), a second line shows the original's size and dimensions. To hide a column, untick it in **Screen Options** at the top of the screen.
+
+**Missing alt text:** the **Alt text** filter above the list shows only images **missing alt text** (or only those that have it). Use it with the Alt text column to fill in the gaps quickly. Alt text describes the image for visitors who can't see it and for search engines. Icons of the icon library are not listed or counted.
+
+**Action bar:** the links for each file (Edit, Delete Permanently, View, Copy URL, Regenerate sizes and others) no longer appear only when you move the mouse over a file. They are always shown as buttons in a full-width coloured bar under each file. Delete is in red.
+
+**Watermark and WebP on one image:** the bar also has **Add watermark** (or **Remove watermark** when the image has one) and **Convert to WebP** (or **Delete WebP copies** when it has them). They follow the same rules as the bulk tools: an image the watermark rules skip (too small, banner-shaped, a logo, excluded...) gets no "Add watermark" button, and WebP is offered for the types chosen on the WebP tab. The result shows under the file, and its WebP and Watermark columns update at once.
+
+**Many images at once:** tick the images in the list view, open **Bulk actions** and choose one of the **Media Toolkit** actions: **Regenerate sizes**, **Add or update watermark**, **Remove watermark**, **Convert to WebP**, **Delete WebP copies**, **Exclude from watermark** or **Allow watermark**, then click **Apply**. The page doesn't reload: the images are done one by one, a message at the top shows the progress (with a **Stop** button) and then the totals, and each image's result shows in its row. Images an action doesn't apply to are skipped with the reason, for example "Skipped: Banner-shaped". To do your whole library, use the tools on the Media Toolkit tabs instead (Regenerate images, Convert existing images, Bulk watermark).
+
+= Replace a file =
+
+Fixed a typo on a banner, or have a better photo? Click **Replace file** (in the Media Library list, the image's edit screen, or the image details in grid view) and upload the new version. The file name and address, the title, alt text and caption, and every page, post and featured image that uses the image stay the same; the sizes, WebP copies and watermark are made again from the new file, and your General Settings apply.
+
+* **Same type only:** a JPEG can be replaced with a JPEG, a PNG with a PNG (another type would need another file name and address).
+* **Old sizes are kept:** if the new picture has another shape, some sizes get other dimensions and new file names. The old size files stay on disk so pages that use them don't break; they show the old picture until you insert the image again.
+* **Cache:** browsers, cache plugins and CDNs may show the old picture for a while, because the address didn't change. Reload or clear the cache.
+* SVG files and icons of the icon library can't be replaced here.
+
+= Image edit screen =
+
+When you open an image (**Edit**), the screen has a wider sidebar and a cleaner layout: the image is framed on a light checkerboard (so transparent parts are visible), and the boxes look like cards. The **Image tools** box in the sidebar has:
+
+* **Status** - how many sizes exist, and the WebP and watermark status.
+* **Don't add a watermark** - a switch that saves at once (no need to press Update). If the image has a watermark, it asks first and then removes it. Bulk watermarking skips the image too.
+* **Buttons** - Regenerate sizes, Add / Update watermark, Remove watermark, Convert to WebP (again), Delete WebP copies. The box updates right after a button finishes.
+* **Files & sizes** - opens the files table in a popup (see below).
+
+= Files & sizes popup =
+
+Click **Files & sizes** in a file's action bar (Media Library list) or in the Image tools box. A popup shows the image's thumbnail, name and total space used, and a table of every file: the original (if WordPress made a smaller "-scaled" copy), the full size and each size, with dimensions, file size, the size of its WebP copy, whether it has the watermark, and a **View** link. Sizes that were not created (usually because the image is smaller) or are turned off are listed too. Close it with ×, the Esc key or a click outside.
 
 Once WebP is in use, a **WebP** column shows for each JPEG/PNG whether it has WebP copies, how many, and how much smaller they are ("No" if it has none yet). A **WebP** dropdown next to the other filters lists only images **with** or **without** WebP copies: handy to find images that still need converting.
 
@@ -124,7 +163,7 @@ Adds your name, website address or logo to your images. The tab has two sections
 **Settings**
 
 * **Add on upload** - add the watermark to new uploads automatically.
-* **Watermark** - **Text** (font, color, bold, shadow) or an **Image** from the Media Library (a PNG with a transparent background works best).
+* **Watermark** - **Text** (font, color, bold, shadow) or an **Image** you upload on this tab (PNG, JPEG or WebP; a PNG with a transparent background works best). The watermark image is kept in the plugin's own folder, not in the Media Library, so it never gets sizes, WebP copies or a watermark itself.
 * **Position** (9 places), **Size** (as a share of each image's width, so it fits every size), **Opacity** and **Margin**.
 * A **live preview** on your newest image shows the result as you change the settings.
 * **Image types** - JPEG, PNG and WebP. PNG is off by default, because logos and graphics are usually PNG.
@@ -148,7 +187,7 @@ Logos, banners, backgrounds and similar images should stay clean. They are skipp
 
 Like Regenerate images, it works a few images at a time with a progress bar, **Stop** and **Continue**.
 
-**Your originals are safe.** Before an image gets a watermark, its original files are copied to a backup folder with a hidden name in your uploads folder. A watermark is always drawn on that clean copy, so an image never gets two watermarks, and removing it puts the original back. WebP copies are made again from the watermarked files, and **Regenerate images** keeps the watermark. Backups use extra disk space (shown on the Overview tab); they are deleted when you remove the watermark or delete the image. For photos larger than the **Large images** limit (Upload Rules), WordPress keeps the full-resolution original next to the "-scaled" copy your site shows; that original is not watermarked, because WordPress makes the sizes from it.
+**Your originals are safe.** Before an image gets a watermark, its original files are copied to a backup folder with a hidden name in your uploads folder. A watermark is always drawn on that clean copy, so an image never gets two watermarks, and removing it puts the original back. WebP copies are made again from the watermarked files, and **Regenerate images** keeps the watermark. Backups use extra disk space (shown on the Overview tab); they are deleted when you remove the watermark or delete the image. For photos larger than the **Large images** limit (General Settings), WordPress keeps the full-resolution original next to the "-scaled" copy your site shows; that original is not watermarked, because WordPress makes the sizes from it.
 
 In the Media Library list, a **Watermark** column shows Yes, No (with the reason when an image is skipped) or Excluded, and a **Watermark** dropdown lists images with, without, or excluded from the watermark.
 
@@ -174,12 +213,14 @@ In the Media Library list, a **Watermark** column shows Yes, No (with the reason
 * **Icon sets** - create, rename and delete sets.
 * **Export / Import** - download chosen sets as a ZIP file (one folder per set), and import such a file on another site. Any ZIP of icons works too: each folder becomes a set.
 * Icons are stored per set in **uploads/wpmt-icons/{set}/**, not in the year/month folders. A file name already in the set gets a number (arrow-1.svg). Renaming a set or moving icons never changes their addresses.
-* Icons are normal Media Library items, so the Image block can use them. They get no extra sizes, no watermark and no Upload Rules limits.
+* Icons are normal Media Library items, so the Image block can use them. They get no extra sizes, no watermark and no General Settings limits.
 * Show an icon with the shortcode `[wpmt_icon id="12" size="32"]` (options: size in px, class, title for screen readers, `inline="no"`; or `set="Arrows" name="Arrow right"` instead of id). SVG icons are printed inline, so icons drawn with "currentColor" take the text color. The same icon can be used several times on a page: each copy gets its own ID names. With `inline="no"` an SVG is shown as a normal image instead: the browser caches it, but its colors can't change with CSS. PNG, JPEG and WebP icons are shown at exactly the size asked for.
+
+**Icon block.** In the block editor, add the **Icon** block (in the Media group, or type /icon). Click **Choose icon** to open the picker: search by name, choose a set, and click an icon. In the block's settings you can change the size (8-512 px) and add an accessible name for screen readers (leave it empty when the icon is only decoration) and a link. The toolbar sets the alignment (left, centre, right) and has **Replace icon**. The block's **Text colour** colours SVG icons drawn with "currentColor"; a background colour and spacing can be set too. The icon is printed the same safe way as the shortcode.
 
 = Tools: export and import settings =
 
-* **Export settings** downloads a small .json file with all settings: image sizes (including WordPress' Thumbnail, Medium and Large), Upload Rules, WebP and Watermark. Images are not included: after importing Watermark settings, choose the watermark image again (or, for a text watermark, click Save Changes once) on the Watermark tab.
+* **Export settings** downloads a small .json file with all settings: image sizes (including WordPress' Thumbnail, Medium and Large), General Settings, WebP and Watermark. Images are not included: after importing Watermark settings, upload the watermark image again (or, for a text watermark, click Save Changes once) on the Watermark tab.
 * **Import settings** reads such a file. Tick which parts to import; they replace the current settings on this site. Custom sizes that would replace a size of this site's theme or plugins are skipped. Afterwards, use **Regenerate images** if image sizes changed.
 
 == Installation ==
@@ -189,6 +230,12 @@ In the Media Library list, a **Watermark** column shows Yes, No (with the reason
 3. Go to **Media > Media Toolkit**.
 
 == Frequently Asked Questions ==
+
+= I turned on "Add on upload". Why didn't my image get a watermark? =
+Open **Media > Library**: a message lists the images you just uploaded that didn't get it, and why. The usual reasons: the image type is not ticked (PNG is off by default, and screenshots are PNG), the image is smaller than the minimum size (300 × 300 px), it is banner-shaped, or its file name contains a skip word such as "logo". The **Watermark** column of the list view shows the reason for every image. After changing a rule, click **Add watermark** under the image, or use **Bulk watermark**.
+
+= Does removing photo data make my images worse? =
+No. The picture is not saved again: only the hidden data is cut out of the file, so the image data stays exactly the same. The orientation (so phone photos stay upright) and the color profile (so colors look the same) are kept. The camera details shown in the image details (camera, aperture, ISO...) are still saved by WordPress, because it reads them before the data is removed. Images uploaded before you turned it on keep their data.
 
 = Where is the help for this plugin? =
 
@@ -263,6 +310,60 @@ In uploads/wpmt-icons/, one folder per set, for example uploads/wpmt-icons/arrow
 The Media Toolkit screen hides other plugins' admin notices to keep it clean. They still show on the rest of the admin.
 
 == Changelog ==
+
+= 0.24.0 =
+* Replace file: upload a new version of an image (same type), keeping its address, title, alt text and every place it is used. Sizes, WebP copies and watermark are made again; old size files with other dimensions are kept so nothing breaks.
+
+= 0.23.0 =
+* General Settings: remove photo data (GPS location, camera, dates, software...) from uploaded JPEG, PNG and WebP files, without any quality loss. The orientation and color profile are kept; the author and copyright too, if you choose. Off by default.
+
+= 0.22.0 =
+* Media Library: Alt text column with editing in place, and a "Missing alt text" filter. Overview: share of images with alt text and a link to those without.
+
+= 0.21.0 =
+* General Settings: clean file names on upload (lowercase, no spaces, accents or special characters), a readable title made from the file name, and the title as alt text for images that have none (not for camera names like IMG_1234). All off by default.
+
+= 0.20.0 =
+* Media Library: bulk actions for the selected images (list view): Regenerate sizes, Add or update watermark, Remove watermark, Convert to WebP, Delete WebP copies, in a "Media Toolkit" group of the Bulk actions menu. Done one image at a time with progress and a Stop button.
+
+= 0.19.0 =
+* Watermark: the watermark image is uploaded on the Watermark tab and kept in the plugin's own folder (like the text watermark), not in the Media Library. A watermark image chosen from the Media Library before is copied there automatically; the Media Library item is no longer used and can be deleted.
+
+= 0.18.0 =
+* Watermark: clear warnings when the watermark is not added. If "Add on upload" is on but no watermark is ready, Media > Library says why. New uploads that were skipped are listed once in Media > Library with the reason (for example "PNG is not ticked in Image types"). Turn this off with "Tell me when a new upload doesn't get the watermark" on the Watermark tab.
+
+= 0.17.0 =
+* The Upload Rules tab is now called **General Settings** and is the second tab, right after Overview. Saved settings, exported files and old links keep working.
+
+= 0.16.2 =
+* Image Sizes: turned-off sizes are never created any more, also when WordPress finishes a big upload in a second step, during Regenerate, or when another plugin or the theme adds sizes. A turned-off size that still appears on a new upload is removed at once.
+
+= 0.16.1 =
+* Image edit screen: sidebar boxes use the full sidebar width; "Don't add a watermark" is now a switch in the Image tools box that saves at once.
+* New "Files & sizes" popup with every file of an image, from the Media Library list and the Image tools box (replaces the box under the description).
+
+= 0.16.0 =
+* Media Library: Add/Remove watermark and Convert to WebP/Delete WebP copies on a single image.
+* Image edit screen: wider sidebar, cleaner layout, new "Image tools" and "Files and sizes" boxes.
+* New Icon block for the block editor, with an icon picker (search, sets), size, alignment, colour, accessible name and link.
+
+= 0.15.5 =
+* Media Library: the "Regenerate" button is now "Regenerate sizes", with a tooltip that says what it does for that image.
+
+= 0.15.4 =
+* Media Library list: a little more space between columns.
+
+= 0.15.3 =
+* Media Library list: narrower File size, Dimensions, WebP, Watermark, Author, Uploaded to, Comments and Date columns, so the File column gets more room. Action bar a little darker.
+
+= 0.15.2 =
+* Media Library action bar: now shown under every file, not only the first few.
+
+= 0.15.1 =
+* Media Library action bar: now exactly as wide as the table when columns are hidden in Screen Options.
+
+= 0.15.0 =
+* Media Library list: each file's links are always visible, as buttons in a full-width bar under the file.
 
 = 0.14.0 =
 * SVG IDs get a unique name on upload, and each printed copy of an icon gets its own, so SVGs on one page never clash.

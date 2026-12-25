@@ -195,6 +195,6 @@ $wpmt_max_files = (int) ini_get( 'max_file_uploads' );
 	<ul>
 		<li><?php esc_html_e( 'Shortcode: paste it in a post, page or Shortcode block, e.g. [wpmt_icon id="12" size="32"]. Options: size (px), class, title (read out by screen readers). You can also use set="Arrows" name="Arrow right" instead of id.', 'wp-media-toolkit' ); ?></li>
 		<li><?php esc_html_e( 'SVG icons are shown inline, so an icon drawn with "currentColor" takes the text color around it. Their IDs are made unique on the page, so icons never clash, even the same icon twice. Add inline="no" to show an SVG as a normal image instead (cached by the browser, but its colors can\'t change with CSS).', 'wp-media-toolkit' ); ?></li>
-		<li><?php esc_html_e( 'Icons are also in the Media Library, so you can insert them with the Image block. They get no extra sizes, watermark or Upload Rules limits.', 'wp-media-toolkit' ); ?></li>
+		<li><?php esc_html_e( 'Icons are also in the Media Library, so you can insert them with the Image block. They get no extra sizes, watermark or General Settings limits.', 'wp-media-toolkit' ); ?></li>
 	</ul>
 </div>

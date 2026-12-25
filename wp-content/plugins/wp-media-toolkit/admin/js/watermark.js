@@ -2,7 +2,8 @@
  * WP Media Toolkit: Watermark settings (admin/views/parts/watermark-settings.php).
  *
  * - Shows the text or image fields for the chosen type.
- * - "Choose image" opens the WordPress media picker.
+ * - "Upload image" reads the chosen file in the browser and keeps it as a PNG (at most 2000 px) in the hidden
+ *   "image_png" field; the server saves it in its own folder, never in the Media Library (admin/watermark-image.php).
  * - Draws a text watermark as a transparent PNG with a <canvas>. The PNG is shown in the preview and,
  *   on save, sent in the hidden "text_png" field; the server only pastes PNGs, so it needs no fonts.
  * - Live preview: places the watermark on the example photo like the server will (size and margin as
@@ -22,7 +23,8 @@
 	var preview = document.getElementById( 'wpmt-wm-preview' );
 	var mark = document.getElementById( 'wpmt-wm-preview-mark' );
 	var imageUrl = document.getElementById( 'wpmt-wm-thumb' ).getAttribute( 'data-full' ) || '';
-	var frame = null;
+	var MAX_SIDE = 2000; // Same as WPMT_WATERMARK_IMAGE_MAX.
+	var MAX_DATA = 5.5 * 1024 * 1024; // The server accepts up to 6 MB.
 
 	function field( name ) {
 		return form.elements[ 'wm[' + name + ']' ];
@@ -141,29 +143,68 @@
 		place();
 	}
 
-	function chooseImage() {
-		if ( ! window.wp || ! window.wp.media ) {
+	// The picture as a PNG data URL, at most MAX_SIDE px, smaller still if the data would be too big.
+	function toPng( img ) {
+		var canvas = document.createElement( 'canvas' );
+		var sides = [ MAX_SIDE, 1500, 1000, 700 ];
+		var data = '';
+		var i, scale;
+
+		for ( i = 0; i < sides.length; i++ ) {
+			scale = Math.min( 1, sides[ i ] / Math.max( img.naturalWidth, img.naturalHeight ) );
+			canvas.width = Math.max( 1, Math.round( img.naturalWidth * scale ) );
+			canvas.height = Math.max( 1, Math.round( img.naturalHeight * scale ) );
+			canvas.getContext( '2d' ).drawImage( img, 0, 0, canvas.width, canvas.height );
+			data = canvas.toDataURL( 'image/png' );
+			if ( data.length <= MAX_DATA ) {
+				return data;
+			}
+		}
+		return '';
+	}
+
+	function chooseFile( input ) {
+		var file = input.files && input.files[ 0 ];
+		var name = document.getElementById( 'wpmt-wm-file-name' );
+		var img, url;
+
+		if ( ! file ) {
 			return;
 		}
-		if ( ! frame ) {
-			frame = window.wp.media( {
-				title: config.i18n.choose,
-				button: { text: config.i18n.use },
-				library: { type: 'image' },
-				multiple: false,
-			} );
-			frame.on( 'select', function () {
-				var image = frame.state().get( 'selection' ).first().toJSON();
-				var thumb = document.getElementById( 'wpmt-wm-thumb' );
-				field( 'image_id' ).value = image.id;
-				thumb.src = image.sizes && image.sizes.medium ? image.sizes.medium.url : image.url;
-				thumb.hidden = false;
-				imageUrl = image.url;
-				update( true );
-				form.dispatchEvent( new Event( 'change', { bubbles: true } ) );
-			} );
+		if ( [ 'image/png', 'image/jpeg', 'image/webp' ].indexOf( file.type ) === -1 ) {
+			window.alert( config.i18n.badType );
+			input.value = '';
+			return;
 		}
-		frame.open();
+		if ( file.size > 20 * 1024 * 1024 ) {
+			window.alert( config.i18n.tooBig );
+			input.value = '';
+			return;
+		}
+
+		url = window.URL.createObjectURL( file );
+		img = new window.Image();
+		img.onload = function () {
+			var data = toPng( img );
+			var thumb = document.getElementById( 'wpmt-wm-thumb' );
+			window.URL.revokeObjectURL( url );
+			if ( ! data ) {
+				window.alert( config.i18n.readFail );
+				return;
+			}
+			document.getElementById( 'wpmt-wm-image-png' ).value = data;
+			thumb.src = data;
+			thumb.hidden = false;
+			name.textContent = file.name;
+			imageUrl = data;
+			update( true );
+			form.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+		};
+		img.onerror = function () {
+			window.URL.revokeObjectURL( url );
+			window.alert( config.i18n.readFail );
+		};
+		img.src = url;
 	}
 
 	// Redraw the watermark only when what it looks like changes; position, size... only move it.
@@ -175,8 +216,14 @@
 	} );
 	form.addEventListener( 'submit', function () {
 		document.getElementById( 'wpmt-wm-text-png' ).value = 'text' === type() ? drawText() : '';
+		if ( 'image' !== type() ) {
+			document.getElementById( 'wpmt-wm-image-png' ).value = '';
+		}
 	} );
-	document.getElementById( 'wpmt-wm-choose' ).addEventListener( 'click', chooseImage );
+	document.getElementById( 'wpmt-wm-file' ).addEventListener( 'change', function ( event ) {
+		event.stopPropagation(); // Not a setting itself: the form's change handler runs once the image is read.
+		chooseFile( event.target );
+	} );
 	mark.addEventListener( 'load', place );
 	preview.querySelectorAll( 'img' ).forEach( function ( img ) {
 		img.addEventListener( 'load', place );

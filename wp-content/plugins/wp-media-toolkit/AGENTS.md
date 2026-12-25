@@ -1,10 +1,75 @@
 # WP Media Toolkit: instructions for AI agents and developers
 
 Extra controls for the Media Library, on one screen: **Media > Media Toolkit**, with vertical tabs
-(Overview, Image Sizes, Watermark, WebP Conversion, SVG & Icons, Upload Rules, Tools, Help).
+(Overview, General Settings, Image Sizes, Watermark, WebP Conversion, SVG & Icons, Tools, Help).
 
 ## Status
 
+- **Replace an image file** (roadmap #35, 2026-12-25, version 0.24.0). Owner: **same type only**, **keep old size files**.
+  `admin/media-replace.php` (button `wpmt_media_replace_link()` in the action bar slot `wpmt_replace`, Image tools box, grid pop-up field;
+  page = `upload.php?page=wpmt&wpmt_replace={ID}` routed in `wpmt_render_page()` to `admin/views/replace.php`; admin-post
+  `wpmt_replace_file`, nonce `wpmt_replace_{ID}`; result in a 1-minute per-user transient). `admin/media-replace-run.php`
+  `wpmt_replace_attachment()`: same mime (wp_check_filetype_and_ext + getimagesize), then `wp_handle_upload_prefilter` (General Settings
+  checks); watermark record cleared (backups deleted only after success), WebP copies deleted; new file moved over the original
+  (`original_image` or main), old one renamed `.wpmt-old` for roll-back; `wp_generate_attachment_metadata()` like an upload (our upload
+  hooks run, 'create'); watermark/WebP redone if the image had them; `_wp_attachment_backup_sizes` dropped; if the old main name (e.g.
+  -scaled) is no longer used, the new main file is copied there so the address shows the new picture. Old files no longer in the
+  metadata are kept and listed in post meta `_wpmt_replaced_files` (relative to uploads) for #42. Action `wpmt_file_replaced`.
+- **Remove photo metadata on upload** (roadmap #34, 2026-12-25, version 0.23.0): `includes/photo-metadata.php`, settings `strip_meta`
+  (off) and `strip_keep_copyright` (on; form sends a hidden 0, old exports = on) in `upload_rules`. Owner asked about quality: **lossless**,
+  files are never decoded/re-saved; metadata blocks are cut out. JPEG: drop APP1 (Exif/XMP), APP3-13, APP15, COM, non-ICC APP2 (MPF);
+  keep APP0, APP2 ICC_PROFILE, APP14 Adobe; a new minimal big-endian Exif with Orientation (if not 1) and, if kept, Artist + Copyright
+  (`wpmt_photo_meta_read_tiff()` / `_build_tiff()`). PNG: drop tEXt/zTXt/iTXt (except author/artist/copyright keywords if kept), eXIf, tIME.
+  WebP: drop EXIF/XMP chunks, fix VP8X flags + RIFF size, re-add the minimal EXIF only when VP8X exists. Unknown structure = file
+  untouched. `wp_generate_attachment_metadata` prio 6 ('create', or 'update' within 10 min): original_image, main file and sizes;
+  temp file + rename; `filesize` in the metadata updated. Idempotent. Not for icons. Algorithm checked with a Python port on hand-built
+  JPEG/PNG/WebP files (no PHP CLI here). Possible later: a bulk tool for existing images.
+- **Missing alt text report and quick editing** (roadmap #32, 2026-12-25, version 0.22.0): `admin/media-alt.php` + `admin/js/media-alt.js`.
+  Column `wpmt_alt` after File (text clamped to 3 lines, or "Missing"; Add/Edit opens a textarea in the cell, Enter saves, Esc cancels;
+  AJAX `wpmt_alt_save`, one nonce per screen, `wpmt_capability()` + `edit_post`; empty = `delete_post_meta`). Filter `?wpmt_alt=missing|has`
+  (meta NOT EXISTS OR '' / != '', icons excluded by tax_query NOT EXISTS on `WPMT_ICON_TAX`, mime 'image'). `wpmt_alt_stats()` (one SQL
+  count, images incl. SVG, no icons, not trashed) feeds the Overview "Alt text" card. Only WordPress' `_wp_attachment_image_alt` is used.
+  Possible later: mark an image "decorative" (empty alt on purpose) so it stops counting as missing; grid view.
+- **Clean file names, auto title/alt** (roadmap #33, 2026-12-25, version 0.21.0): `includes/upload-names.php`, settings `clean_names`,
+  `auto_title`, `auto_alt` in `wpmt_settings['upload_rules']` (off by default; General Settings section "File names, titles and alt text").
+  Upload/sideload prefilter prio 20 (after the checks) remembers each original base name in a static list and, if on, renames via
+  `wpmt_clean_file_name()` (remove_accents, lowercase, non a-z0-9 -> "-", max 100 chars, empty -> `file-{date}-{time}`). All file types;
+  skipped while `wpmt_icons_uploading()`. `add_attachment`: only when the new title matches a remembered name (compared by letters/digits
+  only, so an IPTC/EXIF title or a code-made attachment is never touched): readable title (`_` -> space, `-`/`.` too unless between digits,
+  first letter upper) and, for images with empty alt, alt = title unless `wpmt_upload_names_is_generic()` (IMG_1234, DSC, PXL, Screenshot,
+  WhatsApp Image...: fewer than 3 letters left after dropping digits and generic words). Not checked in core (rule 0): that WordPress' default
+  title is the original file name; if it isn't, nothing happens (safe).
+- **Bulk actions for selected images** (roadmap #30, 2026-12-25, version 0.20.0): `admin/media-bulk-actions.php` +
+  `admin/js/media-bulk-actions.js`. "Media Toolkit" optgroup in `bulk_actions-upload` (nested array; WordPress 5.6+), which also takes
+  the watermark Exclude/Allow actions of media-watermark.php. Jobs: regenerate, wm_apply, wm_remove, webp_convert, webp_delete, listed
+  only when they can work (`wpmt_media_bulk_list()`). `wpmt_media_bulk_run()` = same checks as the single buttons; not applicable =
+  'skipped' with the reason. JS intercepts Apply (#doaction/#doaction2) for our values: one AJAX `wpmt_media_bulk` per image (one nonce
+  per screen), progress notice + Stop, rows refreshed via `window.wpmtMediaLibrary.api` (exposed by media-library.js). No JS:
+  `handle_bulk_actions-upload` runs in the request for max `WPMT_BULK_TIME_LIMIT` (20 s) and reports images not reached.
+- **Watermark image outside the Media Library** (owner, 2026-12-25, version 0.19.0): like the text watermark, the image is
+  `uploads/wp-media-toolkit/watermark/image-{12 hex}.png` (setting `image_file`). `admin/watermark-image.php`: the browser reads the chosen
+  file (no WordPress media picker), scales it to max 2000 px (smaller if the data URL > 5.5 MB) and posts a PNG data URL in `image_png`;
+  `wpmt_watermark_save_data_url()` checks it and `wpmt_watermark_store_png()` re-encodes with GD (also used for `text_png`, max 6000×2000).
+  Old setups (`image_id` = Media Library item): `wpmt_watermark_migrate_image()` on `admin_init` copies it once (a failure retries after a
+  day, transient `wpmt_wm_migrate_failed`); until then `wpmt_watermark_legacy_image_file()` keeps it working. The item is never deleted; the tab
+  links to it as "not used any more" until the next save clears `image_id`. Replaced files are deleted on save. Export leaves out `image_file`.
+- **Watermark warnings** (owner, 2026-12-25, version 0.18.0): "Add on upload" was on but images got no watermark, silently.
+  `includes/watermark-warnings.php`: `wpmt_watermark_not_ready_message()` (no GD / nothing chosen / image missing / text not created;
+  used by the Watermark tab, the Image tools box and the notice) and `wpmt_watermark_note_skip()`, called by `wpmt_watermark_on_generate()`
+  for skipped uploads (reasons type/small/banner/name/not_ready only; types that can never get one are ignored), per-user transient
+  `wpmt_wm_skipped_{user}` (20 newest, 1 day; parallel uploads may overwrite each other, no lock). `admin/watermark-warnings.php`:
+  notices on upload.php + media-new.php: persistent "on but not ready", and the skipped list shown once (images watermarked since are left out).
+  Setting `watermark.warn_skipped` (default on; form sends a hidden 0, missing in old exports = on).
+- **"Upload Rules" tab renamed "General Settings"** (owner, 2026-12-25, version 0.17.0) and moved to 2nd place, after Overview.
+  Only the label, icon and position changed: slug `upload-rules`, files `*upload-rules.php`, `wpmt_settings['upload_rules']`,
+  export key, form action and hook `wpmt_upload_rules_saved` keep their old names (saved settings, exported files and links still work).
+  Code comments may still say "Upload Rules" = this tab.
+- **Turned-off sizes are never created** (owner: "strictly follow the settings", 2026-12-25, version 0.16.2). Medium and Extra Large
+  were still created for new uploads although turned off: `intermediate_image_sizes_advanced` only covers the first upload request;
+  `wp_update_image_subsizes()` (big uploads finished in a second request, Regenerate, other plugins) uses `wp_get_missing_image_subsizes`,
+  which skips that filter. Now `wpmt_image_sizes_skip_disabled()` runs on both filters at priority 9999 (after themes/plugins), plus
+  `wpmt_image_sizes_drop_disabled()` on `wp_generate_attachment_metadata` prio 5, 'create' only: deletes a turned-off size's file
+  (never one shared with a size that stays on, or the main/original file) and its metadata entry, before watermark (10) and WebP (20).
 - **Image Sizes**: built (2026-12-22). Data format and where each value is stored: header of `includes/image-sizes.php`.
   Decisions: "off" = not created on upload + hidden from the editor's size list; existing files are never touched
   (regenerating thumbnails is a possible later feature). WordPress' 4 main sizes are saved in WordPress' own options.
@@ -146,7 +211,7 @@ Extra controls for the Media Library, on one screen: **Media > Media Toolkit**, 
 - **Regenerate images** (roadmap #10): built (2026-12-22). Section "Regenerate images" of the Image Sizes tab
   (`admin/views/parts/regenerate.php`); the "saved" / "size added" messages link to it.
   Logic per image: `includes/regenerate.php` (`wpmt_regenerate_image( $id, array( 'mode' => 'missing'|'all' ) )`).
-  'missing' = core `wp_update_image_subsizes()`; 'all' = drop the to-be-created sizes from the metadata, run the same
+  'missing' = core `wp_update_image_subsizes()` (its "missing sizes" list is filtered by `wp_get_missing_image_subsizes`, see below); 'all' = drop the to-be-created sizes from the metadata, run the same
   core function, then put back old entries of sizes that weren't re-created. Never deletes files (old files may be in
   post content); turned-off sizes are skipped by core's `intermediate_image_sizes_advanced` filter. The "-scaled" main
   file is not redone. Version 0.5.0.
@@ -156,6 +221,45 @@ Extra controls for the Media Library, on one screen: **Media > Media Toolkit**, 
   users with `wpmt_capability()` + `edit_post`. Always mode 'all' via `wpmt_regenerate_image()`. AJAX
   (`wpmt_regenerate_single`, nonce per image) with an admin-post fallback + notice (`?wpmt_regenerated=`). Not in the
   grid view (possible later: a button on the attachment edit screen). Version 0.7.0.
+  Owner (0.15.5): the button didn't say what it does. Label "Regenerate sizes"; `title` tooltip + aria-label from
+  `wpmt_media_regenerate_help( $id )` (sizes made again from the uploaded file, turned-off sizes skipped, nothing deleted;
+  + "WebP copies made again" when WebP is on, + "watermark is kept" when the image has one).
+- **Always-visible action bar** (roadmap #29): built (2026-12-24), version 0.15.0. `admin/media-actions-bar.php` (body class
+  `wpmt-actions-bar` on `upload.php`, filter `wpmt_media_actions_bar`), `admin/js/media-actions-bar.js`, styles at the end of
+  `admin/css/media-library.css`. Owner's choice: improve Media > Library list view, **not** a separate "All Images" screen
+  (keeps WordPress' search/filters/bulk/pagination; a new list would need `WP_List_Table`, a class). CSS makes `.row-actions`
+  always visible in the title cell (works without JS); JS moves the `.row-actions` element unchanged into a new
+  `tr.wpmt-actions-row` (colspan = all columns) under each row, so core/plugin scripts on the links keep working.
+  Links show as buttons (" | " separators hidden with font-size 0), delete/trash red; zebra stripes replaced by white row + blue bar.
+  **New buttons: add them with WordPress' `media_row_actions` filter** (like Regenerate); they appear in the bar automatically.
+  Grid view unchanged.
+- **Single-image watermark/WebP** (roadmap #27, #28, owner asked together with #26 and the edit screen, 2026-12-25), version 0.16.0:
+  `admin/media-single-actions.php`. Actions `wm_apply` (label "Update watermark" when applied), `wm_remove`, `webp_convert`
+  (always force; "again" label when copies exist), `webp_delete` (`wpmt_webp_delete_attachment()` in includes/webp-convert.php).
+  Availability `wpmt_media_single_available()`: user has `wpmt_capability()` + `edit_post`; raster image, not SVG/icon; watermark only
+  when `wpmt_watermark_skip_reason()` is '' (same rules as bulk, so bulk "update" never undoes it), watermark chosen, GD; remove always
+  when applied; WebP for the WebP tab's chosen types + server support; delete when the flag exists. List: one link per slot
+  (`wpmt_wm`, `wpmt_webp`) in the action bar. One nonce per image (`wpmt_media_action_{id}`), AJAX `wpmt_media_action` + admin-post
+  fallback. Answers carry `wpmt_media_refresh_parts()`: new slot links, WebP/Watermark column HTML, edit-screen boxes (Regenerate's
+  answer too). JS: `admin/js/media-library.js` (now generic: regenerate + actions, list + edit screen; `wpmt_media_library_script()`).
+- **Image edit screen** (owner's request, 2026-12-25), version 0.16.0/0.16.1: `admin/attachment-edit.php` + `admin/css/attachment-edit.css`.
+  Sidebar 360px (WordPress 280px; >= 851px only) and the side boxes fill it (`#side-sortables` width auto), card boxes, checkerboard
+  image frame, cleaner Save box. One box "Image tools" (side; raster images, not SVG/icons, `wpmt_capability()`): sizes created of
+  enabled, WebP + watermark status, the **"Don't add a watermark" switch** (actions `wm_exclude`/`wm_include`, AJAX, saves at once,
+  confirm when the image has a watermark; the old attachment field is hidden on post.php only, the grid pop-up keeps it), buttons incl.
+  Regenerate (`wpmt_media_regenerate_link( $post, 'button' )`) and **Files & sizes**. Container `[data-wpmt-box=tools]`.
+  Owner (0.16.1): no files table on the edit screen; it is only in the popup.
+- **Files & sizes popup** (owner's request, 2026-12-25), version 0.16.1: `admin/media-files-popup.php` (row action slot `wpmt_files`,
+  button helper `wpmt_media_files_link()`, AJAX `wpmt_media_files` with the per-image nonce `wpmt_media_action_{id}`, table + summary
+  HTML). Loaded on open (list stays fast). JS: native `<dialog>` in `admin/js/media-library.js` (close ×, Esc, click outside); styles
+  at the end of `admin/css/media-library.css`. No-JS fallback: the link opens the edit screen.
+- **Icon block** (roadmap #26), version 0.16.0: `includes/icon-block.php` (register `wpmt/icon`, dynamic, render via `wpmt_icon_html()`,
+  wrapper `get_block_wrapper_attributes()` + `is-justified-{left|center|right}`), `includes/icon-block-rest.php` (GET `wpmt/v1/icon-sets`,
+  `wpmt/v1/icons?search&set&page`, 60/page, `edit_posts`), `admin/js/icon-block.js` (no build; attributes iconId, size 8-512 default 48,
+  label, justify, url, newTab; supports color text/background, spacing; picker modal with previews as `<img>`; ServerSideRender preview),
+  `public/css/icon-block.css` (block style), `admin/css/icon-block-editor.css` (picker; also enqueued on `enqueue_block_editor_assets`
+  because the modal is outside the canvas). Only icon-library attachments render (`wpmt_icon_html()` checks the taxonomy).
+  Possible later: inline icons inside text (a format button).
 - **Batch engine** (`admin/batch.php`, `admin/js/batch.js`): reusable for WebP and watermark. Register a job with the
   `wpmt_batch_jobs` filter (callback per image returns `status` done/skipped/error + `message`, optional `notes` (string[])
   and `bytes_freed`; options sanitizer). A ticked option with `data-wpmt-confirm-run="question"` asks before starting.
@@ -193,6 +297,8 @@ Extra controls for the Media Library, on one screen: **Media > Media Toolkit**, 
 | `wpmt_webp_serve_url` | filter | The WebP address replacing one image address (return the original to keep it). |
 | `wpmt_settings_io_sections` | filter | Settings sections in export/import: `key => array( label, get, sanitize )`. |
 | `wpmt_settings_imported` | action | After an import: `( $imported_keys, $file_data )`. |
+| `wpmt_media_actions_bar` | filter | Return false to keep WordPress' hover links in the Media Library list (default: always-visible bar). |
+| `wpmt_file_replaced` | action | After an image's file was replaced: `( $attachment_id, $kept_old_files )`. |
 | `wpmt_batch_jobs` | filter | Register batch jobs (see Batch engine above). |
 | `wpmt_batch_size` | filter | Max images per batch request (default 10), per job. |
 | `wpmt_batch_time_limit` | filter | Seconds one batch request may run before handing back (default 15), per job. |

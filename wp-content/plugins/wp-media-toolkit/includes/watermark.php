@@ -8,7 +8,10 @@
  * Settings, in wpmt_settings['watermark']:
  *   'enabled'      => bool    Add the watermark when images are uploaded. Default off.
  *   'type'         => 'image' | 'text'
- *   'image_id'     => int     Attachment ID of the watermark image (a PNG with transparency works best).
+ *   'image_file'   => string  File name of the watermark image (in wpmt_watermark_dir( 'watermark' ), not in the
+ *                             Media Library). The browser sends the chosen file as a PNG; the server re-encodes it with GD.
+ *   'image_id'     => int     Before 0.19.0 the watermark image was a Media Library item. Old setups are copied to
+ *                             'image_file' (admin/watermark-image.php); the ID only remains to point at the old item until the next save.
  *   'text'         => string  Text of a text watermark.
  *   'font'         => string  Key of wpmt_watermark_fonts().
  *   'bold'         => bool
@@ -26,6 +29,7 @@
  *   'min_height'   => int     Images lower than this (px) are skipped.
  *   'skip_banners' => bool    Skip banner-shaped images (one side 3 times the other, or more).
  *   'keywords'     => string  Comma-separated words: images whose file name contains one are skipped (logo, banner...).
+ *   'warn_skipped' => bool    Tell the admin when a new upload doesn't get the watermark, and why (includes/watermark-warnings.php). Default on.
  *
  * Tracking per image (post meta, decided with the owner):
  *   '_wpmt_watermark'    => array( 'time' => int, 'files' => array(
@@ -113,6 +117,7 @@ function wpmt_watermark_defaults() {
 	return array(
 		'enabled'      => false,
 		'type'         => 'text',
+		'image_file'   => '',
 		'image_id'     => 0,
 		/* translators: %s: site name. */
 		'text'         => sprintf( __( '© %s', 'wp-media-toolkit' ), get_bloginfo( 'name' ) ),
@@ -131,6 +136,7 @@ function wpmt_watermark_defaults() {
 		'min_height'   => 300,
 		'skip_banners' => true,
 		'keywords'     => 'logo, icon, banner, background, bg, favicon, sprite, pattern',
+		'warn_skipped' => true,
 	);
 }
 
@@ -143,7 +149,7 @@ function wpmt_watermark_settings() {
 	$saved    = wpmt_get_setting( 'watermark', array() );
 	$settings = wp_parse_args( is_array( $saved ) ? $saved : array(), wpmt_watermark_defaults() );
 
-	foreach ( array( 'enabled', 'bold', 'shadow', 'skip_banners' ) as $key ) {
+	foreach ( array( 'enabled', 'bold', 'shadow', 'skip_banners', 'warn_skipped' ) as $key ) {
 		$settings[ $key ] = (bool) $settings[ $key ];
 	}
 	foreach ( array( 'image_id', 'width', 'margin', 'opacity', 'min_width', 'min_height' ) as $key ) {
@@ -168,8 +174,8 @@ function wpmt_watermark_dir( $sub = '' ) {
 }
 
 /**
- * Path of the watermark picture to paste on images (the chosen image, or the text drawn as a PNG), or ''.
- * If the chosen image has a watermark itself, its clean backup is used.
+ * Path of the watermark picture to paste on images (the uploaded image or the text drawn as a PNG, both in
+ * wpmt_watermark_dir( 'watermark' )), or ''. Old setups not copied yet use their Media Library image.
  *
  * @return string
  */
@@ -181,6 +187,21 @@ function wpmt_watermark_mark_file() {
 		return $file && file_exists( $file ) ? $file : '';
 	}
 
+	if ( $settings['image_file'] ) {
+		$file = wpmt_watermark_dir( 'watermark' ) . '/' . wp_basename( $settings['image_file'] );
+		return file_exists( $file ) ? $file : '';
+	}
+	return wpmt_watermark_legacy_image_file();
+}
+
+/**
+ * Before 0.19.0: the watermark image chosen in the Media Library (its clean backup if it has a watermark itself), or ''.
+ * Used until the image is copied to the plugin's folder (wpmt_watermark_migrate_image()).
+ *
+ * @return string
+ */
+function wpmt_watermark_legacy_image_file() {
+	$settings = wpmt_watermark_settings();
 	if ( ! $settings['image_id'] || ! wp_attachment_is_image( $settings['image_id'] ) ) {
 		return '';
 	}
@@ -350,7 +371,13 @@ function wpmt_watermark_on_generate( $metadata, $attachment_id, $context = 'crea
 			return $metadata;
 		}
 	}
-	if ( ! wpmt_watermark_ready() || '' !== wpmt_watermark_skip_reason( $attachment_id, $metadata ) ) {
+	// Skipped uploads are remembered, so the Media Library can say why (includes/watermark-warnings.php).
+	$reason = wpmt_watermark_skip_reason( $attachment_id, $metadata );
+	if ( '' === $reason && ! wpmt_watermark_ready() ) {
+		$reason = 'not_ready';
+	}
+	if ( '' !== $reason ) {
+		wpmt_watermark_note_skip( (int) $attachment_id, $reason );
 		return $metadata;
 	}
 

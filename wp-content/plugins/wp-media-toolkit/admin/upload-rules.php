@@ -48,6 +48,12 @@ function wpmt_handle_save_upload_rules() {
 	foreach ( array( 'min_width', 'min_height', 'max_width', 'max_height' ) as $key ) {
 		$rules[ $key ] = isset( $_POST[ $key ] ) ? absint( $_POST[ $key ] ) : 0;
 	}
+	// #33: file names, title and alt text on upload.
+	// #34: photo metadata.
+	foreach ( array( 'clean_names', 'auto_title', 'auto_alt', 'strip_meta', 'strip_keep_copyright' ) as $key ) {
+		$rules[ $key ] = ! empty( $_POST[ $key ] );
+	}
+
 	if ( ( $rules['max_width'] && $rules['min_width'] > $rules['max_width'] )
 		|| ( $rules['max_height'] && $rules['min_height'] > $rules['max_height'] ) ) {
 		wpmt_redirect( 'upload-rules', 'rules_error_dims' );
