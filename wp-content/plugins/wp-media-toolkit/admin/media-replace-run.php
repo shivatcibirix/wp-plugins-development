@@ -18,16 +18,13 @@
  * 6. The main address must keep working: if the old main file was e.g. "photo-scaled.jpg" and the new image needs no
  *    "-scaled" copy, the new main file is also copied there.
  * Old files with other names (sizes whose dimensions changed) stay on disk, so posts using them don't break; they show
- * the old picture. They are listed in post meta '_wpmt_replaced_files' (relative to uploads) for roadmap #42
- * (delete them with the image). If step 4 fails, the old file and metadata are put back.
+ * the old picture. They are listed in post meta '_wpmt_replaced_files' (relative to uploads) and deleted with the image
+ * (roadmap #42, includes/replaced-files.php). If step 4 fails, the old file and metadata are put back.
  *
  * @package WP_Media_Toolkit
  */
 
 defined( 'ABSPATH' ) || exit;
-
-/** Post meta: files of earlier versions kept on disk (paths relative to the uploads folder). */
-define( 'WPMT_REPLACED_FILES_META', '_wpmt_replaced_files' );
 
 /**
  * Can this image be replaced here? (Raster images, not SVG or library icons.)
@@ -190,12 +187,11 @@ function wpmt_replace_attachment( $attachment_id, $upload ) {
 	wp_delete_file( $aside );
 
 	// The old picture's watermark backups and WordPress' image editor history ("Restore original" would bring it back).
-	if ( is_array( $wm_record ) && ! empty( $wm_record['files'] ) && is_array( $wm_record['files'] ) ) {
-		foreach ( $wm_record['files'] as $entry ) {
-			$backup = empty( $entry['backup'] ) ? '' : wpmt_watermark_backup_abs( $entry['backup'] );
-			if ( $backup && file_exists( $backup ) ) {
-				wp_delete_file( $backup );
-			}
+	// Not a backup the new picture uses: watermarked on upload in step 4, its clean copy may have the same path.
+	$new_backups = wpmt_watermark_record_backups( get_post_meta( $attachment_id, WPMT_WATERMARK_META, true ) );
+	foreach ( array_diff( wpmt_watermark_record_backups( $wm_record ), $new_backups ) as $backup ) {
+		if ( file_exists( $backup ) ) {
+			wp_delete_file( $backup );
 		}
 	}
 	delete_post_meta( $attachment_id, '_wp_attachment_backup_sizes' );
@@ -220,9 +216,7 @@ function wpmt_replace_attachment( $attachment_id, $upload ) {
 	// Old files that are no longer part of the image: kept, and remembered.
 	$kept = array_values( array_diff( $old_files, $new_files ) );
 	if ( $kept ) {
-		$list = get_post_meta( $attachment_id, WPMT_REPLACED_FILES_META, true );
-		$list = array_values( array_unique( array_merge( is_array( $list ) ? $list : array(), $kept ) ) );
-		update_post_meta( $attachment_id, WPMT_REPLACED_FILES_META, $list );
+		wpmt_replaced_remember( $attachment_id, $kept );
 	}
 
 	// "Last changed" date of the image (shown in the Media Library).

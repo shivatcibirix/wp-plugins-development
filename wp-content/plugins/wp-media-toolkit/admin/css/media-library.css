@@ -12,6 +12,13 @@
 	width: 11%;
 }
 
+/* Image Groups and Folders columns (added by WordPress for our taxonomies, includes/groups.php, includes/folders.php).
+   WordPress gives taxonomy columns no width, so without this they share all the space left over. */
+.fixed .column-taxonomy-wpmt_group,
+.fixed .column-taxonomy-wpmt_folder {
+	width: 10%;
+}
+
 .column-wpmt_filesize .wpmt-original,
 .column-wpmt_dimensions .wpmt-original {
 	display: block;
@@ -250,6 +257,11 @@
 		width: 190px;
 	}
 
+	.wp-list-table.media.fixed .column-taxonomy-wpmt_group,
+	.wp-list-table.media.fixed .column-taxonomy-wpmt_folder {
+		width: 110px;
+	}
+
 	.wp-list-table.media.fixed .column-author {
 		width: 120px;
 	}
@@ -470,4 +482,25 @@
 
 .wpmt-alt-form .wpmt-alt-status.is-error {
 	color: #b32d2e;
+}
+
+/* Files & sizes popup: older size files kept on disk (roadmap #42) */
+.wpmt-files-old {
+	margin-top: 16px;
+}
+
+.wpmt-files-old h3 {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+
+.wpmt-files-old ul {
+	margin: 6px 0 0;
+}
+
+.wpmt-files-old li {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	margin: 0 0 4px;
 }

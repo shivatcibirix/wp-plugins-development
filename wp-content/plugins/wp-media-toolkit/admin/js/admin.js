@@ -58,7 +58,7 @@
 		if ( ! group ) {
 			return;
 		}
-		group.querySelectorAll( 'input[type="checkbox"]' ).forEach( function ( box ) {
+		group.querySelectorAll( 'input[type="checkbox"]:not(:disabled)' ).forEach( function ( box ) {
 			box.checked = '1' === button.getAttribute( 'data-wpmt-check' );
 		} );
 		// Counts as a change for the unsaved-changes warning.

@@ -225,6 +225,7 @@ function wpmt_sanitize_watermark_settings( $value ) {
 		'opacity'      => $range( 'opacity', 5, 100 ),
 		'types'        => array(),
 		'skip_sizes'   => array(),
+		'original'     => ! empty( $value['original'] ),
 		'min_width'    => $range( 'min_width', 0, 10000 ),
 		'min_height'   => $range( 'min_height', 0, 10000 ),
 		'skip_banners' => ! empty( $value['skip_banners'] ),

@@ -7,6 +7,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
+add_action( 'init', 'wpmt_load_textdomain', 0 );
+
+/**
+ * Load translations from the plugin's languages/ folder (the plugin is not on WordPress.org, so WordPress would not find
+ * them by itself). On 'init' (first), not earlier: WordPress 6.7+ warns about translations loaded before 'init'.
+ */
+function wpmt_load_textdomain() {
+	load_plugin_textdomain( 'wp-media-toolkit', false, dirname( plugin_basename( WPMT_FILE ) ) . '/languages' );
+}
+
 /**
  * Capability needed to use the plugin's screens.
  *

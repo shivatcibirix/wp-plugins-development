@@ -1,0 +1,16 @@
+/**
+ * WP Media Toolkit: no other plugins' messages on the plugin's screens (Media > Media Toolkit, Media > Folders,
+ * Media > Image Groups). Body class "wpmt-quiet", added in admin/admin.php.
+ *
+ * Messages that use WordPress' notice hooks are removed in PHP (wpmt_hide_other_notices()). This catches the rest:
+ * messages echoed elsewhere or added by scripts. Kept: inline notices (part of a page), the plugin's own messages
+ * (class "wpmt-msg") and WordPress' own messages on the Folders / Image Groups screens (#message, #ajax-response).
+ * :where() gives the rule no weight, so the exception for #ajax-response below wins.
+ */
+:where(.wpmt-quiet #wpbody-content :is(.notice, div.error, div.updated, .update-nag):not(.inline, .wpmt-msg, #message)) {
+	display: none !important;
+}
+
+.wpmt-quiet #ajax-response .notice {
+	display: block !important;
+}

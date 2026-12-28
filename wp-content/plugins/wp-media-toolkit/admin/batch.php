@@ -11,6 +11,9 @@
  *                       optional: 'notes' => string[] (shown in a list, not errors), 'bytes_freed' => int (summed and shown) ),
  *         'options'  => fn( array $raw_options ): array  (sanitizes the options posted from the box),
  *         'mime_types' => array( 'image/jpeg', ... )  (optional: only these image types; default all images),
+ *         'items'      => fn( int $after, int $limit ): int[]  (optional: the job's own items instead of images, numbered from 1,
+ *                         ascending, e.g. upload folders in admin/leftovers.php; the callback then gets an item number),
+ *         'label'      => fn( int $item ): string  (optional, with 'items': name of an item in the error list),
  *     )
  * - The box is a <form class="wpmt-batch" data-job="slug" data-total="N"> (see admin/views/parts/regenerate.php).
  *   Its fields named options[...] are sent with every request.
@@ -140,7 +143,8 @@ function wpmt_ajax_batch_run() {
 	$budget = (int) apply_filters( 'wpmt_batch_time_limit', 15, $job );
 
 	$types   = isset( $jobs[ $job ]['mime_types'] ) ? (array) $jobs[ $job ]['mime_types'] : array();
-	$ids     = wpmt_batch_image_ids( $after, $limit, $types );
+	$own     = isset( $jobs[ $job ]['items'] ) && is_callable( $jobs[ $job ]['items'] );
+	$ids     = $own ? array_map( 'intval', (array) call_user_func( $jobs[ $job ]['items'], $after, $limit ) ) : wpmt_batch_image_ids( $after, $limit, $types );
 	$started = microtime( true );
 	$last    = $after;
 	$counts  = array(
@@ -160,16 +164,16 @@ function wpmt_ajax_batch_run() {
 
 		if ( 'error' === $status ) {
 			$errors[] = array(
-				'title'   => wp_strip_all_tags( get_the_title( $id ) ),
-				'url'     => (string) get_edit_post_link( $id, 'raw' ),
+				'title'   => wp_strip_all_tags( $own ? wpmt_batch_item_label( $jobs[ $job ], $id ) : get_the_title( $id ) ),
+				'url'     => $own ? '' : (string) get_edit_post_link( $id, 'raw' ),
 				'message' => isset( $result['message'] ) && '' !== $result['message'] ? wp_strip_all_tags( $result['message'] ) : __( 'Unknown error.', 'wp-media-toolkit' ),
 			);
 		}
 		if ( ! empty( $result['notes'] ) && is_array( $result['notes'] ) ) {
 			foreach ( $result['notes'] as $note ) {
 				$notes[] = array(
-					'title'   => wp_strip_all_tags( get_the_title( $id ) ),
-					'url'     => (string) get_edit_post_link( $id, 'raw' ),
+					'title'   => wp_strip_all_tags( $own ? wpmt_batch_item_label( $jobs[ $job ], $id ) : get_the_title( $id ) ),
+					'url'     => $own ? '' : (string) get_edit_post_link( $id, 'raw' ),
 					'message' => wp_strip_all_tags( (string) $note ),
 				);
 			}
@@ -197,6 +201,17 @@ function wpmt_ajax_batch_run() {
 			'freed'     => $freed,
 		)
 	);
+}
+
+/**
+ * Name of one of a job's own items (jobs with 'items'), for the error and note lists.
+ *
+ * @param array $job  Job definition.
+ * @param int   $item Item number.
+ * @return string
+ */
+function wpmt_batch_item_label( $job, $item ) {
+	return isset( $job['label'] ) && is_callable( $job['label'] ) ? (string) call_user_func( $job['label'], $item ) : '#' . $item;
 }
 
 /**

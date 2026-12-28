@@ -39,7 +39,7 @@ $wpmt_back  = wp_get_referer() && false === strpos( (string) wp_get_referer(), '
 	</p>
 
 	<?php if ( $wpmt_result ) : ?>
-		<div class="notice notice-<?php echo 'done' === $wpmt_result['status'] ? 'success' : 'error'; ?>">
+		<div class="notice wpmt-msg notice-<?php echo 'done' === $wpmt_result['status'] ? 'success' : 'error'; ?>">
 			<p><strong><?php echo esc_html( $wpmt_result['message'] ); ?></strong></p>
 			<?php if ( 'done' === $wpmt_result['status'] ) : ?>
 				<p><?php esc_html_e( 'If you still see the old picture on your site, your browser (or a cache plugin / CDN) is showing a saved copy: reload the page, or clear the cache.', 'wp-media-toolkit' ); ?></p>

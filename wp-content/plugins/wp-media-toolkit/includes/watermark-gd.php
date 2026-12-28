@@ -40,6 +40,32 @@ function wpmt_watermark_gd_type_supported( $mime ) {
 }
 
 /**
+ * Would loading this image run PHP out of memory? (Running out stops the whole request, e.g. an upload, so check first.)
+ * GD needs about 5 bytes per pixel, plus the file itself and room for the copy that is saved.
+ *
+ * @param string $path Image file.
+ * @return string Why it can't be done, or '' when it fits.
+ */
+function wpmt_watermark_gd_memory_problem( $path ) {
+	$limit = wp_convert_hr_to_bytes( (string) ini_get( 'memory_limit' ) );
+	$info  = $limit > 0 ? wp_getimagesize( $path ) : false;
+	if ( ! $info ) {
+		return ''; // No limit, or not readable here (the loader reports that).
+	}
+	$need = (int) ( $info[0] * $info[1] * 5 * 1.5 ) + (int) filesize( $path ) * 2;
+	if ( memory_get_usage( true ) + $need <= $limit ) {
+		return '';
+	}
+	return sprintf(
+		/* translators: 1: width × height in px, 2: memory needed, e.g. "180 MB", 3: PHP memory limit, e.g. "256 MB". */
+		__( 'This %1$s px image needs about %2$s of memory; the server allows %3$s. Ask your hosting provider to raise the PHP memory limit.', 'wp-media-toolkit' ),
+		$info[0] . ' × ' . $info[1],
+		size_format( $need ),
+		size_format( $limit )
+	);
+}
+
+/**
  * Draw the watermark on a clean copy and save the result as the target file.
  *
  * @param string $source Clean image to draw on (the backup).
@@ -53,6 +79,10 @@ function wpmt_watermark_gd_stamp( $source, $target, $mime, $mark ) {
 		return new WP_Error( 'wpmt_type', __( 'This server\'s GD library can\'t edit this image type.', 'wp-media-toolkit' ) );
 	}
 
+	$memory = wpmt_watermark_gd_memory_problem( $source );
+	if ( '' !== $memory ) {
+		return new WP_Error( 'wpmt_memory', $memory );
+	}
 	$image = wpmt_watermark_gd_load( $source );
 	$logo  = wpmt_watermark_gd_mark( $mark );
 	if ( ! $image || ! $logo ) {

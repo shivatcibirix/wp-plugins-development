@@ -141,7 +141,7 @@ function wpmt_cleanup_files_in_use( $names ) {
 		|| $wpdb->get_var(
 			$wpdb->prepare(
 				// The image's own records list its files: they don't count as "in use".
-				"SELECT 1 FROM {$wpdb->postmeta} WHERE meta_value LIKE %s AND meta_key NOT IN ('_wp_attachment_metadata', '_wp_attachment_backup_sizes', '_wpmt_webp') LIMIT 1",
+				"SELECT 1 FROM {$wpdb->postmeta} WHERE meta_value LIKE %s AND meta_key NOT IN ('_wp_attachment_metadata', '_wp_attachment_backup_sizes', '_wpmt_webp', '_wpmt_watermark', '_wpmt_replaced_files') LIMIT 1",
 				$like
 			)
 		)

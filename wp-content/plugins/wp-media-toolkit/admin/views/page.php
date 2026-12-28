@@ -28,6 +28,9 @@ defined( 'ABSPATH' ) || exit;
 					<?php echo $slug === $active_tab ? 'aria-current="page"' : ''; ?>>
 					<span class="dashicons <?php echo esc_attr( $tab['icon'] ); ?>"></span>
 					<?php echo esc_html( $tab['label'] ); ?>
+					<?php if ( ! empty( $tab['badge'] ) ) : ?>
+						<span class="wpmt-tab-badge"><?php echo esc_html( $tab['badge'] ); ?></span>
+					<?php endif; ?>
 				</a>
 			<?php endforeach; ?>
 		</nav>

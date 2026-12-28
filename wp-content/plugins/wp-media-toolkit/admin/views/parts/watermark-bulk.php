@@ -10,6 +10,10 @@ defined( 'ABSPATH' ) || exit;
 
 $wpmt_wm    = wpmt_watermark_settings();
 $wpmt_ready = wpmt_watermark_ready();
+// Chosen option: ?wpmt_mode= from the "Changes saved" link (update), else Add; Remove when no watermark can be added.
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: only pre-selects an option.
+$wpmt_mode_get = isset( $_GET['wpmt_mode'] ) ? sanitize_key( wp_unslash( $_GET['wpmt_mode'] ) ) : '';
+$wpmt_mode     = $wpmt_ready ? ( in_array( $wpmt_mode_get, array( 'add', 'update', 'remove' ), true ) ? $wpmt_mode_get : 'add' ) : 'remove';
 $wpmt_total = wpmt_batch_count_images();
 $wpmt_stats = wpmt_watermark_stats();
 ?>
@@ -47,32 +51,38 @@ $wpmt_stats = wpmt_watermark_stats();
 			<a href="<?php echo esc_url( wpmt_tab_url( 'watermark', 'settings' ) ); ?>" class="wpmt-inline-gap"><?php esc_html_e( 'Change the watermark or the skip rules', 'wp-media-toolkit' ); ?></a>
 		</p>
 
+		<?php if ( 'update' === $wpmt_mode_get && 'update' === $wpmt_mode ) : ?>
+			<div class="notice notice-info inline">
+				<p><?php esc_html_e( '"Update all to the current settings" is selected, to apply the settings you just saved to the images you already uploaded. Click Start below to run it.', 'wp-media-toolkit' ); ?></p>
+			</div>
+		<?php endif; ?>
+
 		<fieldset class="wpmt-batch-options wpmt-choice-list">
 			<legend class="screen-reader-text"><?php esc_html_e( 'What to do', 'wp-media-toolkit' ); ?></legend>
 			<label>
-				<input type="radio" name="options[mode]" value="add" <?php checked( $wpmt_ready ); ?> <?php disabled( ! $wpmt_ready ); ?>
-					data-wpmt-confirm-run="<?php esc_attr_e( 'The watermark will be added to your images. The original files are kept as a backup, so you can remove it later. Continue?', 'wp-media-toolkit' ); ?>">
+				<input type="radio" name="options[mode]" value="add" <?php checked( $wpmt_mode, 'add' ); ?> <?php disabled( ! $wpmt_ready ); ?>
+					data-wpmt-confirm-run="<?php esc_attr_e( 'The watermark will be added to your images. A clean copy of each image is kept, so you can remove it later. Continue?', 'wp-media-toolkit' ); ?>">
 				<strong><?php esc_html_e( 'Add to images without a watermark', 'wp-media-toolkit' ); ?></strong>
 				<span class="wpmt-hint"><?php esc_html_e( 'Images that already have one, and images skipped by the settings (logos, small images, excluded...), are left as they are.', 'wp-media-toolkit' ); ?></span>
 			</label>
 			<label>
-				<input type="radio" name="options[mode]" value="update" <?php disabled( ! $wpmt_ready ); ?>
+				<input type="radio" name="options[mode]" value="update" <?php checked( $wpmt_mode, 'update' ); ?> <?php disabled( ! $wpmt_ready ); ?>
 					data-wpmt-confirm-run="<?php esc_attr_e( 'Every image will be updated to the current watermark settings. Continue?', 'wp-media-toolkit' ); ?>">
 				<strong><?php esc_html_e( 'Update all to the current settings', 'wp-media-toolkit' ); ?></strong>
 				<span class="wpmt-hint"><?php esc_html_e( 'After changing the watermark, position, size, opacity or sizes. Also adds it where missing, and removes it from images that are now skipped.', 'wp-media-toolkit' ); ?></span>
 			</label>
 			<label>
-				<input type="radio" name="options[mode]" value="remove" <?php checked( ! $wpmt_ready ); ?>>
+				<input type="radio" name="options[mode]" value="remove" <?php checked( $wpmt_mode, 'remove' ); ?>>
 				<strong><?php esc_html_e( 'Remove all watermarks', 'wp-media-toolkit' ); ?></strong>
-				<span class="wpmt-hint"><?php esc_html_e( 'Puts the original files back from the backup and deletes the backup.', 'wp-media-toolkit' ); ?></span>
+				<span class="wpmt-hint"><?php esc_html_e( 'Puts the clean images back and deletes the clean copies.', 'wp-media-toolkit' ); ?></span>
 			</label>
 		</fieldset>
 
 		<p class="description">
 			<?php
 			printf(
-				/* translators: %s: disk space used by backups, e.g. "120 MB". */
-				esc_html__( 'Backups of the original files use %s of disk space. WebP copies of changed images are made again.', 'wp-media-toolkit' ),
+				/* translators: %s: disk space used by the clean copies, e.g. "120 MB". */
+				esc_html__( 'Clean copies of watermarked images use %s of disk space (one file per image at most; none for large photos, whose original WordPress keeps, unless their original gets the watermark too). WebP copies of changed images are made again.', 'wp-media-toolkit' ),
 				esc_html( $wpmt_stats['backup_bytes'] ? size_format( $wpmt_stats['backup_bytes'], 1 ) : '0 B' )
 			);
 			?>
@@ -89,3 +99,7 @@ $wpmt_stats = wpmt_watermark_stats();
 		?>
 	<?php endif; ?>
 </form>
+
+<?php // A separate topic: a clear divider so its buttons are not taken for the bulk run's (owner, 2026-12-28). ?>
+<hr class="wpmt-divider">
+<?php require WPMT_PATH . 'admin/views/parts/watermark-protect.php'; ?>

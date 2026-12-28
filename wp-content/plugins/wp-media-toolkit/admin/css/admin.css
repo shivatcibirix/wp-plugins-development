@@ -53,6 +53,24 @@
 	height: 18px;
 }
 
+/* AVIF tab: server check table. */
+.wpmt-avif-check {
+	max-width: 760px;
+}
+
+/* Small label next to a tab name, e.g. "Coming soon". */
+.wpmt-tab-badge {
+	margin-left: auto;
+	padding: 1px 7px;
+	border-radius: 10px;
+	background: #fcf0e1;
+	color: #8a4b00;
+	font-size: 11px;
+	font-weight: 400;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
 /* Right: content panel */
 .wpmt-panel {
 	flex: 1;
@@ -426,8 +444,45 @@
 }
 
 .wpmt-card-meta,
-.wpmt-card-note {
+.wpmt-card-note,
+.wpmt-card-warn {
 	grid-column: 2;
+}
+
+/*
+ * Watermark sizes (#41): a large size left unticked shows a warning label, and the yellow note under the grid shows while
+ * any is unticked. The PHP sets the first state (.is-hidden); :has() keeps both in step when a box changes, without JS.
+ */
+.wpmt-card-warn {
+	font-size: 12px;
+	line-height: 1.4;
+	color: #8a4b00;
+}
+
+.wpmt-card-warn.is-hidden,
+.wpmt-size-warning.is-hidden {
+	display: none;
+}
+
+.wpmt-card:has(input:not(:checked)) .wpmt-card-warn {
+	display: block;
+}
+
+.wpmt-card:has(input:checked) .wpmt-card-warn {
+	display: none;
+}
+
+.wpmt-card.is-large:has(input:not(:checked)) {
+	border-color: #dba617;
+	background: #fcf9e8;
+}
+
+td:has(.wpmt-card.is-large input:not(:checked)) > .wpmt-size-warning {
+	display: block;
+}
+
+td:not(:has(.wpmt-card.is-large input:not(:checked))) > .wpmt-size-warning {
+	display: none;
 }
 
 .wpmt-card-title {
@@ -489,6 +544,14 @@
 
 .wpmt-tool h3 {
 	margin: 0 0 6px;
+}
+
+/* Divider between two separate parts of a section (Bulk watermark | Protection of the clean copies). */
+.wpmt-divider {
+	max-width: 760px;
+	margin: 36px 0 28px;
+	border: 0;
+	border-top: 1px solid #c3c4c7;
 }
 
 .wpmt-tool .button .dashicons {
@@ -1096,4 +1159,224 @@
 	.wpmt-replace-layout {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* Tools > Duplicate images (admin/views/parts/tools-duplicates.php): one card per group, one row per copy. */
+.wpmt-dup-group {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 12px;
+	margin: 0 0 16px;
+	padding: 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.wpmt-dup-item {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 10px;
+	border: 1px solid #f0f0f1;
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+.wpmt-dup-thumb {
+	flex: 0 0 auto;
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.wpmt-dup-info {
+	min-width: 0;
+}
+
+.wpmt-dup-info p {
+	margin: 0 0 4px;
+}
+
+.wpmt-dup-title {
+	font-weight: 600;
+	word-break: break-word;
+}
+
+.wpmt-dup-info .wpmt-muted {
+	font-size: 12px;
+	word-break: break-all;
+}
+
+.wpmt-dup-uses {
+	margin: 4px 0;
+	padding-left: 18px;
+	list-style: disc;
+	font-size: 12px;
+}
+
+.wpmt-dup-unused {
+	color: #646970;
+	font-size: 12px;
+	font-style: italic;
+}
+
+.wpmt-dup-actions {
+	display: flex;
+	gap: 6px;
+	margin-top: 6px !important;
+}
+
+.wpmt-wrap .wpmt-button-danger {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+.wpmt-wrap .wpmt-button-danger:hover,
+.wpmt-wrap .wpmt-button-danger:focus {
+	border-color: #8a2424;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* Tools > Unused images (admin/views/parts/tools-unused.php): views, sort, card grid with checkboxes. */
+.wpmt-unused-views {
+	margin: 8px 0 12px;
+}
+
+.wpmt-unused-views a {
+	text-decoration: none;
+}
+
+.wpmt-unused-views a.current {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.wpmt-unused-warning {
+	margin: 0 0 12px !important;
+}
+
+.wpmt-unused-sort {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0 0 8px;
+}
+
+.wpmt-unused-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 10px;
+	margin: 0 0 12px;
+}
+
+.wpmt-unused-item {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.wpmt-unused-item:has(input:checked) {
+	border-color: #2271b1;
+	background: #f0f6fc;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.wpmt-unused-item input[type="checkbox"] {
+	flex: 0 0 auto;
+	margin: 2px 0 0;
+}
+
+.wpmt-unused-thumb {
+	flex: 0 0 auto;
+	width: 72px;
+	height: 72px;
+	object-fit: cover;
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+
+.wpmt-unused-info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	font-size: 12px;
+}
+
+.wpmt-unused-title {
+	font-size: 13px;
+	font-weight: 600;
+	word-break: break-word;
+}
+
+.wpmt-unused-info .wpmt-muted {
+	word-break: break-all;
+}
+
+.wpmt-unused-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* Tools > Leftover files (admin/views/parts/tools-leftovers.php): reuses the unused-images grid. */
+.wpmt-left-preview {
+	flex: 0 0 auto;
+	line-height: 0;
+}
+
+.wpmt-unused-item.is-linked {
+	background: #f6f7f7;
+	cursor: default;
+}
+
+.wpmt-left-linked {
+	color: #996800;
+	font-weight: 600;
+}
+
+/* Watermark tab: protection of the clean copies (roadmap #39) */
+.wpmt-protect-list {
+	margin: 8px 0 12px;
+}
+
+.wpmt-protect-list li {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin-bottom: 6px;
+}
+
+.wpmt-protect-list .dashicons {
+	flex: none;
+}
+
+.wpmt-protect-list .is-ok .dashicons {
+	color: #00a32a;
+}
+
+.wpmt-protect-list .is-bad .dashicons {
+	color: #dba617;
+}
+
+.wpmt-code {
+	max-width: 640px;
+	padding: 8px 12px;
+	overflow-x: auto;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 3px;
+}
+
+.wpmt-protect .notice {
+	margin: 12px 0;
 }

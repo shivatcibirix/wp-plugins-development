@@ -1,7 +1,8 @@
 <?php
 /**
  * "Files & sizes" popup: every file of one image (original, full size, each size) with its dimensions, file size,
- * WebP copy and watermark, plus sizes that were not created or are turned off.
+ * WebP copy and watermark, plus sizes that were not created or are turned off, and older size files kept on disk
+ * (other dimensions, from Regenerate or Replace file; deleted with the image, includes/replaced-files.php).
  *
  * Opened by a "Files & sizes" button in the Media Library's action bar (`media_row_actions`) and in the image edit
  * screen's "Image tools" box. The table is loaded over AJAX when the popup opens (`wpmt_media_files`), so the list
@@ -180,6 +181,7 @@ function wpmt_attachment_files_summary_html( $attachment_id ) {
 	}
 
 	$thumb = wp_get_attachment_image_url( $attachment_id, 'thumbnail' );
+	$thumb = $thumb ? wpmt_cache_bust_url( $thumb ) : $thumb; // Loaded by AJAX: no screen, so not filtered (admin/media-cache-bust.php).
 	return sprintf(
 		'<div class="wpmt-files-summary">%1$s<div><strong>%2$s</strong><span>%3$s</span><span>%4$s</span></div></div>',
 		$thumb ? '<img src="' . esc_url( $thumb ) . '" alt="" width="56" height="56">' : '',
@@ -271,7 +273,39 @@ function wpmt_attachment_files_html( $attachment_id ) {
 		);
 	}
 
-	return $html . '</tbody></table>';
+	return $html . '</tbody></table>' . wpmt_attachment_old_files_html( $attachment_id );
+}
+
+/**
+ * Older size files of the image still on disk (roadmap #42), or '' when there are none.
+ *
+ * @param int $attachment_id Attachment ID.
+ * @return string HTML (escaped).
+ */
+function wpmt_attachment_old_files_html( $attachment_id ) {
+	$files = array_filter( wpmt_replaced_files( $attachment_id ), 'wpmt_replaced_exists' );
+	if ( ! $files ) {
+		return '';
+	}
+	$uploads = wp_upload_dir( null, false );
+	$items   = '';
+	foreach ( $files as $file ) {
+		$items .= sprintf(
+			'<li><span class="wpmt-file-name">%1$s</span> %2$s <a href="%3$s" target="_blank" rel="noopener">%4$s<span class="screen-reader-text"> %5$s</span></a></li>',
+			esc_html( wp_basename( $file ) ),
+			esc_html( size_format( (int) filesize( wpmt_replaced_path( $file ) ), 1 ) ),
+			esc_url( trailingslashit( $uploads['baseurl'] ) . implode( '/', array_map( 'rawurlencode', explode( '/', $file ) ) ) ),
+			esc_html__( 'View', 'wp-media-toolkit' ),
+			/* translators: Accessibility text for a link that opens in a new tab. */
+			esc_html__( '(opens in a new tab)', 'wp-media-toolkit' )
+		);
+	}
+	return sprintf(
+		'<div class="wpmt-files-old"><h3>%1$s</h3><p class="description">%2$s</p><ul>%3$s</ul></div>',
+		esc_html__( 'Older size files', 'wp-media-toolkit' ),
+		esc_html__( 'Made before a size changed dimensions (Regenerate or Replace file). They are kept, so pages that still show them don\'t break, and deleted together with this image, unless a post, custom field or setting still uses them.', 'wp-media-toolkit' ),
+		$items
+	);
 }
 
 /**

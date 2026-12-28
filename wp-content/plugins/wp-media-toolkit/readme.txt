@@ -2,13 +2,13 @@
 Contributors:
 Tags: media, image sizes, watermark, webp, svg
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.24.0
+Stable tag: 0.35.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Extra controls for the Media Library: image sizes, watermarks, WebP conversion, safe SVG uploads, an icon library and upload rules.
+Extra controls for the Media Library: image sizes, watermarks, WebP, safe SVG and icons, folders, image groups, and clean-up tools.
 
 == Description ==
 
@@ -20,11 +20,15 @@ Adds a **Media > Media Toolkit** screen with one tab per feature:
 * **Watermark** - add a text or image watermark to your images, and keep it off logos, banners and backgrounds.
 * **WebP Conversion** - convert images to WebP and see which ones are converted.
 * **SVG & Icons** - safe SVG uploads for administrators, and an icon library with sets, export and import.
-* **Tools** - export and import the plugin's settings.
+* **AVIF Conversion** - coming soon: shows whether your server can make AVIF files.
+* **Tools** - export and import the plugin's settings, and find duplicate images, unused images and leftover files.
 
-It also adds **File size**, **Dimensions**, **WebP** and **Watermark** columns to the Media Library list.
+In the Media Library it adds:
 
-This plugin is in development. Still to come: other media types (PDF, documents), and folders for the Media Library.
+* **File size**, **Dimensions**, **WebP**, **Watermark** and **Alt text** columns, with filters, and an always-visible row of buttons under each file (list view);
+* **Regenerate sizes**, watermark and WebP buttons for one image, the same as **Bulk actions**, a **Files & sizes** pop-up and **Replace file**;
+* an **Image tools** box on the image edit screen;
+* **Folders** (Media > Folders) to sort your files, and **Image Groups** (Media > Image Groups) to show a group on a page as a simple gallery.
 
 = Overview =
 
@@ -85,6 +89,8 @@ Unless you tick the option below, no files are deleted: old files stay on disk, 
 
 The space freed is shown under the progress bar. The option is greyed out when no sizes are turned off.
 
+**Old size files are deleted with the image.** When **Re-create all sizes** makes a size with new dimensions (for example after you changed Medium from 300 × 200 to 300 × 169), WordPress saves it under a new file name and forgets the old file. The plugin remembers these old files on the image, lists them in **Files & sizes** ("Older size files"), and deletes them, with their WebP copies, when you delete the image. A file that a post, page, custom field or setting still uses, or that belongs to another image, is kept. Old files left over from before version 0.29.0 can be found with **Tools > Leftover files**.
+
 **One image only:** in **Media > Library**, list view, click **Regenerate sizes** under an image. All sizes of that image are created again, without leaving the page; the result is shown under the file name. Hold the mouse over the button to see what it will do for that image (WebP copies made again, watermark kept...).
 
 = WebP Conversion =
@@ -137,7 +143,7 @@ For an image WordPress made smaller (a "-scaled" copy, see **General Settings > 
 Fixed a typo on a banner, or have a better photo? Click **Replace file** (in the Media Library list, the image's edit screen, or the image details in grid view) and upload the new version. The file name and address, the title, alt text and caption, and every page, post and featured image that uses the image stay the same; the sizes, WebP copies and watermark are made again from the new file, and your General Settings apply.
 
 * **Same type only:** a JPEG can be replaced with a JPEG, a PNG with a PNG (another type would need another file name and address).
-* **Old sizes are kept:** if the new picture has another shape, some sizes get other dimensions and new file names. The old size files stay on disk so pages that use them don't break; they show the old picture until you insert the image again.
+* **Old sizes are kept:** if the new picture has another shape, some sizes get other dimensions and new file names. The old size files stay on disk so pages that use them don't break; they show the old picture until you insert the image again. They are deleted together with the image (unless something still uses them), like the old sizes Regenerate leaves.
 * **Cache:** browsers, cache plugins and CDNs may show the old picture for a while, because the address didn't change. Reload or clear the cache.
 * SVG files and icons of the icon library can't be replaced here.
 
@@ -167,7 +173,8 @@ Adds your name, website address or logo to your images. The tab has two sections
 * **Position** (9 places), **Size** (as a share of each image's width, so it fits every size), **Opacity** and **Margin**.
 * A **live preview** on your newest image shows the result as you change the settings.
 * **Image types** - JPEG, PNG and WebP. PNG is off by default, because logos and graphics are usually PNG.
-* **Sizes** - which sizes get the watermark. The 150 × 150 thumbnail is left clean by default.
+* **Sizes** - which sizes get the watermark. The 150 × 150 thumbnail is left clean by default. A size larger than 300 px that you leave unticked is marked in yellow, with a note: themes list every size of an image in the page code, so browsers load those sizes on some screens and anyone can open or save them without the watermark.
+* **Full-size original** (off by default) - for photos larger than the **Large images** limit (General Settings), WordPress keeps the photo as uploaded next to the copy your pages show, for example `photo.jpg` next to `photo-scaled.jpg`. Pages never show it, but anyone can open it by removing "-scaled" from an image address. Tick this to watermark it too. Its clean copy is then kept in the protected backups folder (as large as the photo), and big photos need more server memory: a photo the server can't open is listed with the memory it needs and gets no watermark. For photos you uploaded before, run **Bulk watermark > Update all to the current settings**.
 
 **Images that never get a watermark**
 
@@ -182,14 +189,42 @@ Logos, banners, backgrounds and similar images should stay clean. They are skipp
 **Bulk watermark**
 
 * **Add to images without a watermark** - for images uploaded before.
-* **Update all to the current settings** - after changing the watermark: redraws it, adds it where missing, and removes it from images that are now skipped.
+* **Update all to the current settings** - after changing the watermark: redraws it, adds it where missing, and removes it from images that are now skipped. After you save the settings, the **Update existing images** link in the "Changes saved" message opens this section with this option already chosen: just click **Start**.
 * **Remove all watermarks** - puts the original files back.
 
 Like Regenerate images, it works a few images at a time with a progress bar, **Stop** and **Continue**.
 
-**Your originals are safe.** Before an image gets a watermark, its original files are copied to a backup folder with a hidden name in your uploads folder. A watermark is always drawn on that clean copy, so an image never gets two watermarks, and removing it puts the original back. WebP copies are made again from the watermarked files, and **Regenerate images** keeps the watermark. Backups use extra disk space (shown on the Overview tab); they are deleted when you remove the watermark or delete the image. For photos larger than the **Large images** limit (General Settings), WordPress keeps the full-resolution original next to the "-scaled" copy your site shows; that original is not watermarked, because WordPress makes the sizes from it.
+**Your originals are safe, without wasting space.** For photos larger than the **Large images** limit (General Settings), WordPress keeps the full-resolution original next to the "-scaled" copy your site shows; that original is not watermarked and is the clean copy, so no backup is made at all (unless you tick **Full-size original**: then the original gets the watermark and one clean copy of it is kept). For other images, **one** clean copy of the main file is kept in a folder with a hidden name in your uploads folder. The sizes are never copied: when the watermark is changed or removed, they are made again from the clean image (like **Regenerate sizes**). A watermark is always drawn on a clean version, so an image never gets two watermarks, and removing it puts the clean image back. WebP copies are made again from the watermarked files, and **Regenerate images** keeps the watermark. The clean copies' disk space is shown on the Overview tab; they are deleted when you remove the watermark or delete the image.
+
+**Visitors can't get the clean copies.** Their folder has a secret random name, every folder in it has an empty index.php (so a server that lists folders shows an empty page instead of the files), and a .htaccess file blocks every request to them on Apache and LiteSpeed servers. Folders made before version 0.30.0 are protected automatically the next time an administrator opens the admin. At the end of **Watermark > Bulk watermark**, **Protection of the clean copies** shows the status, and **Test from the web** checks it: your site asks itself for a small test file in that folder, like a visitor would (no other website is contacted). Nginx and IIS servers ignore .htaccess files: the box then shows the rule to add (see also the FAQ).
+
+**WordPress 7.1 and newer:** on HTTPS sites (and localhost) the block editor makes the image sizes in your browser and uploads them after the image. The watermark is added once all sizes have arrived, so the sizes get it too.
 
 In the Media Library list, a **Watermark** column shows Yes, No (with the reason when an image is skipped) or Excluded, and a **Watermark** dropdown lists images with, without, or excluded from the watermark.
+
+= AVIF Conversion (coming soon) =
+
+AVIF is a newer image format than WebP: photos are usually smaller again at the same quality, and all current major browsers show it (Chrome, Edge, Firefox, Safari 16 and later). The conversion is planned for a later version and will work like WebP Conversion: copies next to your files (originals never changed), bulk conversion, and showing the copies to visitors. The tab already shows whether your server can make AVIF files (GD on PHP 8.1 or later with AVIF support, or Imagick with an AVIF encoder, and WordPress 6.5 or later). Nothing on this tab changes your images yet.
+
+= Media Library folders =
+
+Sort your files into folders. **These folders are labels, not real folders on the server:** they only help you sort and find files in the admin. Putting a file in a folder never moves it; it stays in the uploads folder (for example uploads/2026/12/) with the same address forever. See the FAQ "Do folders move my files on the server?".
+
+* **Create folders** in **Media > Folders**: add, rename and delete them there. Choose a **Parent folder** to put a folder inside another one.
+* **Each file is in one folder at most.** Any file can go in a folder (images, PDFs and so on), except library icons, which have icon sets.
+* **Move files** in **Media > Library** (list view): select them, choose **Move to: folder name** in **Bulk actions** and click Apply. **Remove from folder** takes them out. Or choose the folder on a file's edit screen (the **Folders** box in the sidebar, saved with **Update**, with a link to add a new folder) or in the Media Library pop-up (saved at once).
+* **Browse a folder**: the **All folders** filter above the list shows one folder's own files (not those of its sub-folders), or the files in **No folder**. The **Folders** column shows each file's folder.
+* Deleting a folder never deletes its files: they simply have no folder, and its sub-folders move up one level.
+
+= Image groups and galleries =
+
+Collect images in groups and show a group on a page as a simple grid of images.
+
+* **Create groups** in **Media > Image Groups**: add, rename and delete them there. The list shows each group's shortcode and how many images it has (click the number to see them in the Media Library).
+* **Put images in a group** in **Media > Library** (list view): select images, choose **Add to "group name"** in **Bulk actions** and click Apply. **Remove from "group name"** takes them out again. Or open an image: in the Media Library pop-up, tick its groups under **Image groups** (saved at once); on the image's edit screen, use the **Image Groups** box in the sidebar: untick a group to take the image out, choose one in the dropdown to add it, then click **Update**. The box also links to **Add new image group**.
+* One image can be in several groups. Files never move, so image addresses don't change. Deleting a group never deletes its images.
+* The Media Library shows an **Image Groups** column and an **All image groups** filter.
+* **Show a group** with its shortcode, for example `[wpmt_gallery group="travel"]` (in the block editor, use a **Shortcode** block). The images are shown in a grid, with no links or pop-ups. Options: `columns="3"` (1 to 8; at most 2 on phones), `size="medium"` (any image size, or full), `crop="no"` (keep each image's shape instead of square tiles), `order="oldest"` or `order="title"` (default: newest first), `captions="yes"`, `limit="12"`.
 
 = SVG & Icons =
 
@@ -220,8 +255,39 @@ In the Media Library list, a **Watermark** column shows Yes, No (with the reason
 
 = Tools: export and import settings =
 
+On the **Tools** tab, section **Export / import settings**:
+
+
 * **Export settings** downloads a small .json file with all settings: image sizes (including WordPress' Thumbnail, Medium and Large), General Settings, WebP and Watermark. Images are not included: after importing Watermark settings, upload the watermark image again (or, for a text watermark, click Save Changes once) on the Watermark tab.
 * **Import settings** reads such a file. Tick which parts to import; they replace the current settings on this site. Custom sizes that would replace a size of this site's theme or plugins are skipped. Afterwards, use **Regenerate images** if image sizes changed.
+
+= Tools: duplicate images =
+
+Section **Duplicate images** of the **Tools** tab finds images that were uploaded more than once.
+
+* Click **Scan for duplicates** once to check the images already in your Media Library. The scan changes and deletes nothing. New uploads are checked automatically.
+* Each group shows the copies of one picture, oldest first, with the file name, size, upload date and **where each copy is used** (the same search as for unused images, below).
+* Keep the copy that is used (or the oldest) and click **Delete this copy** on the others. Deleting removes that copy and all its files, and can't be undone. A copy that is used somewhere asks again first.
+
+= Tools: unused images =
+
+Section **Unused images** of the **Tools** tab lists images that are not used anywhere on your site.
+
+* Click **Scan for unused images**. The scan only reads; nothing is changed. It searches: posts, pages and other content (drafts too, plus galleries, reusable blocks and templates), featured images (also WooCommerce product images and galleries), custom fields and page builder data, category and tag images, widgets, theme and plugin settings, profile pictures, and the site logo, icon, header and background. Older versions of an image (other sizes, edited or replaced files) count too.
+* The results show how many images are unused and how much disk space they take. Sort them by size, oldest or newest.
+* Tick images and click **Delete selected permanently** (the image and all its files), or **Keep selected** for images you use somewhere the scan can't see (a newsletter, social media, another site). Kept images move to the **Kept** list and are never listed as unused; you can remove the mark there.
+* Each image is checked again right before it is deleted: if it was put into a post since the scan, it is not deleted.
+* Make a backup before deleting. New uploads are listed only after the next scan.
+
+= Tools: leftover files =
+
+Section **Leftover files** of the **Tools** tab finds image files in your uploads folder that no Media Library item owns: old size files left after image sizes changed, WebP copies of deleted images, files of images removed outside WordPress. They take disk space but you can't see them in the Media Library.
+
+* Click **Scan for leftover files**. Only WordPress' year/month folders (for example uploads/2026/12) are scanned, never other plugins' folders, and only image files. Files changed in the last hour are skipped (an upload may be in progress). The scan deletes nothing.
+* Each file shows a preview, its folder, size and date, and, when the name matches, the image it probably belonged to.
+* Files whose address is still found in your content, custom fields, categories, settings or user profiles are marked **Still linked** and can't be ticked.
+* Tick files and click **Delete selected files**. Each file is checked again right before it is deleted. Files that now belong to an image, or are linked, are kept.
+* WebP copies made by this plugin or another plugin (photo.jpg.webp, photo.webp) next to a Media Library file are not leftovers and are never listed.
 
 == Installation ==
 
@@ -231,11 +297,50 @@ In the Media Library list, a **Watermark** column shows Yes, No (with the reason
 
 == Frequently Asked Questions ==
 
+= Do folders move my files on the server? =
+
+No. The folders in **Media > Folders** are labels, not real folders on the server, and no file is ever moved.
+
+They are there to organise the Media Library in the admin: in a big library with hundreds of files you can group them (for example "Products", "Blog", "Team photos") and find them quickly with the folder filter.
+
+Why not real folders? Moving a file changes its web address, which would break:
+
+* every image and link already used in your posts and pages;
+* the image's sizes and WebP copies;
+* its watermark backup, and links from other sites and search engines.
+
+So the plugin works like most Media Library folder plugins: the folder is a label stored in the database, and the file stays in its uploads folder (for example uploads/2026/12/) with the same address forever. Deleting a folder never deletes its files.
+
+= What happens if I deactivate or delete the plugin? =
+
+Your files stay as they are. In particular:
+
+* **Watermarks stay on your images.** To remove them, use **Watermark > Bulk watermark > Remove all watermarks** before you deactivate the plugin: it puts the clean images back.
+* WebP copies stay next to your images, but visitors get the JPEG/PNG files again.
+* Galleries and icons are no longer shown: the shortcodes `[wpmt_gallery]` and `[wpmt_icon]` appear as plain text on your pages, and Icon blocks show nothing. SVG uploads are turned off (SVG files already uploaded stay).
+* Sizes you turned off are made again for new uploads and your custom sizes are no longer made. Thumbnail, Medium and Large keep the values you set, because they are WordPress' own settings. Files already made are kept.
+* Upload rules (image quality, large-image limit, allowed types, size checks, file names) go back to WordPress' defaults.
+* Folders, image groups and icon sets are kept, in case you install the plugin again.
+
+Deleting the plugin also removes its settings and its scan results (duplicates, unused images, leftover files). The clean copies of watermarked images are kept, so images that still have a watermark can get their clean version back if you install the plugin again.
+
 = I turned on "Add on upload". Why didn't my image get a watermark? =
 Open **Media > Library**: a message lists the images you just uploaded that didn't get it, and why. The usual reasons: the image type is not ticked (PNG is off by default, and screenshots are PNG), the image is smaller than the minimum size (300 × 300 px), it is banner-shaped, or its file name contains a skip word such as "logo". The **Watermark** column of the list view shows the reason for every image. After changing a rule, click **Add watermark** under the image, or use **Bulk watermark**.
 
 = Does removing photo data make my images worse? =
 No. The picture is not saved again: only the hidden data is cut out of the file, so the image data stays exactly the same. The orientation (so phone photos stay upright) and the color profile (so colors look the same) are kept. The camera details shown in the image details (camera, aperture, ISO...) are still saved by WordPress, because it reads them before the data is removed. Images uploaded before you turned it on keep their data.
+
+= Why doesn't the duplicate scan find two copies of the same photo? =
+It finds files that are exactly the same, byte for byte. The same photo saved again (a different size or quality, edited, exported again, or with its photo data removed) is a different file and is not listed. SVG files and the icon library are not checked.
+
+= Can the duplicate list miss a place where an image is used? =
+It checks featured images, the content of posts and pages (also older copies of the address), the post an image was uploaded to and the site logo, icon, header and background. Images used by a page builder, a widget, a theme setting or another plugin may not be found. Open the copy and check before you delete it.
+
+= Can "Unused images" list an image that is actually used? =
+Yes, in a few cases: images used only in your theme's files or CSS, by plugins that keep their data in their own database tables, or outside this site (newsletters, social media, other sites linking to the file). Mark those **Keep**. When in doubt, open the image (its title opens the edit screen in a new tab) before deleting, and always keep a backup. A match that only looks like the image (for example a field that happens to hold the same number) counts as "used", so the tool errs on the side of keeping.
+
+= Is it safe to delete leftover files? =
+The tool only lists files no Media Library item owns and that are not linked in your content, fields or settings, and checks each one again before deleting it. What it can't see: a theme or plugin that builds a file's address in its code, or other sites and emails linking to the file. Make a backup first, and leave files you are unsure about. A file that is still needed and gets deleted shows as a broken image.
 
 = Where is the help for this plugin? =
 
@@ -285,9 +390,17 @@ GD, for all image work on the site: creating sizes on upload, Regenerate images 
 
 Several ways, all on the Watermark tab or in the Media Library: images used as site logo, icon, header or background are skipped automatically; small images and banner-shaped images are skipped; images whose file name contains a word such as "logo" or "banner" are skipped; and you can exclude any image yourself ("Don't add a watermark" in its details, or the bulk action **Exclude from watermark**). Excluding an image that already has a watermark removes it.
 
+= My server runs Nginx. How do I protect the clean copies? =
+
+Nginx ignores the .htaccess file the plugin writes. Add this to your site's server block, before other location rules for images (change the path if your uploads folder is elsewhere; the Watermark tab shows the exact rule for your site), then reload Nginx:
+
+`location ^~ /wp-content/uploads/wp-media-toolkit/backups- { deny all; }`
+
+Then click **Test from the web** at the end of **Watermark > Bulk watermark**. Without the rule, the clean copies are still hidden by their secret folder name and the empty index.php files, but anyone who learns an address could open it.
+
 = Can I remove a watermark again? =
 
-Yes. The original files are kept as a backup. Remove it from one image by excluding it, or from all images with **Bulk watermark > Remove all watermarks**.
+Yes. A clean version is always kept (the original upload, or one clean copy). Remove it from one image by excluding it, or from all images with **Bulk watermark > Remove all watermarks**.
 
 = I edited a watermarked image in WordPress' image editor. What happens? =
 
@@ -310,6 +423,74 @@ In uploads/wpmt-icons/, one folder per set, for example uploads/wpmt-icons/arrow
 The Media Toolkit screen hides other plugins' admin notices to keep it clean. They still show on the rest of the admin.
 
 == Changelog ==
+
+= 0.35.4 =
+* Media > Folders: a clear note that folders are labels in the admin, not real folders on the server, and why files are never moved. Also in the FAQ.
+* Other plugins' messages and warnings are now hidden on all of the plugin's screens: Media Toolkit, Media > Folders and Media > Image Groups. This includes messages printed outside WordPress' notice system.
+
+= 0.35.3 =
+* Fix: after Replace file, a watermark or Regenerate, the Media Library list and the image's edit screen could still show the old picture from the browser's cache. Previews in the admin now load the new file at once. Addresses inserted into posts are not changed.
+
+= 0.35.2 =
+* Fix: after a watermark was added or removed, the Media Library's File size column still showed the size from before (for example 590 KB for a file of 171 KB). The saved sizes now follow the files. For images watermarked earlier, run Watermark > Bulk watermark > Update once.
+
+= 0.35.1 =
+* Media Library list: the Image Groups and Folders columns are now narrow like the other columns (they took up most of the row).
+
+= 0.35.0 =
+* Finishing pass: no new features. Translations are now loaded from the plugin's languages folder, and a translation template (wp-media-toolkit.pot) is included.
+* Help: a new introduction listing every feature, and a FAQ on what happens when you deactivate or delete the plugin.
+* Tested with WordPress 7.2.
+
+= 0.34.2 =
+* Fixed: "Update all to the current settings" deleted the clean copy of images watermarked before version 0.28.0, after redrawing their watermark. Those images could then no longer have their watermark removed. If it happened to an image, upload it again with **Replace file**.
+
+= 0.34.1 =
+* Watermark: after saving the settings, the "Update existing images" link opens Bulk watermark with "Update all to the current settings" already chosen.
+* Watermark > Bulk watermark: a divider now separates the bulk run from the "Protection of the clean copies" box, so its buttons aren't mistaken for the bulk run's.
+
+= 0.34.0 =
+* New: **Media Library folders**. Create and nest folders in Media > Folders, move files with the bulk action "Move to", choose a file's folder on its edit screen or in the pop-up, and browse a folder with the new filter. Files never move on disk.
+
+= 0.33.1 =
+* Image groups: on the image edit screen, the sidebar box now has a dropdown and an "Add new image group" link instead of a text box, and the second groups list under the image is gone.
+
+= 0.33.0 =
+* New: **image groups**. Create groups in Media > Image Groups, put images in them from the Media Library (bulk actions, a checkbox list in the image details, a column and a filter), and show a group with `[wpmt_gallery group="slug"]` as a simple grid.
+
+= 0.32.0 =
+* Watermark > Settings: sizes larger than 300 px that are left without a watermark are marked in yellow, with a note explaining that visitors can open and save them. The mark follows the boxes as you tick them.
+
+= 0.31.1 =
+* New tab **AVIF Conversion**, marked "Coming soon": what is planned and whether your server can make AVIF files. Nothing is converted yet.
+
+= 0.31.0 =
+* Watermark: new setting **Full-size original** (off by default) adds the watermark to the photo as uploaded too, which WordPress keeps next to the "-scaled" copy of big photos. One clean copy of it is kept in the protected backups folder; turning the setting off and running Update puts the original back exactly as uploaded.
+* Watermark: sizes WordPress makes later from a watermarked original are made again from the clean copy, so they never get two watermarks.
+* Watermark: an image too large for the server's memory is now reported (with the memory it needs) instead of stopping the upload.
+* Duplicate images: images whose original has a watermark are compared by their clean copy.
+
+= 0.30.0 =
+* Watermark: the clean copies of watermarked images are protected from visitors: an empty index.php in every folder (no folder lists) and a .htaccess file that blocks every request (Apache, LiteSpeed). Existing folders are protected automatically.
+* Watermark > Bulk watermark: new "Protection of the clean copies" box with the status, "Protect now", "Test from the web", and the rule for Nginx servers.
+
+= 0.29.0 =
+* Old size files are no longer left behind: when Regenerate or Replace file gives a size new dimensions (a new file name), the old file is remembered and deleted with its WebP copy when the image is deleted, unless a post, custom field or setting still uses it or another image owns it.
+* Files & sizes popup: new "Older size files" list.
+
+= 0.28.0 =
+* Fix: with WordPress 7.1+ (HTTPS sites and localhost), images uploaded in the block editor got the watermark only on the main file, not on the sizes made by the browser. The watermark is now added in WordPress' final upload step, to every file. Sizes WordPress adds later for big images get it too. To fix images uploaded before: **Bulk watermark > Update**.
+* Watermark backups use much less space: no copy at all for large photos (WordPress' clean original is used), one copy of the main file for other images, never copies of the sizes (made again when needed). Existing backups of sizes are removed the next time an image is watermarked or updated.
+
+= 0.27.0 =
+* Tools: find leftover files, image files in the uploads folder that no Media Library item owns (old sizes, stray WebP copies). Shows size, preview and the image a file probably belonged to; delete the ticked files (files still linked on the site can't be deleted).
+
+= 0.26.0 =
+* Tools: find unused images. Scan the Media Library, see how much disk space unused images take, and delete the ones you select (each is checked again first) or mark them "Keep".
+* Duplicate images: the "where is it used" check now also searches custom fields, page builder data, galleries, categories, widgets, settings and profile pictures.
+
+= 0.25.0 =
+* Tools: find duplicate images (the same file uploaded more than once). Each copy shows where it is used, and unneeded copies can be deleted one at a time. The Tools tab now has two sections: Export / import settings and Duplicate images.
 
 = 0.24.0 =
 * Replace file: upload a new version of an image (same type), keeping its address, title, alt text and every place it is used. Sizes, WebP copies and watermark are made again; old size files with other dimensions are kept so nothing breaks.

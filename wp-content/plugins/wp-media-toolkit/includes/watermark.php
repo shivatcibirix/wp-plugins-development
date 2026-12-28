@@ -25,6 +25,8 @@
  *   'opacity'      => int     5-100 (%).
  *   'types'        => array   Image types to watermark: 'image/jpeg', 'image/png', 'image/webp'.
  *   'skip_sizes'   => array   Size slugs NOT watermarked ('full' = the main image). Stored as "skipped" so new sizes get it.
+ *   'original'     => bool    Also watermark the full-size original ('original_image': big photos, next to "-scaled"). Default
+ *                             off (owner). Then its clean copy is the backup ('source' with 'of' => its name), see watermark-clean.php.
  *   'min_width'    => int     Images narrower than this (px) are skipped (logos, icons).
  *   'min_height'   => int     Images lower than this (px) are skipped.
  *   'skip_banners' => bool    Skip banner-shaped images (one side 3 times the other, or more).
@@ -32,9 +34,15 @@
  *   'warn_skipped' => bool    Tell the admin when a new upload doesn't get the watermark, and why (includes/watermark-warnings.php). Default on.
  *
  * Tracking per image (post meta, decided with the owner):
- *   '_wpmt_watermark'    => array( 'time' => int, 'files' => array(
- *                               'photo-300x200.jpg' => array( 'backup' => path relative to the uploads folder, 'bytes' => int ), ... ) )
- *   '_wpmt_watermarked'  => bytes of the backups (int). Only present when the image has a watermark (EXISTS / SUM()).
+ *   '_wpmt_watermark'    => array( 'time' => int,
+ *                               'source' => array( 'backup' => path relative to uploads, 'bytes' => int, 'of' => file name )
+ *                                           (the ONE clean copy: of the main file when there is no 'original_image', or of
+ *                                           the original when the original itself has a watermark; 'of' set since 0.31.0),
+ *                               'files'  => array( 'photo-300x200.jpg' => array( 'time' => int ), ... ) (files with a watermark) )
+ *                           Before 0.28.0 each file had its own backup ('files' => name => 'backup', 'bytes'); see
+ *                           includes/watermark-clean.php.
+ *   '_wpmt_watermarked'  => bytes of the backup (int, 0 when the clean original is used). Only present when the image has
+ *                           a watermark (EXISTS / SUM()).
  *   '_wpmt_no_watermark' => 1 when the admin excluded the image (Media Library). Never watermarked while set.
  *
  * @package WP_Media_Toolkit
@@ -49,6 +57,32 @@ define( 'WPMT_WATERMARK_EXCLUDE', '_wpmt_no_watermark' );
 // Before WebP (priority 20), so the WebP copies are made of the watermarked files.
 add_filter( 'wp_generate_attachment_metadata', 'wpmt_watermark_on_generate', 10, 3 );
 add_action( 'delete_attachment', 'wpmt_watermark_delete_backups' );
+
+/**
+ * Is a size large enough that leaving it without a watermark matters (roadmap #41)? Themes list every size in the
+ * image's srcset, so browsers load these on some screens and visitors can save them. Owner (2026-12-28): larger than
+ * 300 px (filter `wpmt_watermark_warn_px`). The main image always counts; sizes turned off in Image Sizes never do
+ * (they are not created).
+ *
+ * @param string $slug Size slug ('full' = the main image).
+ * @param array  $size From wpmt_webp_size_choices(): width, height (0 = auto), enabled.
+ * @return bool
+ */
+function wpmt_watermark_size_is_large( $slug, $size ) {
+	if ( 'full' === $slug ) {
+		return true;
+	}
+	if ( empty( $size['enabled'] ) ) {
+		return false;
+	}
+	/**
+	 * Filters the limit above which an unticked size gets a warning on the Watermark tab.
+	 *
+	 * @param int $px Largest side in px (default 300).
+	 */
+	$limit = (int) apply_filters( 'wpmt_watermark_warn_px', 300 );
+	return max( (int) $size['width'], (int) $size['height'] ) > $limit;
+}
 
 /**
  * Image types that can get a watermark. GIF is left out (animations would be lost).
@@ -132,6 +166,7 @@ function wpmt_watermark_defaults() {
 		'opacity'      => 70,
 		'types'        => array( 'image/jpeg', 'image/webp' ),
 		'skip_sizes'   => array( 'thumbnail' ),
+		'original'     => false,
 		'min_width'    => 300,
 		'min_height'   => 300,
 		'skip_banners' => true,
@@ -149,7 +184,7 @@ function wpmt_watermark_settings() {
 	$saved    = wpmt_get_setting( 'watermark', array() );
 	$settings = wp_parse_args( is_array( $saved ) ? $saved : array(), wpmt_watermark_defaults() );
 
-	foreach ( array( 'enabled', 'bold', 'shadow', 'skip_banners', 'warn_skipped' ) as $key ) {
+	foreach ( array( 'enabled', 'bold', 'shadow', 'skip_banners', 'warn_skipped', 'original' ) as $key ) {
 		$settings[ $key ] = (bool) $settings[ $key ];
 	}
 	foreach ( array( 'image_id', 'width', 'margin', 'opacity', 'min_width', 'min_height' ) as $key ) {
@@ -206,12 +241,9 @@ function wpmt_watermark_legacy_image_file() {
 		return '';
 	}
 	$file   = get_attached_file( $settings['image_id'] );
-	$record = get_post_meta( $settings['image_id'], WPMT_WATERMARK_META, true );
-	if ( $file && ! empty( $record['files'][ wp_basename( $file ) ]['backup'] ) ) {
-		$backup = wpmt_watermark_backup_abs( $record['files'][ wp_basename( $file ) ]['backup'] );
-		if ( $backup && file_exists( $backup ) ) {
-			return $backup;
-		}
+	$backup = $file ? wpmt_watermark_source_backup( wpmt_watermark_get_record( $settings['image_id'] ), wp_basename( $file ) ) : '';
+	if ( '' !== $backup ) {
+		return $backup;
 	}
 	return $file && file_exists( $file ) ? $file : '';
 }
@@ -358,16 +390,24 @@ function wpmt_watermark_skip_labels() {
  * @param array  $metadata      Attachment metadata.
  * @param int    $attachment_id Attachment ID.
  * @param string $context       'create' or 'update'.
- * @return array Unchanged metadata.
+ * @return array Metadata (file sizes corrected when a watermark was added; WordPress saves what is returned).
  */
 function wpmt_watermark_on_generate( $metadata, $attachment_id, $context = 'create' ) {
 	$settings = wpmt_watermark_settings();
 	if ( ! $settings['enabled'] || ! is_array( $metadata ) || wpmt_regenerate_running() ) {
 		return $metadata;
 	}
+	// WordPress 7.1+ (HTTPS sites and localhost): the block editor makes the sizes in the browser. The upload arrives
+	// without sizes ('create', with core's "no sizes" filter on); the sizes are uploaded next and WordPress' final step
+	// runs this filter again ('update') with every file. The watermark waits for that step.
+	if ( 'create' === $context && false !== has_filter( 'intermediate_image_sizes_advanced', '__return_empty_array' ) ) {
+		return $metadata;
+	}
 	if ( 'create' !== $context ) {
+		// Finishing an upload: the browser's final step, or WordPress making the remaining sizes of a big image.
+		// Only files without a watermark yet are drawn.
 		$uploaded = get_post_time( 'U', true, $attachment_id );
-		if ( ! $uploaded || time() - $uploaded > 10 * MINUTE_IN_SECONDS || get_post_meta( $attachment_id, WPMT_WATERMARK_FLAG, true ) ) {
+		if ( ! $uploaded || time() - $uploaded > 10 * MINUTE_IN_SECONDS ) {
 			return $metadata;
 		}
 	}
@@ -382,7 +422,10 @@ function wpmt_watermark_on_generate( $metadata, $attachment_id, $context = 'crea
 	}
 
 	// The upload must never fail because of the watermark: errors are only kept in the result.
-	wpmt_watermark_apply( (int) $attachment_id, $metadata, false );
+	$result = wpmt_watermark_apply( (int) $attachment_id, $metadata, false, 'create' !== $context );
+	if ( 'skipped' !== $result['status'] ) {
+		$metadata = wpmt_watermark_filesizes( $metadata, dirname( (string) get_attached_file( $attachment_id ) ) );
+	}
 	return $metadata;
 }
 
@@ -392,13 +435,8 @@ function wpmt_watermark_on_generate( $metadata, $attachment_id, $context = 'crea
  * @param int $post_id Attachment ID.
  */
 function wpmt_watermark_delete_backups( $post_id ) {
-	$record = get_post_meta( $post_id, WPMT_WATERMARK_META, true );
-	if ( empty( $record['files'] ) || ! is_array( $record['files'] ) ) {
-		return;
-	}
-	foreach ( $record['files'] as $entry ) {
-		$backup = empty( $entry['backup'] ) ? '' : wpmt_watermark_backup_abs( $entry['backup'] );
-		if ( $backup && file_exists( $backup ) ) {
+	foreach ( wpmt_watermark_record_backups( get_post_meta( $post_id, WPMT_WATERMARK_META, true ) ) as $backup ) {
+		if ( file_exists( $backup ) ) {
 			wp_delete_file( $backup );
 		}
 	}

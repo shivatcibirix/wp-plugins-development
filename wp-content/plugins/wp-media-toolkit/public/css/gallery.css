@@ -1,0 +1,41 @@
+/**
+ * [wpmt_gallery]: a plain grid of the images of one group (includes/gallery.php).
+ * Columns come from the shortcode as --wpmt-gallery-columns. Override --wpmt-gallery-gap in your theme to change the space.
+ */
+.wpmt-gallery {
+	display: grid;
+	grid-template-columns: repeat(var(--wpmt-gallery-columns, 3), minmax(0, 1fr));
+	gap: var(--wpmt-gallery-gap, 12px);
+	margin: 0 0 1.5em;
+	padding: 0;
+}
+
+.wpmt-gallery-item {
+	margin: 0;
+}
+
+.wpmt-gallery-item img {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Square tiles (crop="yes", the default). */
+.wpmt-gallery.is-cropped .wpmt-gallery-item img {
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+}
+
+.wpmt-gallery-item figcaption {
+	margin-top: 0.4em;
+	font-size: 0.875em;
+	line-height: 1.4;
+}
+
+/* Phones: at most 2 columns. */
+@media (max-width: 600px) {
+	.wpmt-gallery.has-many-columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

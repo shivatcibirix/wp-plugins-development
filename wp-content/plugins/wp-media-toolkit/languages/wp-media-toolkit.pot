@@ -1,0 +1,4485 @@
+# Copyright (C) 2026 WP Media Toolkit
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Media Toolkit 0.35.4\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-28 11:03+0000\n"
+"X-Domain: wp-media-toolkit\n"
+
+#: admin/admin.php:97
+#: admin/admin.php:98
+#: admin/media-bulk-actions.php:94
+#: admin/views/page.php:20
+msgid "Media Toolkit"
+msgstr ""
+
+#: admin/admin.php:113
+msgid "Overview"
+msgstr ""
+
+#: admin/admin.php:118
+#: admin/settings-io.php:44
+msgid "General Settings"
+msgstr ""
+
+#: admin/admin.php:122
+msgid "Image Sizes"
+msgstr ""
+
+#: admin/admin.php:126
+#: admin/attachment-edit.php:108
+#: admin/media-files-popup.php:213
+#: admin/media-watermark.php:56
+#: admin/media-watermark.php:306
+#: admin/views/parts/watermark-settings.php:107
+#: admin/views/tabs/overview.php:94
+msgid "Watermark"
+msgstr ""
+
+#: admin/admin.php:130
+#: admin/settings-io.php:49
+msgid "WebP Conversion"
+msgstr ""
+
+#: admin/admin.php:135
+msgid "AVIF Conversion"
+msgstr ""
+
+#: admin/admin.php:137
+msgid "Coming soon"
+msgstr ""
+
+#: admin/admin.php:140
+msgid "SVG & Icons"
+msgstr ""
+
+#: admin/admin.php:144
+msgid "Tools"
+msgstr ""
+
+#: admin/admin.php:158
+msgid "Help"
+msgstr ""
+
+#: admin/admin.php:222
+msgid "Sections"
+msgstr ""
+
+#: admin/admin.php:243
+#: admin/batch.php:115
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: admin/admin.php:272
+#: admin/views/tabs/image-sizes.php:16
+msgid "Regenerate images"
+msgstr ""
+
+#: admin/admin.php:276
+msgid "Changes saved."
+msgstr ""
+
+#: admin/admin.php:277
+msgid "Changes saved. They apply to new uploads. To update images you already uploaded, use:"
+msgstr ""
+
+#: admin/admin.php:278
+msgid "Image size added. To create it for images you already uploaded, use:"
+msgstr ""
+
+#: admin/admin.php:279
+msgid "Changes saved. To create WebP copies for images you already uploaded, use:"
+msgstr ""
+
+#: admin/admin.php:279
+#: admin/views/tabs/overview.php:90
+#: admin/views/tabs/webp.php:14
+msgid "Convert existing images"
+msgstr ""
+
+#: admin/admin.php:281
+msgid "Changes saved. They apply to new uploads. To apply them to images you already uploaded, use:"
+msgstr ""
+
+#: admin/admin.php:281
+msgid "Update existing images"
+msgstr ""
+
+#: admin/admin.php:282
+msgid "Please enter the watermark text. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:283
+msgid "The text watermark could not be created. Please make sure JavaScript is on and try again. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:284
+msgid "Please upload a watermark image. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:285
+msgid "The folders of the clean copies are protected."
+msgstr ""
+
+#: admin/admin.php:286
+msgid "Some protection files could not be written (check the permissions of uploads/wp-media-toolkit/)."
+msgstr ""
+
+#: admin/admin.php:287
+msgid "Test from the web finished. The result is shown under \"Protection of the clean copies\"."
+msgstr ""
+
+#: admin/admin.php:287
+msgid "See the result"
+msgstr ""
+
+#: admin/admin.php:288
+msgid "The watermark image could not be saved. Use a PNG, JPEG or WebP image, make sure JavaScript is on, and try again. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:289
+msgid "Icon set created."
+msgstr ""
+
+#: admin/admin.php:290
+msgid "Icon set renamed. Its folder and the icon addresses stay the same."
+msgstr ""
+
+#: admin/admin.php:291
+msgid "Icon set and its icons deleted."
+msgstr ""
+
+#: admin/admin.php:292
+msgid "Icons moved. Their files stay where they are, so their addresses don't change."
+msgstr ""
+
+#: admin/admin.php:293
+msgid "Icons deleted."
+msgstr ""
+
+#: admin/admin.php:294
+msgid "Please enter a name that no other icon set uses."
+msgstr ""
+
+#: admin/admin.php:295
+#: admin/views/parts/icons-transfer.php:21
+msgid "This server can't read or write ZIP files (the PHP \"zip\" extension is missing). Ask your hosting provider to turn it on."
+msgstr ""
+
+#: admin/admin.php:296
+msgid "Please choose a .zip file to import (smaller than the server's upload limit)."
+msgstr ""
+
+#: admin/admin.php:297
+msgid "Please choose at least one image type to watermark. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:298
+msgid "Image size deleted."
+msgstr ""
+
+#: admin/admin.php:299
+msgid "Please enter a name for the image size."
+msgstr ""
+
+#: admin/admin.php:300
+msgid "An image size with this name already exists. Please choose another name."
+msgstr ""
+
+#: admin/admin.php:301
+msgid "Please enter a width, a height, or both."
+msgstr ""
+
+#: admin/admin.php:302
+msgid "Please enter the large-image limit in pixels, or choose another option. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:303
+msgid "Please choose at least one image type to convert, or turn off WebP conversion. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:304
+msgid "Please choose at least one size to convert, or turn off WebP conversion. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:305
+msgid "Settings imported. If image sizes changed, update images you already uploaded with:"
+msgstr ""
+
+#: admin/admin.php:306
+msgid "Please choose a settings file (.json, at most 512 KB) to import."
+msgstr ""
+
+#: admin/admin.php:307
+msgid "This file is not a Media Toolkit settings file. Nothing was imported."
+msgstr ""
+
+#: admin/admin.php:308
+msgid "Nothing was imported: tick at least one part that is in the file."
+msgstr ""
+
+#: admin/admin.php:309
+msgid "The minimum width or height can't be larger than the maximum. Nothing was saved."
+msgstr ""
+
+#: admin/admin.php:362
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: admin/admin.php:369
+msgid "This file can't be replaced here (only images you may edit; not SVG files or library icons)."
+msgstr ""
+
+#: admin/attachment-edit.php:42
+msgid "Image tools"
+msgstr ""
+
+#: admin/attachment-edit.php:97
+#: admin/views/parts/watermark-rules.php:32
+msgid "Sizes"
+msgstr ""
+
+#. translators: 1: number of sizes created, 2: number of sizes turned on.
+#: admin/attachment-edit.php:101
+#, php-format
+msgid "%1$s of %2$s created"
+msgstr ""
+
+#: admin/attachment-edit.php:107
+#: admin/media-files-popup.php:212
+#: admin/media-webp.php:48
+#: admin/views/tabs/overview.php:76
+#: includes/upload-rules.php:93
+#: includes/watermark.php:96
+msgid "WebP"
+msgstr ""
+
+#: admin/attachment-edit.php:145
+msgid "Set it up"
+msgstr ""
+
+#: admin/attachment-edit.php:152
+msgid "Media Toolkit settings"
+msgstr ""
+
+#: admin/attachment-edit.php:181
+msgid "Keeps this image clean, also in bulk watermarking."
+msgstr ""
+
+#: admin/batch.php:121
+msgid "Unknown task."
+msgstr ""
+
+#: admin/batch.php:169
+msgid "Unknown error."
+msgstr ""
+
+#. translators: 1: images handled so far, 2: total images.
+#: admin/batch.php:235
+#, php-format
+msgid "%1$s of %2$s images"
+msgstr ""
+
+#. translators: 1: images updated, 2: images that needed nothing, 3: images with a problem.
+#: admin/batch.php:237
+#, php-format
+msgid "Updated: %1$s. Already complete: %2$s. Problems: %3$s."
+msgstr ""
+
+#: admin/batch.php:238
+msgid "Starting..."
+msgstr ""
+
+#: admin/batch.php:239
+msgid "Stopping after the current batch..."
+msgstr ""
+
+#: admin/batch.php:240
+msgid "Stopped. Click Continue to go on from here."
+msgstr ""
+
+#: admin/batch.php:241
+msgid "Finished."
+msgstr ""
+
+#: admin/batch.php:242
+msgid "The server did not answer correctly, so the task stopped. Click Continue to try again. If it keeps failing, an image may be too large for the server's memory."
+msgstr ""
+
+#: admin/batch.php:243
+msgid "Images are still being processed. Leave anyway?"
+msgstr ""
+
+#. translators: %s: number of problems not listed.
+#: admin/batch.php:245
+#, php-format
+msgid "...and %s more."
+msgstr ""
+
+#. translators: %s: disk space, e.g. "12.5 MB".
+#: admin/batch.php:247
+#, php-format
+msgid "Disk space freed: %s."
+msgstr ""
+
+#. translators: %s: post title.
+#: admin/duplicates.php:32
+#, php-format
+msgid "Uploaded to \"%s\""
+msgstr ""
+
+#: admin/duplicates.php:76
+msgid "Copy deleted, with all its files."
+msgstr ""
+
+#: admin/duplicates.php:77
+msgid "This copy could not be deleted."
+msgstr ""
+
+#: admin/folders-box.php:28
+msgid "— No folder —"
+msgstr ""
+
+#: admin/folders-box.php:60
+msgid "Library icons are kept in icon sets, not folders."
+msgstr ""
+
+#: admin/folders-box.php:64
+msgid "No folders yet."
+msgstr ""
+
+#: admin/folders-box.php:64
+#: admin/folders-box.php:71
+#: admin/folders-box.php:119
+msgid "+ Add new folder"
+msgstr ""
+
+#: admin/folders-box.php:68
+#: admin/folders-box.php:107
+#: admin/folders-box.php:115
+#: admin/views/parts/icons-sets.php:33
+#: includes/folders.php:34
+msgid "Folder"
+msgstr ""
+
+#: admin/folders-box.php:70
+#: admin/groups-box.php:73
+msgid "Saved when you click Update."
+msgstr ""
+
+#. translators: %s: link to Media > Folders.
+#: admin/folders-box.php:110
+#, php-format
+msgid "No folders yet. %s"
+msgstr ""
+
+#: admin/folders-box.php:110
+#: includes/folders.php:40
+msgid "Add new folder"
+msgstr ""
+
+#: admin/folders.php:59
+msgid "Filter by folder"
+msgstr ""
+
+#: admin/folders.php:61
+#: includes/folders.php:36
+msgid "All folders"
+msgstr ""
+
+#: admin/folders.php:62
+msgid "No folder"
+msgstr ""
+
+#. translators: %s: folder name (sub-folders start with dashes).
+#: admin/folders.php:130
+#, php-format
+msgid "Move to: %s"
+msgstr ""
+
+#: admin/folders.php:132
+msgid "Remove from folder"
+msgstr ""
+
+#: admin/folders.php:134
+#: includes/folders.php:33
+#: includes/folders.php:35
+msgid "Folders"
+msgstr ""
+
+#. translators: 1: number of files, 2: folder name.
+#: admin/folders.php:192
+#, php-format
+msgid "%1$s file moved to “%2$s”."
+msgid_plural "%1$s files moved to “%2$s”."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files.
+#: admin/folders.php:194
+#, php-format
+msgid "%s file removed from its folder."
+msgid_plural "%s files removed from their folders."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of items.
+#: admin/folders.php:197
+#, php-format
+msgid "%s item skipped (a library icon, or you can't edit it)."
+msgid_plural "%s items skipped (library icons, or you can't edit them)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/folders.php:216
+msgid "Choose a parent folder to put a folder inside another one. Each file is in one folder at most."
+msgstr ""
+
+#: admin/folders.php:217
+msgid "Move files in Media > Library (list view): select them and choose \"Move to: …\" in Bulk actions, or choose the folder on a file's edit screen. Deleting a folder never deletes its files."
+msgstr ""
+
+#: admin/folders.php:231
+msgid "These folders are labels, not real folders on the server."
+msgstr ""
+
+#: admin/folders.php:232
+msgid "They only help you sort and find files here in the admin. Putting a file in a folder never moves it: it stays in the uploads folder (for example uploads/2026/12/) with the same address forever."
+msgstr ""
+
+#: admin/folders.php:233
+msgid "Why: moving a file changes its address. That would break the images and links already used in your posts and pages, the image's sizes and WebP copies, its watermark backup, and links from other sites and search engines."
+msgstr ""
+
+#: admin/folders.php:246
+msgid "Files"
+msgstr ""
+
+#: admin/groups-box.php:24
+msgid "+ Add new image group"
+msgstr ""
+
+#: admin/groups-box.php:30
+msgid "Only images can be put in groups."
+msgstr ""
+
+#: admin/groups-box.php:35
+msgid "No groups yet."
+msgstr ""
+
+#: admin/groups-box.php:56
+msgid "Untick to take the image out of a group."
+msgstr ""
+
+#: admin/groups-box.php:58
+msgid "This image is not in a group."
+msgstr ""
+
+#: admin/groups-box.php:68
+msgid "Add to a group"
+msgstr ""
+
+#: admin/groups-box.php:69
+msgid "— Choose a group —"
+msgstr ""
+
+#: admin/groups.php:42
+msgid "Filter by image group"
+msgstr ""
+
+#: admin/groups.php:50
+msgid "All image groups"
+msgstr ""
+
+#. translators: %s: group name.
+#: admin/groups.php:73
+#, php-format
+msgid "Add to “%s”"
+msgstr ""
+
+#. translators: %s: group name.
+#: admin/groups.php:75
+#, php-format
+msgid "Remove from “%s”"
+msgstr ""
+
+#: admin/groups.php:78
+msgid "Add to image group"
+msgstr ""
+
+#: admin/groups.php:79
+msgid "Remove from image group"
+msgstr ""
+
+#. translators: 1: number of images, 2: group name.
+#: admin/groups.php:145
+#, php-format
+msgid "%1$s image added to “%2$s”."
+msgid_plural "%1$s images added to “%2$s”."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of images, 2: group name.
+#: admin/groups.php:147
+#, php-format
+msgid "%1$s image removed from “%2$s”."
+msgid_plural "%1$s images removed from “%2$s”."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of items.
+#: admin/groups.php:150
+#, php-format
+msgid "%s item skipped (not an image, or a library icon)."
+msgid_plural "%s items skipped (not images, or library icons)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/groups.php:182
+#: admin/groups.php:208
+msgid "Image groups"
+msgstr ""
+
+#. translators: %s: link to Media > Image Groups.
+#: admin/groups.php:186
+#, php-format
+msgid "No groups yet. Create them in %s."
+msgstr ""
+
+#: admin/groups.php:187
+msgid "Media > Image Groups"
+msgstr ""
+
+#. translators: %s: link to Media > Image Groups.
+#: admin/groups.php:214
+#, php-format
+msgid "Create or rename groups in %s."
+msgstr ""
+
+#: admin/groups.php:215
+#: includes/groups.php:33
+#: includes/groups.php:35
+msgid "Image Groups"
+msgstr ""
+
+#: admin/groups.php:246
+msgid "Groups collect images without moving their files, and one image can be in several groups. Put images in a group from the Media Library: select them in the list view and choose \"Add to …\" in Bulk actions, or tick the group in an image's details. Show a group on a page with its shortcode (in the block editor, use a Shortcode block)."
+msgstr ""
+
+#: admin/groups.php:247
+msgid "Options: columns=\"3\" (1-8), size=\"medium\" (any image size or full), crop=\"no\" (keep each image's shape), order=\"oldest\" or \"title\", captions=\"yes\", limit=\"12\"."
+msgstr ""
+
+#: admin/groups.php:260
+#: admin/views/parts/icons-library.php:165
+msgid "Shortcode"
+msgstr ""
+
+#: admin/groups.php:262
+#: admin/views/tabs/overview.php:59
+msgid "Images"
+msgstr ""
+
+#: admin/icons-io.php:139
+#: admin/icons.php:67
+msgid "Only administrators can add SVG files."
+msgstr ""
+
+#: admin/icons-io.php:146
+msgid "Empty, or larger than 2 MB."
+msgstr ""
+
+#: admin/icons-io.php:152
+msgid "Could not be read from the ZIP file."
+msgstr ""
+
+#: admin/icons-io.php:196
+msgid "The ZIP file has too many or too large files (at most 3,000 icons and 200 MB)."
+msgstr ""
+
+#: admin/icons-io.php:224
+msgid "Imported icons"
+msgstr ""
+
+#: admin/icons.php:36
+#: admin/svg-cleanup.php:129
+msgid "Please choose an icon set."
+msgstr ""
+
+#: admin/icons.php:63
+msgid "The upload failed (the file may be larger than the server allows)."
+msgstr ""
+
+#. translators: %s: number of icons.
+#: admin/icons.php:200
+#, php-format
+msgid "%s icon added."
+msgid_plural "%s icons added."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files.
+#: admin/icons.php:207
+#, php-format
+msgid "%s file was not added:"
+msgid_plural "%s files were not added:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of SVG files.
+#: admin/icons.php:224
+#, php-format
+msgid "What was cleaned in %s SVG file"
+msgid_plural "What was cleaned in %s SVG files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/icons.php:253
+#: admin/svg-cleanup.php:128
+msgid "Copied!"
+msgstr ""
+
+#: admin/icons.php:254
+msgid "Could not copy"
+msgstr ""
+
+#: admin/icons.php:255
+msgid "Not accepted: only SVG, PNG, JPEG and WebP"
+msgstr ""
+
+#: admin/icons.php:256
+msgid "Too large (max 2 MB)"
+msgstr ""
+
+#: admin/icons.php:257
+msgid "Checked for security when uploaded"
+msgstr ""
+
+#: admin/icons.php:258
+msgid "Delete the selected icons? Their files are deleted too. This cannot be undone."
+msgstr ""
+
+#: admin/js/icon-block.js:88
+#: admin/views/parts/icons-library.php:103
+msgid "All sets"
+msgstr ""
+
+#: admin/js/icon-block.js:96
+msgid "The icons could not be loaded. Please try again."
+msgstr ""
+
+#: admin/js/icon-block.js:101
+#: admin/views/parts/icons-library.php:125
+msgid "No icons found."
+msgstr ""
+
+#: admin/js/icon-block.js:101
+msgid "Your icon library is empty."
+msgstr ""
+
+#: admin/js/icon-block.js:103
+msgid "Add icons to the library"
+msgstr ""
+
+#: admin/js/icon-block.js:109
+#: admin/views/parts/icons-sets.php:34
+#: admin/views/tabs/overview.php:147
+msgid "Icons"
+msgstr ""
+
+#: admin/js/icon-block.js:140
+#: admin/js/icon-block.js:141
+#: admin/views/parts/icons-library.php:112
+#: admin/views/parts/icons-library.php:113
+msgid "Search icons"
+msgstr ""
+
+#: admin/js/icon-block.js:147
+msgid "Set"
+msgstr ""
+
+#: admin/js/icon-block.js:169
+msgid "Load more"
+msgstr ""
+
+#: admin/js/icon-block.js:198
+#: admin/js/icon-block.js:225
+#: admin/js/icon-block.js:293
+#: includes/icon-block.php:74
+msgid "Icon"
+msgstr ""
+
+#: admin/js/icon-block.js:199
+msgid "Choose an icon from your icon library."
+msgstr ""
+
+#: admin/js/icon-block.js:201
+#: admin/js/icon-block.js:229
+msgid "Choose icon"
+msgstr ""
+
+#: admin/js/icon-block.js:217
+#: admin/js/icon-block.js:229
+msgid "Replace icon"
+msgstr ""
+
+#: admin/js/icon-block.js:232
+msgid "Size (px)"
+msgstr ""
+
+#: admin/js/icon-block.js:242
+msgid "Accessible name"
+msgstr ""
+
+#: admin/js/icon-block.js:243
+msgid "Read out by screen readers. Leave empty if the icon is only decoration."
+msgstr ""
+
+#: admin/js/icon-block.js:253
+msgid "Link"
+msgstr ""
+
+#: admin/js/icon-block.js:255
+msgid "Link address"
+msgstr ""
+
+#: admin/js/icon-block.js:265
+msgid "Open in a new tab"
+msgstr ""
+
+#: admin/js/icon-block.js:278
+msgid "Choose an icon"
+msgstr ""
+
+#: admin/js/icon-block.js:294
+#: includes/icon-block.php:75
+msgid "An icon from your icon library."
+msgstr ""
+
+#. translators: %s: number of posts or pages.
+#: admin/leftovers-delete.php:39
+#, php-format
+msgid "the content of %s post or page"
+msgid_plural "the content of %s posts or pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of posts.
+#: admin/leftovers-delete.php:49
+#, php-format
+msgid "the fields or page builder data of %s post"
+msgid_plural "the fields or page builder data of %s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/leftovers-delete.php:53
+msgid "a category or tag"
+msgstr ""
+
+#: admin/leftovers-delete.php:64
+msgid "site settings (widgets, theme or plugin settings)"
+msgstr ""
+
+#: admin/leftovers-delete.php:69
+msgid "a user profile"
+msgstr ""
+
+#. translators: 1: number of files, 2: disk space, e.g. "3 MB".
+#: admin/leftovers-delete.php:186
+#, php-format
+msgid "%1$s file deleted, %2$s freed."
+msgid_plural "%1$s files deleted, %2$s freed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files.
+#: admin/leftovers-delete.php:192
+#, php-format
+msgid "%s file now belongs to a Media Library item and was kept."
+msgid_plural "%s files now belong to a Media Library item and were kept."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files.
+#: admin/leftovers-delete.php:196
+#, php-format
+msgid "%s file is still linked on your site and was kept."
+msgid_plural "%s files are still linked on your site and were kept."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files.
+#: admin/leftovers-delete.php:200
+#, php-format
+msgid "%s file could not be deleted (missing, not listed by the last scan, or no permission on the server)."
+msgid_plural "%s files could not be deleted (missing, not listed by the last scan, or no permission on the server)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/leftovers-delete.php:204
+msgid "Select at least one file first."
+msgstr ""
+
+#: admin/leftovers.php:113
+msgid "Main uploads folder"
+msgstr ""
+
+#: admin/leftovers.php:216
+msgid "This folder could not be read."
+msgstr ""
+
+#: admin/media-alt.php:65
+#: admin/media-alt.php:261
+#: admin/views/tabs/overview.php:122
+#: admin/views/tabs/upload-rules.php:200
+msgid "Alt text"
+msgstr ""
+
+#: admin/media-alt.php:97
+msgid "No alt text needed (not an image, or a library icon)"
+msgstr ""
+
+#: admin/media-alt.php:101
+msgid "Missing"
+msgstr ""
+
+#. translators: %s: image title.
+#: admin/media-alt.php:110
+#, php-format
+msgid "Edit the alt text of \"%s\""
+msgstr ""
+
+#: admin/media-alt.php:111
+#: admin/views/parts/svg-cleanup.php:76
+msgid "Add"
+msgstr ""
+
+#: admin/media-alt.php:111
+#: admin/views/parts/tools-duplicates.php:128
+msgid "Edit"
+msgstr ""
+
+#: admin/media-alt.php:152
+msgid "All alt text"
+msgstr ""
+
+#: admin/media-alt.php:153
+msgid "Missing alt text"
+msgstr ""
+
+#: admin/media-alt.php:154
+msgid "Has alt text"
+msgstr ""
+
+#: admin/media-alt.php:157
+msgid "Filter by alt text"
+msgstr ""
+
+#: admin/media-alt.php:225
+msgid "You can't change the alt text of this item."
+msgstr ""
+
+#: admin/media-alt.php:239
+msgid "Alt text removed."
+msgstr ""
+
+#: admin/media-alt.php:239
+msgid "Alt text saved."
+msgstr ""
+
+#: admin/media-alt.php:262
+msgid "Describe what the image shows, for visitors who can't see it. Enter saves, Esc cancels."
+msgstr ""
+
+#: admin/media-alt.php:263
+msgid "Save"
+msgstr ""
+
+#: admin/media-alt.php:264
+msgid "Cancel"
+msgstr ""
+
+#: admin/media-alt.php:265
+#: admin/media-single-actions.php:67
+#: admin/media-single-actions.php:74
+msgid "Saving..."
+msgstr ""
+
+#: admin/media-alt.php:266
+msgid "The alt text could not be saved. Please try again."
+msgstr ""
+
+#: admin/media-bulk-actions.php:42
+#: admin/media-regenerate.php:104
+msgid "Regenerate sizes"
+msgstr ""
+
+#: admin/media-bulk-actions.php:49
+msgid "Add or update watermark"
+msgstr ""
+
+#: admin/media-bulk-actions.php:56
+#: admin/media-single-actions.php:43
+msgid "Remove watermark"
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/media-bulk-actions.php:58
+#, php-format
+msgid "Remove the watermark from the selected images (%s)? Their original files are put back."
+msgstr ""
+
+#: admin/media-bulk-actions.php:64
+#: admin/media-single-actions.php:50
+msgid "Convert to WebP"
+msgstr ""
+
+#: admin/media-bulk-actions.php:70
+#: admin/media-single-actions.php:57
+msgid "Delete WebP copies"
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/media-bulk-actions.php:72
+#, php-format
+msgid "Delete the WebP copies of the selected images (%s)? Visitors get the JPEG/PNG files again."
+msgstr ""
+
+#: admin/media-bulk-actions.php:116
+msgid "You can't change this item."
+msgstr ""
+
+#: admin/media-bulk-actions.php:120
+msgid "Skipped: not a photo (file, SVG or library icon)."
+msgstr ""
+
+#: admin/media-bulk-actions.php:125
+msgid "Skipped: this server can't resize this type of image."
+msgstr ""
+
+#: admin/media-bulk-actions.php:133
+msgid "Sizes regenerated."
+msgstr ""
+
+#: admin/media-bulk-actions.php:140
+msgid "Unknown action."
+msgstr ""
+
+#: admin/media-bulk-actions.php:151
+msgid "Skipped: this image type can't get a watermark."
+msgstr ""
+
+#. translators: %s: reason, e.g. "Banner-shaped".
+#: admin/media-bulk-actions.php:155
+#: admin/media-watermark.php:333
+#, php-format
+msgid "Skipped: %s."
+msgstr ""
+
+#: admin/media-bulk-actions.php:159
+msgid "Skipped: no watermark."
+msgstr ""
+
+#: admin/media-bulk-actions.php:161
+msgid "Skipped: this image type is not chosen on the WebP tab."
+msgstr ""
+
+#: admin/media-bulk-actions.php:163
+msgid "Skipped: no WebP copies."
+msgstr ""
+
+#: admin/media-bulk-actions.php:175
+msgid "You are not allowed to do this."
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/media-bulk-actions.php:235
+#, php-format
+msgid "%s image done"
+msgid_plural "%s images done"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images.
+#: admin/media-bulk-actions.php:239
+#: admin/media-bulk-actions.php:330
+#, php-format
+msgid "%s skipped"
+msgid_plural "%s skipped"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images.
+#: admin/media-bulk-actions.php:243
+#: admin/media-bulk-actions.php:332
+#, php-format
+msgid "%s failed"
+msgid_plural "%s failed"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: action, e.g. "Convert to WebP", 2: counts, e.g. "8 images done, 1 skipped".
+#: admin/media-bulk-actions.php:246
+#, php-format
+msgid "%1$s: %2$s."
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/media-bulk-actions.php:249
+#, php-format
+msgid "%s image was not reached in time: select it and run the action again."
+msgid_plural "%s images were not reached in time: select them and run the action again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/media-bulk-actions.php:320
+msgid "Please select one or more images first."
+msgstr ""
+
+#. translators: 1: action, 2: number done so far, 3: total.
+#: admin/media-bulk-actions.php:322
+#, php-format
+msgid "%1$s: %2$s of %3$s images..."
+msgstr ""
+
+#: admin/media-bulk-actions.php:323
+#: admin/views/parts/batch-controls.php:18
+msgid "Stop"
+msgstr ""
+
+#: admin/media-bulk-actions.php:324
+msgid "Stopped."
+msgstr ""
+
+#: admin/media-bulk-actions.php:325
+msgid "Working..."
+msgstr ""
+
+#: admin/media-bulk-actions.php:326
+#: admin/media-regenerate.php:230
+#: admin/media-single-actions.php:293
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/media-bulk-actions.php:328
+#, php-format
+msgid "%s done"
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/media-bulk-actions.php:334
+#, php-format
+msgid "%s not done (stopped)"
+msgstr ""
+
+#: admin/media-columns.php:29
+#: admin/media-files-popup.php:211
+#: admin/views/replace.php:74
+msgid "File size"
+msgstr ""
+
+#: admin/media-columns.php:30
+#: admin/media-files-popup.php:210
+#: admin/views/replace.php:70
+msgid "Dimensions"
+msgstr ""
+
+#: admin/media-columns.php:117
+msgid "Unknown"
+msgstr ""
+
+#. translators: %s: file size or dimensions of the original image.
+#: admin/media-columns.php:127
+#, php-format
+msgid "Original: %s"
+msgstr ""
+
+#. translators: %s: image title.
+#: admin/media-files-popup.php:49
+#, php-format
+msgid "Files and sizes: %s"
+msgstr ""
+
+#: admin/media-files-popup.php:50
+msgid "Files & sizes"
+msgstr ""
+
+#: admin/media-files-popup.php:75
+msgid "The files of this image can't be shown."
+msgstr ""
+
+#: admin/media-files-popup.php:97
+msgid "Original (as uploaded)"
+msgstr ""
+
+#: admin/media-files-popup.php:106
+msgid "Full size (scaled)"
+msgstr ""
+
+#: admin/media-files-popup.php:106
+#: admin/views/parts/watermark-rules.php:48
+#: admin/views/parts/webp-settings.php:96
+msgid "Full size"
+msgstr ""
+
+#. translators: 1: total file size, e.g. "1.2 MB", 2: number of files.
+#: admin/media-files-popup.php:168
+#, php-format
+msgid "%1$s in %2$s file"
+msgid_plural "%1$s in %2$s files"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: total size of the WebP copies, 2: number of copies, 3: bytes saved.
+#: admin/media-files-popup.php:176
+#, php-format
+msgid "WebP: %1$s in %2$s copy (%3$s saved)"
+msgid_plural "WebP: %1$s in %2$s copies (%3$s saved)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/media-files-popup.php:209
+#: admin/views/parts/image-sizes-table.php:44
+#: admin/views/parts/watermark-settings.php:173
+msgid "Size"
+msgstr ""
+
+#: admin/media-files-popup.php:214
+#: admin/media-files-popup.php:269
+#: admin/media-files-popup.php:298
+msgid "View"
+msgstr ""
+
+#: admin/media-files-popup.php:225
+msgid "Turned off in Image Sizes, so it is not created."
+msgstr ""
+
+#: admin/media-files-popup.php:226
+msgid "Not created: usually because the image is smaller than this size. Regenerate creates missing sizes."
+msgstr ""
+
+#. translators: 1: WebP file size, 2: percentage smaller.
+#: admin/media-files-popup.php:247
+#, php-format
+msgid "%1$s (%2$s%% smaller)"
+msgstr ""
+
+#: admin/media-files-popup.php:252
+msgid "Larger, not kept"
+msgstr ""
+
+#: admin/media-files-popup.php:255
+#: admin/media-watermark.php:84
+#: admin/media-webp.php:105
+#: admin/views/tabs/avif.php:52
+msgid "Yes"
+msgstr ""
+
+#. translators: Accessibility text for a link that opens in a new tab.
+#: admin/media-files-popup.php:271
+#: admin/media-files-popup.php:300
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/media-files-popup.php:305
+msgid "Older size files"
+msgstr ""
+
+#: admin/media-files-popup.php:306
+msgid "Made before a size changed dimensions (Regenerate or Replace file). They are kept, so pages that still show them don't break, and deleted together with this image, unless a post, custom field or setting still uses them."
+msgstr ""
+
+#: admin/media-files-popup.php:322
+msgid "any"
+msgstr ""
+
+#: admin/media-regenerate.php:52
+msgid "Creates the smaller copies of this image again (Thumbnail, Medium, Large and the other sizes) from the uploaded file, with the current Image Sizes settings. Sizes that are turned off are skipped, and no files are deleted."
+msgstr ""
+
+#: admin/media-regenerate.php:54
+msgid "Its WebP copies are made again."
+msgstr ""
+
+#: admin/media-regenerate.php:57
+msgid "The watermark is kept."
+msgstr ""
+
+#: admin/media-regenerate.php:59
+msgid "Use it after changing image sizes, or when a size is missing or looks wrong."
+msgstr ""
+
+#. translators: 1: image title, 2: what the action does.
+#: admin/media-regenerate.php:103
+#, php-format
+msgid "Regenerate the sizes of “%1$s”. %2$s"
+msgstr ""
+
+#: admin/media-regenerate.php:119
+msgid "This image can't be regenerated."
+msgstr ""
+
+#: admin/media-regenerate.php:151
+#: admin/media-regenerate.php:187
+#: admin/media-regenerate.php:229
+msgid "The image could not be regenerated."
+msgstr ""
+
+#. translators: %s: seconds, e.g. 2.4
+#: admin/media-regenerate.php:158
+#, php-format
+msgid "Sizes regenerated in %s s."
+msgstr ""
+
+#. translators: %s: seconds, e.g. 1.2
+#: admin/media-regenerate.php:164
+#, php-format
+msgid "(WebP copies: %s s)"
+msgstr ""
+
+#: admin/media-regenerate.php:185
+msgid "Image sizes regenerated."
+msgstr ""
+
+#: admin/media-regenerate.php:227
+msgid "Regenerating..."
+msgstr ""
+
+#: admin/media-regenerate.php:228
+msgid "Regenerating sizes and WebP copies..."
+msgstr ""
+
+#: admin/media-regenerate.php:231
+msgid "Files and sizes"
+msgstr ""
+
+#: admin/media-regenerate.php:232
+msgid "Close"
+msgstr ""
+
+#: admin/media-regenerate.php:233
+msgid "Loading..."
+msgstr ""
+
+#: admin/media-regenerate.php:234
+msgid "The files could not be loaded. Please try again."
+msgstr ""
+
+#: admin/media-replace-run.php:113
+msgid "This file can't be replaced here."
+msgstr ""
+
+#: admin/media-replace-run.php:116
+msgid "No file was uploaded, or it is larger than this server accepts."
+msgstr ""
+
+#. translators: %s: file type, e.g. "JPG|JPEG|JPE".
+#: admin/media-replace-run.php:127
+#, php-format
+msgid "Please choose an image of the same type as the current one (%s)."
+msgstr ""
+
+#: admin/media-replace-run.php:132
+msgid "The file was refused."
+msgstr ""
+
+#: admin/media-replace-run.php:145
+msgid "The image folder can't be written to (check the file permissions)."
+msgstr ""
+
+#: admin/media-replace-run.php:151
+msgid "The current file could not be moved (check the file permissions)."
+msgstr ""
+
+#: admin/media-replace-run.php:155
+msgid "The new file could not be saved (check the file permissions)."
+msgstr ""
+
+#: admin/media-replace-run.php:184
+msgid "WordPress could not process the new image. The old file was put back; use \"Regenerate sizes\" if some sizes look wrong."
+msgstr ""
+
+#: admin/media-replace-run.php:241
+msgid "File replaced."
+msgstr ""
+
+#: admin/media-replace.php:62
+msgid "Upload a new version of this image. Its address and every place it is used stay the same."
+msgstr ""
+
+#: admin/media-replace.php:63
+#: admin/views/replace.php:100
+msgid "Replace file"
+msgstr ""
+
+#: admin/media-replace.php:97
+msgid "Replace"
+msgstr ""
+
+#: admin/media-replace.php:100
+msgid "Same address, same places on your site; new picture."
+msgstr ""
+
+#: admin/media-single-actions.php:36
+msgid "Add watermark"
+msgstr ""
+
+#: admin/media-single-actions.php:37
+msgid "Update watermark"
+msgstr ""
+
+#: admin/media-single-actions.php:38
+msgid "Adding the watermark..."
+msgstr ""
+
+#: admin/media-single-actions.php:45
+msgid "Removing the watermark..."
+msgstr ""
+
+#: admin/media-single-actions.php:47
+msgid "Remove the watermark from this image? The original files are put back."
+msgstr ""
+
+#: admin/media-single-actions.php:51
+msgid "Convert to WebP again"
+msgstr ""
+
+#: admin/media-single-actions.php:52
+msgid "Creating WebP copies..."
+msgstr ""
+
+#: admin/media-single-actions.php:59
+msgid "Deleting WebP copies..."
+msgstr ""
+
+#: admin/media-single-actions.php:61
+msgid "Delete the WebP copies of this image? Visitors get the JPEG/PNG files again."
+msgstr ""
+
+#: admin/media-single-actions.php:65
+#: admin/media-watermark.php:302
+msgid "Don't add a watermark"
+msgstr ""
+
+#: admin/media-single-actions.php:69
+msgid "This image has a watermark. Remove it and never add one to this image?"
+msgstr ""
+
+#: admin/media-single-actions.php:72
+msgid "Allow a watermark"
+msgstr ""
+
+#: admin/media-single-actions.php:229
+msgid "This action is not available for this image."
+msgstr ""
+
+#: admin/media-single-actions.php:239
+msgid "No file got a watermark: they are all too small for it with the current settings."
+msgstr ""
+
+#. translators: %s: number of files.
+#: admin/media-single-actions.php:242
+#, php-format
+msgid "Watermark updated on %s file."
+msgid_plural "Watermark updated on %s files."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of files.
+#: admin/media-single-actions.php:245
+#, php-format
+msgid "Watermark added to %s file."
+msgid_plural "Watermark added to %s files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/media-single-actions.php:251
+msgid "Watermark removed. The original files are back."
+msgstr ""
+
+#. translators: 1: number of WebP copies, 2: percentage smaller, 3: bytes saved, e.g. "120 KB".
+#: admin/media-single-actions.php:260
+#, php-format
+msgid "%1$s WebP copy created, %2$s%% smaller (%3$s saved)."
+msgid_plural "%1$s WebP copies created, %2$s%% smaller (%3$s saved)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/media-single-actions.php:265
+msgid "The WebP copies were larger than the originals, so none were kept."
+msgstr ""
+
+#: admin/media-single-actions.php:277
+msgid "This image may get a watermark again. Use \"Add watermark\" to add it now."
+msgstr ""
+
+#: admin/media-single-actions.php:279
+msgid "Saved. The watermark was removed, and this image won't get one again."
+msgstr ""
+
+#: admin/media-single-actions.php:281
+msgid "Saved. This image won't get a watermark."
+msgstr ""
+
+#: admin/media-single-actions.php:287
+msgid "WebP copies deleted. Visitors get the original files."
+msgstr ""
+
+#: admin/media-single-actions.php:386
+msgid "The action could not be completed. Please try again."
+msgstr ""
+
+#. translators: %s: action name, e.g. "Add watermark".
+#: admin/media-single-actions.php:388
+#, php-format
+msgid "Done: %s."
+msgstr ""
+
+#: admin/media-svg.php:28
+msgid "Uploaded before the SVG check kept a report. Run \"Clean existing SVG files\" to check it."
+msgstr ""
+
+#: admin/media-svg.php:31
+msgid "Passed the security check."
+msgstr ""
+
+#: admin/media-svg.php:32
+msgid "Nothing had to be cleaned."
+msgstr ""
+
+#: admin/media-svg.php:34
+#: admin/views/tabs/icons.php:19
+msgid "SVG cleanup"
+msgstr ""
+
+#: admin/media-svg.php:37
+msgid "SVG check"
+msgstr ""
+
+#: admin/media-watermark.php:79
+msgid "Can't get a watermark (not a JPEG, PNG or WebP)"
+msgstr ""
+
+#. translators: %s: number of files.
+#: admin/media-watermark.php:86
+#, php-format
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/media-watermark.php:92
+msgid "Excluded"
+msgstr ""
+
+#: admin/media-watermark.php:94
+#: admin/media-webp.php:121
+#: admin/views/tabs/avif.php:54
+msgid "No"
+msgstr ""
+
+#. translators: %s: the word found in the file name, e.g. "logo".
+#: admin/media-watermark.php:99
+#, php-format
+msgid "Skipped: file name contains \"%s\""
+msgstr ""
+
+#. translators: %s: reason, e.g. "Banner-shaped".
+#: admin/media-watermark.php:102
+#, php-format
+msgid "Skipped: %s"
+msgstr ""
+
+#: admin/media-watermark.php:144
+msgid "All watermark statuses"
+msgstr ""
+
+#: admin/media-watermark.php:145
+msgid "With watermark"
+msgstr ""
+
+#: admin/media-watermark.php:146
+msgid "Without watermark"
+msgstr ""
+
+#: admin/media-watermark.php:147
+msgid "Excluded from watermark"
+msgstr ""
+
+#: admin/media-watermark.php:150
+msgid "Filter by watermark status"
+msgstr ""
+
+#: admin/media-watermark.php:197
+msgid "Exclude from watermark"
+msgstr ""
+
+#: admin/media-watermark.php:198
+msgid "Allow watermark"
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/media-watermark.php:263
+#, php-format
+msgid "%s image excluded from the watermark. Its watermark was removed if it had one."
+msgid_plural "%s images excluded from the watermark. Their watermark was removed if they had one."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images.
+#: admin/media-watermark.php:265
+#, php-format
+msgid "%s image may get a watermark again. Use Media Toolkit > Watermark > Bulk watermark to add it."
+msgid_plural "%s images may get a watermark again. Use Media Toolkit > Watermark > Bulk watermark to add it."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/media-watermark.php:309
+msgid "Ticking it removes the watermark if the image has one."
+msgstr ""
+
+#: admin/media-watermark.php:322
+msgid "This image has a watermark."
+msgstr ""
+
+#: admin/media-watermark.php:326
+msgid "No watermark yet."
+msgstr ""
+
+#: admin/media-webp.php:81
+msgid "Already WebP"
+msgstr ""
+
+#: admin/media-webp.php:85
+msgid "Not converted to WebP (not a JPEG or PNG)"
+msgstr ""
+
+#. translators: 1: number of WebP copies, 2: percentage smaller, 3: bytes saved, e.g. "120 KB".
+#: admin/media-webp.php:111
+#, php-format
+msgid "%1$s copy, %2$s%% smaller (%3$s)"
+msgid_plural "%1$s copies, %2$s%% smaller (%3$s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/media-webp.php:123
+msgid "WebP copies were larger, so none were kept"
+msgstr ""
+
+#: admin/media-webp.php:151
+msgid "All WebP statuses"
+msgstr ""
+
+#: admin/media-webp.php:152
+msgid "With WebP copies"
+msgstr ""
+
+#: admin/media-webp.php:153
+msgid "Without WebP copies"
+msgstr ""
+
+#: admin/media-webp.php:156
+msgid "Filter by WebP status"
+msgstr ""
+
+#: admin/settings-io.php:39
+msgid "Image Sizes (including WordPress' Thumbnail, Medium and Large sizes)"
+msgstr ""
+
+#: admin/settings-io.php:54
+msgid "SVG uploads (the icons themselves are exported on the SVG & Icons tab)"
+msgstr ""
+
+#: admin/settings-io.php:59
+msgid "Watermark (the watermark image itself is not included: choose it again on this site)"
+msgstr ""
+
+#: admin/svg-cleanup.php:28
+#: admin/views/parts/svg-cleanup.php:23
+msgid "Only administrators can work with SVG files."
+msgstr ""
+
+#. translators: %s: reason, e.g. "it contains a <script> element".
+#: admin/svg-cleanup.php:53
+#, php-format
+msgid "Refused for security reasons: %s. This file would not be accepted as an upload."
+msgstr ""
+
+#: admin/svg-cleanup.php:63
+msgid "Already clean: nothing had to change."
+msgstr ""
+
+#: admin/svg-cleanup.php:87
+#: includes/svg-report.php:212
+msgid "The file could not be saved (check file permissions)."
+msgstr ""
+
+#. translators: %s: icon name.
+#: admin/svg-cleanup.php:97
+#, php-format
+msgid "Added to the icon library as \"%s\"."
+msgstr ""
+
+#: admin/svg-cleanup.php:123
+msgid "Choose an SVG file or paste SVG code first."
+msgstr ""
+
+#: admin/svg-cleanup.php:124
+msgid "This file is larger than 2 MB."
+msgstr ""
+
+#: admin/svg-cleanup.php:125
+msgid "Checking..."
+msgstr ""
+
+#: admin/svg-cleanup.php:126
+msgid "Adding..."
+msgstr ""
+
+#: admin/svg-cleanup.php:127
+msgid "The server did not answer correctly. Please try again."
+msgstr ""
+
+#: admin/svg-cleanup.php:130
+msgid "Open the icon set"
+msgstr ""
+
+#. translators: 1: size before, 2: size after.
+#. translators: 1: size before, 2: size after, e.g. "14.2 KB".
+#: admin/svg-cleanup.php:132
+#: includes/svg-report.php:89
+#, php-format
+msgid "Size: %1$s → %2$s"
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/unused.php:292
+#, php-format
+msgid "%s image was not deleted because it is now used on your site."
+msgid_plural "%s images were not deleted because they are now used on your site."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images.
+#: admin/unused.php:296
+#, php-format
+msgid "%s image could not be changed."
+msgid_plural "%s images could not be changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images.
+#: admin/unused.php:301
+#, php-format
+msgid "%s image deleted, with all its files."
+msgid_plural "%s images deleted, with all their files."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images.
+#: admin/unused.php:303
+#, php-format
+msgid "%s image marked \"Keep\": it is no longer listed as unused."
+msgid_plural "%s images marked \"Keep\": they are no longer listed as unused."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images.
+#: admin/unused.php:305
+#, php-format
+msgid "\"Keep\" removed from %s image."
+msgid_plural "\"Keep\" removed from %s images."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/unused.php:306
+msgid "Select at least one image first."
+msgstr ""
+
+#. translators: %s: number of posts.
+#: admin/usage.php:187
+#, php-format
+msgid "Featured image of %s post or product"
+msgid_plural "Featured image of %s posts or products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of posts or pages.
+#: admin/usage.php:193
+#, php-format
+msgid "Found in the content of %s post or page"
+msgid_plural "Found in the content of %s posts or pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: post title.
+#: admin/usage.php:199
+#, php-format
+msgid "Shown by the gallery of \"%s\""
+msgstr ""
+
+#. translators: %s: number of posts.
+#: admin/usage.php:218
+#, php-format
+msgid "Used in the fields or page builder data of %s post"
+msgid_plural "Used in the fields or page builder data of %s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of categories or tags.
+#: admin/usage.php:233
+#, php-format
+msgid "Image of %s category or tag"
+msgid_plural "Image of %s categories or tags"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/usage.php:255
+msgid "a widget"
+msgstr ""
+
+#: admin/usage.php:257
+msgid "theme settings"
+msgstr ""
+
+#. translators: %s: list of settings, e.g. "a widget, theme settings".
+#: admin/usage.php:263
+#, php-format
+msgid "Used in site settings: %s"
+msgstr ""
+
+#. translators: %s: number of users.
+#: admin/usage.php:280
+#, php-format
+msgid "Profile picture of %s user"
+msgid_plural "Profile picture of %s users"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/usage.php:284
+msgid "Used as site logo, icon, header or background"
+msgstr ""
+
+#: admin/views/page.php:24
+msgid "Media Toolkit sections"
+msgstr ""
+
+#: admin/views/parts/batch-controls.php:17
+msgid "Continue"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:54
+msgid "Keep your icons in sets and use them anywhere: SVG, PNG, JPEG or WebP. Icons are stored per set in uploads/wpmt-icons/, not in the year/month folders."
+msgstr ""
+
+#: admin/views/parts/icons-library.php:60
+msgid "Add icons"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:65
+msgid "Set:"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:70
+msgid "New set..."
+msgstr ""
+
+#: admin/views/parts/icons-library.php:74
+msgid "Name of the new set"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:75
+msgid "Name of the new set, e.g. Arrows"
+msgstr ""
+
+#. translators: 1: number of files, 2: size, e.g. "8 MB".
+#: admin/views/parts/icons-library.php:86
+#, php-format
+msgid "Up to %1$s files at once, each at most 2 MB (this server accepts %2$s per upload in total). A file name already in the set gets a number, e.g. arrow-1.svg."
+msgstr ""
+
+#: admin/views/parts/icons-library.php:91
+msgid "Every SVG is checked: files with scripts, events or links to outside files are refused, and styles and editor data are removed."
+msgstr ""
+
+#: admin/views/parts/icons-library.php:93
+msgid "Upload icons"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:101
+#: includes/icons.php:37
+msgid "Icon set"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:115
+msgid "Filter"
+msgstr ""
+
+#. translators: %s: number of icons.
+#: admin/views/parts/icons-library.php:119
+#: admin/views/parts/icons-transfer.php:46
+#, php-format
+msgid "%s icon"
+msgid_plural "%s icons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/parts/icons-library.php:125
+msgid "No icons yet: create a set and upload your first icons above."
+msgstr ""
+
+#: admin/views/parts/icons-library.php:132
+#: admin/views/parts/icons-transfer.php:34
+#: admin/views/parts/watermark-rules.php:35
+#: admin/views/parts/webp-settings.php:74
+msgid "Select all"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:134
+msgid "Action for the selected icons"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:136
+msgid "With selected icons..."
+msgstr ""
+
+#. translators: %s: icon set name.
+#: admin/views/parts/icons-library.php:139
+#, php-format
+msgid "Move to \"%s\""
+msgstr ""
+
+#: admin/views/parts/icons-library.php:141
+#: admin/views/parts/icons-sets.php:61
+#: admin/views/parts/image-sizes-table.php:125
+msgid "Delete"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:144
+#: admin/views/parts/tools-leftovers.php:103
+#: admin/views/parts/tools-unused.php:125
+msgid "Apply"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:167
+msgid "SVG code"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:169
+msgid "Address"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:171
+#: admin/views/parts/icons-sets.php:48
+msgid "Rename"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:194
+msgid "Using an icon"
+msgstr ""
+
+#: admin/views/parts/icons-library.php:196
+msgid "Shortcode: paste it in a post, page or Shortcode block, e.g. [wpmt_icon id=\"12\" size=\"32\"]. Options: size (px), class, title (read out by screen readers). You can also use set=\"Arrows\" name=\"Arrow right\" instead of id."
+msgstr ""
+
+#: admin/views/parts/icons-library.php:197
+msgid "SVG icons are shown inline, so an icon drawn with \"currentColor\" takes the text color around it. Their IDs are made unique on the page, so icons never clash, even the same icon twice. Add inline=\"no\" to show an SVG as a normal image instead (cached by the browser, but its colors can't change with CSS)."
+msgstr ""
+
+#: admin/views/parts/icons-library.php:198
+msgid "Icons are also in the Media Library, so you can insert them with the Image block. They get no extra sizes, watermark or General Settings limits."
+msgstr ""
+
+#: admin/views/parts/icons-sets.php:13
+msgid "Group your icons, for example \"Arrows\", \"Social\" or \"Payment\". Each set has its own folder."
+msgstr ""
+
+#: admin/views/parts/icons-sets.php:20
+msgid "New set"
+msgstr ""
+
+#: admin/views/parts/icons-sets.php:23
+msgid "Create set"
+msgstr ""
+
+#: admin/views/parts/icons-sets.php:27
+msgid "No icon sets yet."
+msgstr ""
+
+#: admin/views/parts/icons-sets.php:32
+#: admin/views/parts/image-sizes-add.php:22
+#: admin/views/parts/image-sizes-table.php:71
+msgid "Name"
+msgstr ""
+
+#: admin/views/parts/icons-sets.php:35
+#: admin/views/parts/image-sizes-table.php:49
+msgid "Actions"
+msgstr ""
+
+#: admin/views/parts/icons-sets.php:46
+msgid "Set name"
+msgstr ""
+
+#. translators: 1: set name, 2: number of icons.
+#: admin/views/parts/icons-sets.php:61
+#, php-format
+msgid "Delete the set \"%1$s\" and its %2$s icons? Their files are deleted too. This cannot be undone."
+msgstr ""
+
+#: admin/views/parts/icons-sets.php:68
+msgid "Renaming a set changes only its name: the folder keeps its first name, so icons already used on your site keep working."
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:14
+msgid "Copy icon sets to another site, or keep a backup of them. The SVG uploads setting is exported with the other settings on the Tools tab."
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:26
+msgid "Export icon sets"
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:28
+msgid "There are no icon sets to export yet."
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:36
+#: admin/views/parts/tools-leftovers.php:113
+#: admin/views/parts/tools-unused.php:136
+#: admin/views/parts/watermark-rules.php:37
+#: admin/views/parts/webp-settings.php:76
+msgid "Select none"
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:39
+msgid "Sets to export"
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:51
+msgid "A .zip file with one folder per set and a list of the icon names."
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:55
+msgid "Download ZIP file"
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:63
+msgid "Import icon sets"
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:69
+msgid "A ZIP exported from Media Toolkit, or any ZIP of icons: each folder becomes a set (files at the top go to \"Imported icons\")."
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:70
+msgid "Sets with the same name are added to; missing sets are created. A file name already in the set gets a number, e.g. arrow-1.svg."
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:71
+msgid "Every SVG is checked like an upload; unsafe files are refused and listed. Other files than SVG, PNG, JPEG and WebP are ignored."
+msgstr ""
+
+#. translators: %s: size, e.g. "8 MB".
+#: admin/views/parts/icons-transfer.php:73
+#, php-format
+msgid "At most 3,000 icons, 2 MB each. The ZIP file must be smaller than %s (this server's upload limit)."
+msgstr ""
+
+#: admin/views/parts/icons-transfer.php:78
+msgid "Import ZIP file"
+msgstr ""
+
+#: admin/views/parts/image-sizes-add.php:14
+msgid "Add your own image size. WordPress will create it for every image you upload from now on. To create it for images you already uploaded, use the Regenerate images tab afterwards."
+msgstr ""
+
+#: admin/views/parts/image-sizes-add.php:23
+msgid "e.g. Hero Banner"
+msgstr ""
+
+#: admin/views/parts/image-sizes-add.php:26
+#: admin/views/parts/image-sizes-table.php:46
+msgid "Width (px)"
+msgstr ""
+
+#: admin/views/parts/image-sizes-add.php:30
+#: admin/views/parts/image-sizes-table.php:47
+msgid "Height (px)"
+msgstr ""
+
+#: admin/views/parts/image-sizes-add.php:34
+#: admin/views/parts/image-sizes-table.php:48
+msgid "Crop"
+msgstr ""
+
+#: admin/views/parts/image-sizes-add.php:42
+msgid "Add Size"
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:15
+msgid "WordPress"
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:16
+msgid "Theme / plugin"
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:17
+msgid "Custom"
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:23
+msgid "When you upload an image, WordPress also saves a copy in each size below. Turn off the sizes you don't need to save disk space."
+msgstr ""
+
+#. translators: %s: number of image sizes that are turned on.
+#: admin/views/parts/image-sizes-table.php:30
+#, php-format
+msgid "Each upload creates up to %s extra image file."
+msgid_plural "Each upload creates up to %s extra image files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/parts/image-sizes-table.php:43
+#: admin/views/tabs/overview.php:51
+msgid "On"
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:45
+msgid "Added by"
+msgstr ""
+
+#. translators: %s: image size name.
+#: admin/views/parts/image-sizes-table.php:63
+#, php-format
+msgid "Create the %s size"
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:78
+msgid "Used for Media Library previews."
+msgstr ""
+
+#. translators: 1: width in pixels, 2: height in pixels.
+#: admin/views/parts/image-sizes-table.php:85
+#, php-format
+msgid "Changed. Original: %1$s × %2$s"
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:124
+msgid "Delete this image size? Images already created in this size stay on disk."
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:135
+msgid "Width or height 0 means no limit. Changes apply to images you upload from now on; to update images you already uploaded, use the Regenerate images tab. You can rename your custom sizes: only the name changes, the code name next to it stays the same."
+msgstr ""
+
+#: admin/views/parts/image-sizes-table.php:139
+#: admin/views/parts/svg-settings.php:48
+#: admin/views/parts/watermark-settings.php:215
+#: admin/views/parts/webp-settings.php:150
+#: admin/views/tabs/upload-rules.php:238
+msgid "Save Changes"
+msgstr ""
+
+#: admin/views/parts/regenerate.php:18
+msgid "Create the image sizes again for images you already uploaded, using the sizes saved in the All sizes tab."
+msgstr ""
+
+#: admin/views/parts/regenerate.php:22
+#: admin/views/parts/watermark-bulk.php:30
+msgid "There are no images in the Media Library yet."
+msgstr ""
+
+#: admin/views/parts/regenerate.php:25
+msgid "What to regenerate"
+msgstr ""
+
+#: admin/views/parts/regenerate.php:28
+msgid "Only missing sizes"
+msgstr ""
+
+#: admin/views/parts/regenerate.php:29
+msgid "Fast. Creates sizes an image doesn't have yet. Use after adding a size or turning one back on."
+msgstr ""
+
+#: admin/views/parts/regenerate.php:33
+msgid "Re-create all sizes"
+msgstr ""
+
+#: admin/views/parts/regenerate.php:34
+msgid "Slower. Creates every size again from the original image. Use after changing a size's width, height or crop."
+msgstr ""
+
+#: admin/views/parts/regenerate.php:39
+msgid "Files of turned-off sizes will be deleted from the server. Files still used in a post, custom field or setting are kept. This cannot be undone. Continue?"
+msgstr ""
+
+#: admin/views/parts/regenerate.php:40
+msgid "Also delete files of turned-off sizes"
+msgstr ""
+
+#. translators: %s: list of size names, e.g. "1536x1536, 2048x2048".
+#: admin/views/parts/regenerate.php:46
+#, php-format
+msgid "Frees disk space. Turned off now: %s."
+msgstr ""
+
+#: admin/views/parts/regenerate.php:50
+msgid "Files still used in a post, page, custom field or setting are kept and listed. This cannot be undone: make a backup first."
+msgstr ""
+
+#: admin/views/parts/regenerate.php:52
+msgid "No sizes are turned off, so there is nothing to delete."
+msgstr ""
+
+#: admin/views/parts/regenerate.php:59
+msgid "Unless you tick \"Also delete files of turned-off sizes\", no files are deleted: old files stay on disk, so images already placed in your posts keep working. Turned-off sizes are not created."
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/views/parts/regenerate.php:65
+#, php-format
+msgid "Regenerate %s image"
+msgid_plural "Regenerate %s images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/parts/regenerate.php:68
+msgid "Regenerate images progress"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:19
+msgid "Check an SVG file before you use it, and clean the SVG files already on the site. Cleaning removes everything an icon doesn't need and everything that could cause trouble on a page, without changing how it looks."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:28
+msgid "Check and clean an SVG"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:30
+msgid "Choose an SVG file:"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:34
+msgid "Or paste SVG code:"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:38
+msgid "Check and clean"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:48
+msgid "Original"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:52
+msgid "Cleaned"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:59
+msgid "Download the clean file"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:60
+msgid "Copy the clean code"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:65
+msgid "Add to the icon set"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:73
+msgid "as"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:81
+msgid "Create an icon set"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:82
+msgid "to add clean files to the icon library from here."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:87
+msgid "Both previews are shown as images, which never run code inside an SVG, so checking a suspicious file here is safe. Nothing is saved until you add the file to an icon set."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:91
+msgid "Clean existing SVG files"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:93
+msgid "There are no SVG files in the Media Library or the icon library yet."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:95
+msgid "Checks the SVG files already uploaded (Media Library and icon library) with today's rules, including unique ID names. Files uploaded with this plugin are usually clean already."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:97
+#: admin/views/parts/watermark-bulk.php:61
+msgid "What to do"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:100
+msgid "Check only"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:101
+msgid "Lists the files that would change (\"Updated\" counts them) and the files that fail the security check. Nothing is saved."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:105
+msgid "SVG files that need cleaning will be rewritten. Check a few of them on the site afterwards. Continue?"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:106
+msgid "Clean the files"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:107
+msgid "Rewrites the files that need it, at the same address. Files that fail the security check are never changed or deleted: they are listed, so you can check where they came from."
+msgstr ""
+
+#. translators: %s: number of SVG files.
+#: admin/views/parts/svg-cleanup.php:113
+#, php-format
+msgid "Start (%s SVG file)"
+msgid_plural "Start (%s SVG files)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/parts/svg-cleanup.php:116
+msgid "SVG cleanup progress"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:123
+msgid "Why SVG files are cleaned"
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:125
+msgid "Security: scripts, events and links to outside files are refused, so an SVG can never run code on your site."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:126
+msgid "No clashing styles: design programs put rules like .st0 { fill: red } in a <style> block, and on a page they change every SVG that uses the same class. The colors are kept on each shape instead, and the <style> block is removed."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:127
+msgid "No clashing IDs: gradients, masks and clip shapes are found by their ID, and many files use the same IDs (a, b, clip-path...). Every uploaded SVG gets its own ID names, so two icons on one page never borrow each other's gradient or shape."
+msgstr ""
+
+#: admin/views/parts/svg-cleanup.php:128
+msgid "Smaller files: comments, metadata and editor data (Illustrator, Inkscape, Sketch) are removed."
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:14
+msgid "SVG images stay sharp at any size and are usually tiny, which makes them ideal for logos and icons. WordPress doesn't allow them by default, because an SVG file can contain code."
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:22
+#: admin/views/tabs/icons.php:20
+msgid "SVG uploads"
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:26
+msgid "Allow administrators to upload SVG files to the Media Library"
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:28
+msgid "Other users (editors, authors...) can never upload SVG files. SVG files are saved like other uploads (in the year/month folders, if WordPress is set to use them). The icon library accepts SVG icons from administrators even when this is off."
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:34
+msgid "How every SVG is checked (uploads, icons and imports)"
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:36
+msgid "Refused: files with scripts, event handlers (onload, onclick...), javascript: links, links to other files or websites, embedded HTML (iframe, object...), outside style sheets, DOCTYPE or entity tricks that attack the server, compressed .svgz files, and files over 2 MB."
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:37
+msgid "Removed: the XML declaration, comments, metadata, editor data (Illustrator, Inkscape, Sketch), styles and unknown elements or attributes. Safe colors, strokes and fonts from the styles are kept as plain attributes, so your icons look the same."
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:38
+msgid "Only a list of known drawing elements and attributes is kept. A refused file is not uploaded, and the reason is shown."
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:39
+msgid "Every ID in the file gets a unique name, so two SVGs on one page never borrow each other's gradients, masks or clip shapes."
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:41
+msgid "What was cleaned is shown in the file's details in the Media Library."
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:42
+msgid "Check a file, or clean the SVG files uploaded before"
+msgstr ""
+
+#: admin/views/parts/svg-settings.php:44
+msgid "SVG files show a preview in the Media Library, like other images."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:22
+msgid "Find images that were uploaded more than once: the same file, byte for byte. Look at where each copy is used, then delete the copies you don't need."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:26
+#: admin/views/parts/tools-unused.php:35
+msgid "Scan the Media Library"
+msgstr ""
+
+#. translators: 1: images scanned, 2: all images.
+#: admin/views/parts/tools-duplicates.php:31
+#, php-format
+msgid "%1$s of %2$s images scanned."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:36
+msgid "New uploads are checked automatically."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:39
+msgid "What to scan"
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:42
+msgid "Only images not scanned yet"
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:46
+msgid "Scan all again"
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:47
+msgid "After files were changed outside WordPress, or with the image editor."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:50
+msgid "Nothing is changed or deleted by the scan. Reload this page afterwards to see the results."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:52
+msgid "Scan for duplicates"
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:53
+msgid "Duplicate scan progress"
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:58
+msgid "Duplicates found"
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:60
+#: admin/views/parts/tools-leftovers.php:63
+#: admin/views/parts/tools-unused.php:69
+msgid "Run a scan first."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:62
+msgid "No duplicates among the scanned images."
+msgstr ""
+
+#. translators: 1: number of groups, 2: number of extra copies.
+#: admin/views/parts/tools-duplicates.php:68
+#, php-format
+msgid "%1$s images were uploaded more than once: %2$s extra copies."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:74
+msgid "Usually you keep the copy that is used (or the oldest one) and delete the others. Deleting removes that copy and all its files, and can't be undone. Places that use a deleted copy show a broken image: insert the copy you keep there instead."
+msgstr ""
+
+#. translators: %s: image title.
+#: admin/views/parts/tools-duplicates.php:87
+#, php-format
+msgid "\"%s\" is used on your site (see the list under it). Deleting it leaves a broken image there. Delete this copy and all its files anyway?"
+msgstr ""
+
+#. translators: %s: image title.
+#: admin/views/parts/tools-duplicates.php:89
+#, php-format
+msgid "Delete this copy of \"%s\" and all its files? This can't be undone."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:97
+msgid "Oldest"
+msgstr ""
+
+#. translators: %s: upload date.
+#: admin/views/parts/tools-duplicates.php:111
+#, php-format
+msgid "uploaded %s"
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:125
+msgid "Not found anywhere on your site."
+msgstr ""
+
+#: admin/views/parts/tools-duplicates.php:130
+msgid "Delete this copy"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:18
+#: admin/views/parts/tools-unused.php:18
+msgid "Largest first"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:19
+#: admin/views/parts/tools-unused.php:19
+msgid "Oldest first"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:20
+msgid "By folder"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:33
+msgid "Find image files in your uploads folder that no Media Library item owns: old size files left after image sizes changed, WebP copies of deleted images, files of images removed outside WordPress. They take disk space but are not shown anywhere in the Media Library."
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:37
+msgid "Scan the upload folders"
+msgstr ""
+
+#. translators: 1: folders scanned, 2: all folders.
+#: admin/views/parts/tools-leftovers.php:42
+#, php-format
+msgid "%1$s of %2$s folders scanned."
+msgstr ""
+
+#. translators: %s: date and time.
+#: admin/views/parts/tools-leftovers.php:49
+#, php-format
+msgid "Last scan: %s."
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:53
+msgid "Only WordPress' year/month folders are scanned (for example uploads/2026/12), never other plugins' folders. Only image files are listed. The scan only reads: nothing is deleted. Reload this page afterwards to see the results."
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:55
+msgid "Scan for leftover files"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:56
+msgid "Leftover files scan progress"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:61
+#: admin/views/parts/tools-unused.php:67
+msgid "Results"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:65
+msgid "No leftover files found. Every image file belongs to a Media Library item."
+msgstr ""
+
+#. translators: 1: number of files, 2: disk space, e.g. "12 MB".
+#: admin/views/parts/tools-leftovers.php:71
+#, php-format
+msgid "%1$s leftover files, using %2$s of disk space."
+msgstr ""
+
+#. translators: %s: maximum number of files.
+#: admin/views/parts/tools-leftovers.php:81
+#, php-format
+msgid "Only the first %s files are listed. Delete some, then scan again to see the rest."
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:88
+#: admin/views/parts/tools-unused.php:101
+msgid "Before you delete:"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:89
+msgid "make a backup of your site. A deleted file can't be restored. Files still linked in your content, custom fields or settings can't be ticked; each file is checked again right before it is deleted. A theme or plugin that builds a file's address in its code can't be detected: if you are unsure about a file, leave it."
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:97
+#: admin/views/parts/tools-unused.php:119
+msgid "Sort:"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:111
+#: admin/views/parts/tools-unused.php:134
+msgid "Select all on this page"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:137
+msgid "main uploads folder"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:147
+msgid "Probably an old file of:"
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:151
+msgid "No Media Library item with this name."
+msgstr ""
+
+#. translators: %s: list of places, e.g. "the content of 2 posts or pages".
+#: admin/views/parts/tools-leftovers.php:157
+#, php-format
+msgid "Still linked in %s. Not deletable here."
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:167
+msgid "Delete the selected files permanently? This can't be undone."
+msgstr ""
+
+#: admin/views/parts/tools-leftovers.php:167
+msgid "Delete selected files"
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:14
+msgid "Copy your Media Toolkit settings to another site, or keep a backup of them."
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:18
+msgid "Export settings"
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:20
+msgid "Download a small .json file with all settings: image sizes (including WordPress' Thumbnail, Medium and Large), General Settings, WebP and Watermark. Images (including the watermark image) are not included."
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:27
+msgid "Download settings file"
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:33
+#: admin/views/parts/tools-settings.php:63
+msgid "Import settings"
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:35
+msgid "Choose a settings file exported from Media Toolkit, then tick what to import. The ticked parts replace the current settings on this site."
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:42
+msgid "Settings file (.json)"
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:47
+msgid "Import"
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:57
+msgid "Custom sizes that would replace a size of this site's theme or plugins are skipped. Imported sizes apply to new uploads; use Regenerate images for images already uploaded."
+msgstr ""
+
+#: admin/views/parts/tools-settings.php:61
+msgid "Replace the ticked settings on this site with the ones from the file?"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:20
+msgid "Newest first"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:31
+msgid "Find images that are not used anywhere on your site, to free disk space and tidy up the Media Library. You choose what to delete."
+msgstr ""
+
+#. translators: 1: images checked, 2: all images.
+#: admin/views/parts/tools-unused.php:40
+#, php-format
+msgid "%1$s of %2$s images checked."
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:47
+msgid "What to check"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:50
+msgid "Only images not checked yet"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:51
+msgid "For example new uploads."
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:55
+msgid "Check all again"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:56
+msgid "Recommended before cleaning up, when content changed since the last scan."
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:59
+msgid "The scan only reads: nothing is changed or deleted. It searches posts, pages, featured images, custom fields, page builder data, categories, widgets, theme settings and profile pictures. On big sites it can take a while. Reload this page afterwards to see the results."
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:61
+msgid "Scan for unused images"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:62
+msgid "Unused images scan progress"
+msgstr ""
+
+#. translators: 1: number of images, 2: disk space, e.g. "12 MB".
+#: admin/views/parts/tools-unused.php:75
+#, php-format
+msgid "%1$s unused images, using %2$s of disk space."
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/views/parts/tools-unused.php:86
+#, php-format
+msgid "Unused (%s)"
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/views/parts/tools-unused.php:93
+#, php-format
+msgid "Kept (%s)"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:102
+msgid "make a backup of your site. Deleting removes the image and all its files and can't be undone. Images used only by your theme's files, by plugins with their own database tables, or outside this site (newsletters, social media, other sites) are not found and are listed here: mark those \"Keep\". Each image is checked again right before it is deleted; one that is used by then is not deleted."
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:106
+msgid "Images you marked \"Keep\" are never listed as unused. Remove the mark to list them again (if they are still unused)."
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:110
+msgid "No images are marked \"Keep\"."
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:110
+msgid "No unused images among the checked images."
+msgstr ""
+
+#. translators: %s: post title.
+#: admin/views/parts/tools-unused.php:174
+#, php-format
+msgid "Uploaded to \"%s\" (not shown there)"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:185
+msgid "Remove \"Keep\" from selected"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:187
+msgid "Delete the selected images and all their files permanently? This can't be undone."
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:187
+msgid "Delete selected permanently"
+msgstr ""
+
+#: admin/views/parts/tools-unused.php:188
+msgid "Keep selected (used elsewhere)"
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:22
+msgid "Add the watermark to images you uploaded before, update it after changing the settings, or remove it."
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:27
+#: includes/watermark-warnings.php:30
+msgid "This server has no GD image library, which the watermark needs. Ask your hosting provider to turn on the PHP \"gd\" extension."
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:35
+msgid "No watermark is chosen yet, so watermarks can only be removed."
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:36
+#: admin/views/tabs/overview.php:118
+msgid "Choose a watermark"
+msgstr ""
+
+#. translators: 1: watermarked images, 2: all images, 3: images excluded by the admin.
+#: admin/views/parts/watermark-bulk.php:45
+#, php-format
+msgid "%1$s of %2$s images have a watermark. %3$s excluded by you."
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:51
+msgid "Change the watermark or the skip rules"
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:56
+msgid "\"Update all to the current settings\" is selected, to apply the settings you just saved to the images you already uploaded. Click Start below to run it."
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:64
+msgid "The watermark will be added to your images. A clean copy of each image is kept, so you can remove it later. Continue?"
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:65
+msgid "Add to images without a watermark"
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:66
+msgid "Images that already have one, and images skipped by the settings (logos, small images, excluded...), are left as they are."
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:70
+msgid "Every image will be updated to the current watermark settings. Continue?"
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:71
+msgid "Update all to the current settings"
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:72
+msgid "After changing the watermark, position, size, opacity or sizes. Also adds it where missing, and removes it from images that are now skipped."
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:76
+msgid "Remove all watermarks"
+msgstr ""
+
+#: admin/views/parts/watermark-bulk.php:77
+msgid "Puts the clean images back and deletes the clean copies."
+msgstr ""
+
+#. translators: %s: disk space used by the clean copies, e.g. "120 MB".
+#: admin/views/parts/watermark-bulk.php:85
+#, php-format
+msgid "Clean copies of watermarked images use %s of disk space (one file per image at most; none for large photos, whose original WordPress keeps, unless their original gets the watermark too). WebP copies of changed images are made again."
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/views/parts/watermark-bulk.php:94
+#, php-format
+msgid "Start (%s image)"
+msgid_plural "Start (%s images)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/parts/watermark-bulk.php:97
+msgid "Bulk watermark progress"
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:32
+msgid "Protection of the clean copies"
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:33
+msgid "The clean copies of watermarked images must never reach visitors, or the watermark would be useless. They are in a folder with a secret random name, and protected as below."
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:36
+msgid "There are no clean copies yet. Their folder is protected as soon as the first one is made."
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:43
+msgid "Folder lists are hidden: every folder has an empty index.php, so its address shows an empty page instead of the files (works on every server)."
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:44
+msgid "Some folders have no index.php yet, so a server that lists folders could show the files. Click \"Protect now\"."
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:47
+msgid "Your server ignores .htaccess files, so the clean copies can be opened by anyone who knows their address. Add the rule below to the server settings (or ask your hosting provider)."
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:52
+msgid "Opening the files is blocked: a .htaccess file denies every request (Apache and LiteSpeed servers)."
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:53
+msgid "The .htaccess file that blocks the files is missing. Click \"Protect now\"."
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:59
+msgid "Nginx rule (in the site's server block, before other location rules for images):"
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:62
+msgid "On IIS, deny all requests to the folder uploads/wp-media-toolkit/ with its backups-... subfolder (Request Filtering > Hidden Segments, or URL Authorization)."
+msgstr ""
+
+#. translators: 1: date and time, 2: error message.
+#: admin/views/parts/watermark-protect.php:72
+#, php-format
+msgid "Test from the web (%1$s) could not be done: %2$s. Some servers can't call themselves; try opening a clean copy's address in a private browser window instead."
+msgstr ""
+
+#. translators: %s: date and time.
+#: admin/views/parts/watermark-protect.php:76
+#, php-format
+msgid "Test from the web (%s): the clean copies CAN be opened by visitors: your server does not follow the .htaccess file. Ask your hosting provider to block every request to uploads/wp-media-toolkit/backups-... (on Nginx: the rule above)."
+msgstr ""
+
+#. translators: %s: date and time.
+#: admin/views/parts/watermark-protect.php:80
+#, php-format
+msgid "Test from the web (%s): the files are blocked, but the folder list of uploads/wp-media-toolkit/ shows the secret folder name. Click \"Protect now\"."
+msgstr ""
+
+#. translators: 1: date and time, 2: HTTP status code, e.g. 403.
+#: admin/views/parts/watermark-protect.php:84
+#, php-format
+msgid "Test from the web (%1$s): protected. A test file in the folder could not be opened (the server answered %2$s), and the folder name is not listed."
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:94
+msgid "Protect now"
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:96
+msgid "Test from the web"
+msgstr ""
+
+#: admin/views/parts/watermark-protect.php:98
+msgid "The test asks your own site for a small test file in the folder, like a visitor would, then deletes it. No other website is contacted."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:14
+msgid "Which images"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:17
+#: admin/views/parts/webp-settings.php:56
+#: admin/views/tabs/upload-rules.php:89
+msgid "Image types"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:20
+msgid "Image types to watermark"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:28
+msgid "Photos are usually JPEG. Logos, icons and graphics are often PNG, so PNG is off by default. GIF images are never watermarked (animations would be lost)."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:41
+msgid "Sizes that get the watermark"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:49
+#: admin/views/parts/webp-settings.php:83
+msgid "Main image file"
+msgstr ""
+
+#. translators: 1: width in px, 2: height in px.
+#: admin/views/parts/watermark-rules.php:51
+#: admin/views/parts/webp-settings.php:87
+#, php-format
+msgid "%1$s × %2$s px"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:52
+#: admin/views/parts/watermark-rules.php:53
+#: admin/views/parts/webp-settings.php:88
+#: admin/views/parts/webp-settings.php:89
+msgid "auto"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:62
+#: admin/views/parts/webp-settings.php:100
+msgid "Turned off in Image Sizes"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:65
+msgid "No watermark: large enough to be saved and reused"
+msgstr ""
+
+#. translators: %s: size limit in px, e.g. 300.
+#: admin/views/parts/watermark-rules.php:77
+#, php-format
+msgid "Some sizes larger than %s px are unticked (marked above), so they stay without a watermark. Themes list every size of an image in the page code, so browsers load them on some screens, and anyone can open or save them. Tick them unless you want that."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:84
+msgid "Small sizes such as the 150 × 150 thumbnail are usually left clean. Files too small for a readable watermark are skipped anyway."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:88
+msgid "Full-size original"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:92
+msgid "Also watermark the full-size original of big photos"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:95
+msgid "For photos larger than the \"Large images\" limit (General Settings), WordPress keeps the photo as uploaded next to the copy your pages show, e.g. photo.jpg next to photo-scaled.jpg. Pages never show it, but anyone can open it by removing \"-scaled\" from an image address."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:98
+msgid "When ticked, it gets the watermark too, and its clean copy is kept in the protected backups folder instead (as large as the photo). Big photos need more server memory: a file that doesn't fit is listed and keeps no watermark. For photos you already uploaded, run Bulk watermark > Update."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:103
+msgid "Skip these images"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:106
+msgid "Images that never get a watermark"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:108
+msgid "Smaller than"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:109
+msgid "Minimum width"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:112
+msgid "Minimum height"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:114
+msgid "px (width × height): logos, icons, buttons"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:119
+msgid "Banner-shaped images: 3 times wider than tall (or taller than wide), or more"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:123
+msgid "File name contains one of these words:"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:125
+msgid "Separate with commas. Not case-sensitive. Example: \"site-logo.png\" contains \"logo\"."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:129
+msgid "Always skipped"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:131
+msgid "The site logo, site icon, header image and background image (set in Appearance or the Customizer), and images cropped for them. An image that becomes one of these has its watermark removed."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:132
+msgid "Images you exclude: open an image in the Media Library and tick \"Don't add a watermark\", or select images in the list view and use the bulk action \"Exclude from watermark\"."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:140
+#: admin/views/parts/webp-settings.php:120
+msgid "How it works"
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:142
+msgid "You can remove the watermark at any time (Bulk watermark > Remove). For large photos, WordPress keeps the clean original upload anyway; for other images, one clean copy of the main file is kept in a hidden folder. The sizes are not copied: they are made again from the clean image when needed."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:143
+msgid "An image never gets two watermarks: when you change these settings and update, the new watermark is drawn on a clean version of the image."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:144
+msgid "WebP copies are made again from the watermarked files. Regenerate images keeps the watermark."
+msgstr ""
+
+#: admin/views/parts/watermark-rules.php:145
+msgid "To edit or crop a watermarked image with WordPress' image editor, first tick \"Don't add a watermark\" on the image (this removes it), edit the image, then untick it and run Bulk watermark > Add."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:57
+msgid "Add your name, logo or website address to your images, so they are credited when shared."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:72
+msgid "\"Add on upload\" is on, but new uploads don't get a watermark yet."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:89
+msgid "Add on upload"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:93
+msgid "Add the watermark to images when they are uploaded"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:95
+msgid "For images you already uploaded, use Bulk watermark."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:100
+msgid "Tell me when a new upload doesn't get the watermark, and why"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:103
+msgid "Shown once in Media > Library, for example \"PNG is not ticked in Image types\" or \"smaller than the minimum size\"."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:110
+msgid "Watermark type"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:111
+msgid "Text"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:112
+msgid "Image (e.g. your logo)"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:117
+msgid "Watermark text"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:122
+msgid "Font"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:129
+msgid "Color"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:130
+msgid "Bold"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:131
+msgid "Shadow"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:133
+msgid "The shadow keeps white text readable on light photos."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:139
+msgid "Upload a different image"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:139
+msgid "Upload image"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:143
+msgid "PNG, JPEG or WebP. A PNG with a transparent background works best. The image is kept in the plugin's own folder, not in the Media Library, and is saved when you click Save Changes."
+msgstr ""
+
+#. translators: %s: link to the old watermark image in the Media Library.
+#: admin/views/parts/watermark-settings.php:149
+#, php-format
+msgid "Your watermark image was copied out of the Media Library. The Media Library item %s is not used any more: you can delete it if nothing else uses it."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:159
+#: admin/views/parts/watermark-settings.php:162
+msgid "Position"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:177
+msgid "Width of the watermark, as a share of each image's width, so it fits every size."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:181
+msgid "Opacity"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:185
+msgid "100% = solid. Lower values let the photo show through."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:189
+msgid "Margin"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:192
+msgid "Distance from the edges, as a share of the image width."
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:199
+msgid "Preview"
+msgstr ""
+
+#: admin/views/parts/watermark-settings.php:208
+msgid "Updates as you change the settings. Your newest image is used as the example."
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:20
+msgid "Create WebP copies for images you uploaded before WebP conversion was turned on, or that are missing copies."
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:25
+#: admin/views/parts/webp-settings.php:21
+msgid "This server can't create WebP images: its PHP image library (GD or Imagick) has no WebP support. Ask your hosting provider to turn it on."
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:28
+msgid "There are no images of the chosen types in the Media Library."
+msgstr ""
+
+#. translators: 1: images with WebP copies, 2: images that can be converted, 3: image types, e.g. "JPEG, PNG".
+#: admin/views/parts/webp-convert.php:34
+#, php-format
+msgid "%1$s of %2$s images (%3$s) already have WebP copies."
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:40
+msgid "Change types, sizes or quality"
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:44
+msgid "What to convert"
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:47
+msgid "Only missing copies"
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:48
+msgid "Fast. Converts files that have no WebP copy yet, or that changed since their copy was made."
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:52
+msgid "Convert all again"
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:53
+msgid "Slower. Makes every WebP copy again. Use after changing the WebP quality."
+msgstr ""
+
+#: admin/views/parts/webp-convert.php:58
+msgid "Your original files are not changed. A copy is kept only when it is smaller than the original. Sizes unticked in Settings are skipped."
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/views/parts/webp-convert.php:64
+#, php-format
+msgid "Convert %s image"
+msgid_plural "Convert %s images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/parts/webp-convert.php:67
+msgid "WebP conversion progress"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:16
+msgid "Save a WebP copy of your images. WebP files are usually 25-35% smaller than JPEG or PNG, so pages load faster."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:31
+msgid "Convert on upload"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:35
+msgid "Create WebP copies when images are uploaded"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:37
+msgid "Also runs when you regenerate images (Image Sizes > Regenerate images)."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:41
+msgid "Show to visitors"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:45
+msgid "Show the WebP copies to visitors instead of the JPEG/PNG files"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:48
+msgid "Image addresses in your pages are changed to the WebP copy when an up-to-date copy exists. Works on any server. Your posts are not changed: turn this off to go back to the original files."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:51
+msgid "All current browsers show WebP. Social share images (og:image) keep the original file. If you use a page cache plugin, clear its cache after changing this."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:59
+msgid "Image types to convert"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:67
+msgid "GIF images are not converted: animated GIFs would lose their animation."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:71
+#: admin/views/parts/webp-settings.php:79
+msgid "Sizes to convert"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:106
+msgid "Small sizes such as the 150 × 150 thumbnail save very little. Unticking a size keeps the WebP copies already made; new ones are no longer created."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:110
+msgid "Quality"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:113
+msgid "Change it in General Settings"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:114
+msgid "WebP copies use the WebP quality set in General Settings (WordPress default: 86)."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:122
+msgid "Your original files are kept. A WebP copy is saved next to the image and each of its sizes, for example photo-300x200.jpg.webp."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:123
+msgid "A copy is kept only when it is smaller than the original file."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:124
+msgid "When you delete an image from the Media Library, its WebP copies are deleted too."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:125
+msgid "Images uploaded before you turn this on are not converted automatically: use Convert existing images."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:127
+msgid "Visitors are shown the WebP copies. Images without a copy keep their original file."
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:129
+msgid "Visitors don't see the WebP copies yet:"
+msgstr ""
+
+#: admin/views/parts/webp-settings.php:129
+msgid "turn on \"Show to visitors\" above."
+msgstr ""
+
+#. translators: 1: number of images, 2: disk space saved, e.g. "12.5 MB".
+#: admin/views/parts/webp-settings.php:139
+#, php-format
+msgid "%1$s image has WebP copies, %2$s smaller in total."
+msgid_plural "%1$s images have WebP copies, %2$s smaller in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/parts/webp-settings.php:144
+msgid "No images have WebP copies yet."
+msgstr ""
+
+#. translators: %s: image title.
+#: admin/views/replace.php:33
+#, php-format
+msgid "Replace file: %s"
+msgstr ""
+
+#: admin/views/replace.php:37
+msgid "Back to the Media Library"
+msgstr ""
+
+#: admin/views/replace.php:38
+msgid "Edit image"
+msgstr ""
+
+#: admin/views/replace.php:45
+msgid "If you still see the old picture on your site, your browser (or a cache plugin / CDN) is showing a saved copy: reload the page, or clear the cache."
+msgstr ""
+
+#. translators: %s: number of files.
+#: admin/views/replace.php:50
+#, php-format
+msgid "%s older size file has other dimensions than the new ones. It was kept, so pages that use it don't break; it still shows the old picture."
+msgid_plural "%s older size files have other dimensions than the new ones. They were kept, so pages that use them don't break; they still show the old picture."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/replace.php:60
+msgid "Current file"
+msgstr ""
+
+#: admin/views/replace.php:65
+msgid "File name"
+msgstr ""
+
+#: admin/views/replace.php:67
+msgid "Type"
+msgstr ""
+
+#: admin/views/replace.php:81
+msgid "Upload the new version"
+msgstr ""
+
+#: admin/views/replace.php:87
+msgid "New file"
+msgstr ""
+
+#. translators: 1: file type, e.g. "JPG", 2: largest upload, e.g. "64 MB".
+#: admin/views/replace.php:94
+#, php-format
+msgid "Same type only: a %1$s image. At most %2$s."
+msgstr ""
+
+#: admin/views/replace.php:104
+msgid "What happens"
+msgstr ""
+
+#: admin/views/replace.php:106
+msgid "Stays the same: the file name and address, the title, alt text, caption and description, and every page, post and featured image that uses it."
+msgstr ""
+
+#: admin/views/replace.php:107
+msgid "The sizes are created again from the new file. The WebP copies and the watermark are made again too, and your General Settings apply (for example \"Remove photo data\")."
+msgstr ""
+
+#: admin/views/replace.php:108
+msgid "If the new picture has another shape, some sizes get other dimensions and new file names. The old size files are kept, so pages that use them don't break, but they show the old picture until you insert the image again."
+msgstr ""
+
+#: admin/views/replace.php:109
+msgid "The name of the file you upload doesn't matter: it is saved under the current name."
+msgstr ""
+
+#. translators: %s: number of files.
+#: admin/views/replace.php:116
+#, php-format
+msgid "%s file of an earlier version is still on disk."
+msgid_plural "%s files of earlier versions are still on disk."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/tabs/avif.php:14
+msgid "GD library (used first by this plugin)"
+msgstr ""
+
+#: admin/views/tabs/avif.php:16
+msgid "Needs PHP 8.1 or later with AVIF support built into GD."
+msgstr ""
+
+#: admin/views/tabs/avif.php:19
+msgid "Imagick library"
+msgstr ""
+
+#: admin/views/tabs/avif.php:21
+msgid "Needs ImageMagick with an AVIF encoder."
+msgstr ""
+
+#: admin/views/tabs/avif.php:24
+msgid "WordPress can save AVIF files"
+msgstr ""
+
+#: admin/views/tabs/avif.php:26
+msgid "Needs WordPress 6.5 or later and one of the libraries above."
+msgstr ""
+
+#: admin/views/tabs/avif.php:31
+msgid "Coming soon."
+msgstr ""
+
+#: admin/views/tabs/avif.php:32
+msgid "AVIF conversion is planned for a later version. Nothing on this tab changes your images yet."
+msgstr ""
+
+#: admin/views/tabs/avif.php:35
+msgid "What is planned"
+msgstr ""
+
+#: admin/views/tabs/avif.php:36
+msgid "AVIF is a newer image format than WebP: photos are usually smaller again at the same quality. It will work like WebP Conversion:"
+msgstr ""
+
+#: admin/views/tabs/avif.php:38
+msgid "AVIF copies made next to your JPEG and PNG files on upload, kept only when smaller. Your original files are never changed."
+msgstr ""
+
+#: admin/views/tabs/avif.php:39
+msgid "Convert images you already uploaded, in bulk."
+msgstr ""
+
+#: admin/views/tabs/avif.php:40
+msgid "Show the AVIF copy to visitors, with the WebP or original file for browsers that can't show AVIF."
+msgstr ""
+
+#: admin/views/tabs/avif.php:42
+msgid "Making AVIF files is much slower than WebP and only works on servers that support it (see below)."
+msgstr ""
+
+#: admin/views/tabs/avif.php:44
+msgid "Can this server make AVIF files?"
+msgstr ""
+
+#. translators: %s: PHP version, e.g. 8.2.29.
+#: admin/views/tabs/avif.php:65
+#, php-format
+msgid "This server runs PHP %s. Ask your hosting provider if AVIF support is missing."
+msgstr ""
+
+#: admin/views/tabs/icons.php:16
+msgid "Icon library"
+msgstr ""
+
+#: admin/views/tabs/icons.php:17
+#: includes/icons.php:36
+msgid "Icon sets"
+msgstr ""
+
+#: admin/views/tabs/icons.php:18
+msgid "Export / Import"
+msgstr ""
+
+#: admin/views/tabs/image-sizes.php:15
+msgid "All sizes"
+msgstr ""
+
+#: admin/views/tabs/image-sizes.php:17
+msgid "Add a custom size"
+msgstr ""
+
+#: admin/views/tabs/overview.php:52
+msgid "Off"
+msgstr ""
+
+#: admin/views/tabs/overview.php:55
+msgid "Your Media Library at a glance."
+msgstr ""
+
+#: admin/views/tabs/overview.php:61
+msgid "in the Media Library (SVG files not counted)"
+msgstr ""
+
+#: admin/views/tabs/overview.php:62
+msgid "Open the Media Library"
+msgstr ""
+
+#: admin/views/tabs/overview.php:66
+msgid "Space saved"
+msgstr ""
+
+#: admin/views/tabs/overview.php:68
+msgid "smaller pages for visitors, thanks to the WebP copies"
+msgstr ""
+
+#: admin/views/tabs/overview.php:70
+msgid "Shown to visitors:"
+msgstr ""
+
+#. translators: 1: images with WebP copies, 2: images that can be converted.
+#: admin/views/tabs/overview.php:83
+#, php-format
+msgid "%1$s of %2$s JPEG/PNG images have WebP copies"
+msgstr ""
+
+#: admin/views/tabs/overview.php:89
+msgid "Convert on upload:"
+msgstr ""
+
+#: admin/views/tabs/overview.php:90
+msgid "WebP settings"
+msgstr ""
+
+#. translators: 1: watermarked images, 2: images of the chosen types.
+#: admin/views/tabs/overview.php:101
+#, php-format
+msgid "%1$s of %2$s images of the chosen types are watermarked"
+msgstr ""
+
+#. translators: 1: number of excluded images, 2: disk space of the backups, e.g. "120 MB".
+#: admin/views/tabs/overview.php:111
+#, php-format
+msgid "Excluded by you: %1$s · Backups: %2$s"
+msgstr ""
+
+#: admin/views/tabs/overview.php:117
+msgid "Add on upload:"
+msgstr ""
+
+#: admin/views/tabs/overview.php:118
+#: admin/views/tabs/watermark.php:14
+msgid "Bulk watermark"
+msgstr ""
+
+#. translators: 1: images with alt text, 2: all images.
+#: admin/views/tabs/overview.php:129
+#, php-format
+msgid "%1$s of %2$s images have alt text (icons not counted)"
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/views/tabs/overview.php:138
+#, php-format
+msgid "%s image without alt text"
+msgid_plural "%s images without alt text"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/tabs/overview.php:142
+msgid "Add the missing alt text"
+msgstr ""
+
+#. translators: %s: number of icon sets.
+#: admin/views/tabs/overview.php:152
+#, php-format
+msgid "icons in %s set"
+msgid_plural "icons in %s sets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/tabs/overview.php:155
+msgid "SVG uploads:"
+msgstr ""
+
+#: admin/views/tabs/overview.php:156
+msgid "Open the icon library"
+msgstr ""
+
+#: admin/views/tabs/overview.php:160
+msgid "Image sizes"
+msgstr ""
+
+#. translators: 1: sizes turned on, 2: all sizes.
+#: admin/views/tabs/overview.php:165
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: admin/views/tabs/overview.php:171
+msgid "sizes are created for each upload"
+msgstr ""
+
+#. translators: 1: sizes turned off, 2: custom sizes.
+#: admin/views/tabs/overview.php:176
+#, php-format
+msgid "Turned off: %1$s · Custom: %2$s"
+msgstr ""
+
+#: admin/views/tabs/overview.php:182
+msgid "Manage image sizes"
+msgstr ""
+
+#: admin/views/tabs/tools.php:13
+msgid "Export / import settings"
+msgstr ""
+
+#: admin/views/tabs/tools.php:14
+msgid "Duplicate images"
+msgstr ""
+
+#: admin/views/tabs/tools.php:15
+msgid "Unused images"
+msgstr ""
+
+#: admin/views/tabs/tools.php:16
+msgid "Leftover files"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:27
+msgid "Control which images can be uploaded to the Media Library, and how WordPress saves them."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:34
+msgid "Image quality"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:36
+msgid "Quality WordPress uses when it saves the image sizes (thumbnails, medium, large...). Lower means smaller files; 100 is the best quality. Leave empty to use the WordPress default. The file you upload is not changed."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:40
+msgid "JPEG quality"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:43
+msgid "WordPress default: 82"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:47
+msgid "WebP quality"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:50
+msgid "WordPress default: 86"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:55
+msgid "Large images"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:57
+msgid "When you upload a very large photo, WordPress makes a smaller \"-scaled\" copy and uses it on your site instead. The original file is kept."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:61
+#: admin/views/tabs/upload-rules.php:64
+msgid "Large-image limit"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:67
+msgid "WordPress default (2560 px)"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:71
+msgid "Custom:"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:73
+msgid "Limit in pixels"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:78
+msgid "Off: always use the original image"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:81
+msgid "The limit is for the longer side (width or height). Images smaller than the limit are not changed."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:86
+#: admin/views/tabs/upload-rules.php:92
+msgid "Allowed image types"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:99
+msgid "Needs WordPress 6.5 or later."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:101
+msgid "Your server can't create image sizes for this type: only the original file is saved."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:107
+msgid "Unticked types can't be uploaded. Images already in the Media Library are not affected. SVG is not offered here: SVG files can contain code. Administrators can allow SVG on the SVG & Icons tab, where every SVG is checked and cleaned."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:113
+msgid "File size and dimensions"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:115
+msgid "Images outside these limits are refused when uploaded, with a message saying why. Leave a field empty for no limit. Other files (PDFs, videos...) are not checked."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:119
+msgid "Maximum file size"
+msgstr ""
+
+#. translators: %s: largest file the server accepts, e.g. "64 MB".
+#: admin/views/tabs/upload-rules.php:126
+#, php-format
+msgid "Your server accepts files up to %s, whatever you set here."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:134
+msgid "Minimum size"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:136
+#: admin/views/tabs/upload-rules.php:145
+msgid "Width"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:138
+#: admin/views/tabs/upload-rules.php:147
+msgid "Height"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:143
+msgid "Maximum size"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:150
+msgid "Bigger images are refused, not resized. To shrink big images automatically instead, use the large-image limit above."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:156
+msgid "File names, titles and alt text"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:158
+msgid "For new uploads only. Files already in the Media Library keep their names, titles and alt text."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:162
+msgid "File names"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:166
+msgid "Clean file names: lowercase, no spaces, accents or special characters"
+msgstr ""
+
+#. translators: 1: example file name, 2: the cleaned file name.
+#: admin/views/tabs/upload-rules.php:172
+#, php-format
+msgid "Example: %1$s is saved as %2$s. Applies to every uploaded file (images, PDFs...), not to icons of the icon library."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:181
+msgid "Title"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:185
+msgid "Make a readable title from the file name"
+msgstr ""
+
+#. translators: 1: title WordPress would use, 2: the readable title.
+#: admin/views/tabs/upload-rules.php:191
+#, php-format
+msgid "WordPress uses the file name as the title (%1$s); this makes it %2$s. A title saved in the photo itself (e.g. by Lightroom) is kept."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:204
+msgid "Use the title as alt text when an image has none"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:207
+msgid "Not for camera, phone and screenshot names such as \"IMG_1234\" or \"Screenshot 2026-12-25\": they don't describe the picture, so the alt text stays empty for you to write. Alt text from a file name is a start; a real description is better for visitors who can't see the image."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:213
+msgid "Photo data (EXIF)"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:215
+msgid "Photos from phones and cameras carry hidden data: often the exact place where they were taken (GPS), the camera and its serial number, dates and editing software. Anyone who downloads the image can read it."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:219
+msgid "Remove photo data"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:223
+msgid "Remove location, camera, dates and other hidden data from uploaded photos (JPEG, PNG, WebP)"
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:225
+msgid "No quality loss: the picture is not saved again, only the hidden data is cut out of the file. The orientation (so phone photos stay upright) and the color profile are kept. The camera details shown in the image details are read by WordPress before the data is removed. New uploads only."
+msgstr ""
+
+#: admin/views/tabs/upload-rules.php:230
+msgid "Keep the author and copyright"
+msgstr ""
+
+#: admin/views/tabs/watermark.php:13
+#: admin/views/tabs/webp.php:13
+msgid "Settings"
+msgstr ""
+
+#: admin/watermark-protect.php:56
+msgid "The folder for the clean copies could not be created (check file permissions)."
+msgstr ""
+
+#: admin/watermark-protect.php:65
+msgid "The test file could not be written (check file permissions)."
+msgstr ""
+
+#: admin/watermark-warnings.php:27
+msgid "Open the Watermark settings"
+msgstr ""
+
+#: admin/watermark-warnings.php:34
+msgid "Watermark is on, but new uploads don't get it."
+msgstr ""
+
+#. translators: %s: number of images.
+#: admin/watermark-warnings.php:61
+#, php-format
+msgid "The watermark was not added to %s image you uploaded:"
+msgid_plural "The watermark was not added to %s images you uploaded:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/watermark-warnings.php:66
+msgid "If an image should have it, change the rule, then click \"Add watermark\" under the image (list view) or use Bulk watermark."
+msgstr ""
+
+#: admin/watermark-warnings.php:68
+msgid "To stop these messages, untick \"Tell me when a new upload doesn't get the watermark\" on the Watermark tab."
+msgstr ""
+
+#: admin/watermark-warnings.php:86
+msgid "no watermark was ready when it was uploaded"
+msgstr ""
+
+#. translators: %s: image type, e.g. "PNG".
+#: admin/watermark-warnings.php:90
+#, php-format
+msgid "%s is not ticked in \"Image types\""
+msgstr ""
+
+#. translators: 1: minimum width, 2: minimum height (px).
+#: admin/watermark-warnings.php:94
+#, php-format
+msgid "smaller than the minimum size (%1$s × %2$s px)"
+msgstr ""
+
+#: admin/watermark-warnings.php:97
+msgid "banner-shaped (3 times wider than tall, or taller than wide)"
+msgstr ""
+
+#. translators: %s: the skip word found in the file name, e.g. "logo".
+#: admin/watermark-warnings.php:102
+#, php-format
+msgid "the file name contains \"%s\""
+msgstr ""
+
+#: admin/watermark-warnings.php:102
+msgid "the file name contains a skip word"
+msgstr ""
+
+#: admin/watermark.php:119
+msgid "Please choose a PNG, JPEG or WebP image."
+msgstr ""
+
+#: admin/watermark.php:120
+msgid "This file is too big (more than 20 MB)."
+msgstr ""
+
+#: admin/watermark.php:121
+msgid "This image could not be read. Please try another file."
+msgstr ""
+
+#: includes/duplicates.php:147
+#: includes/regenerate.php:187
+#: includes/watermark-apply.php:139
+#: includes/webp-convert.php:77
+msgid "The image file is missing on the server."
+msgstr ""
+
+#: includes/folders.php:37
+msgid "Edit folder"
+msgstr ""
+
+#: includes/folders.php:38
+msgid "View folder"
+msgstr ""
+
+#: includes/folders.php:39
+msgid "Update folder"
+msgstr ""
+
+#: includes/folders.php:41
+msgid "New folder name"
+msgstr ""
+
+#: includes/folders.php:42
+msgid "Parent folder"
+msgstr ""
+
+#: includes/folders.php:43
+msgid "Parent folder:"
+msgstr ""
+
+#: includes/folders.php:44
+msgid "Search folders"
+msgstr ""
+
+#: includes/folders.php:45
+msgid "No folders found."
+msgstr ""
+
+#: includes/folders.php:46
+msgid "No folders"
+msgstr ""
+
+#: includes/folders.php:47
+msgid "&larr; Go to Folders"
+msgstr ""
+
+#: includes/folders.php:48
+msgid "Folders list"
+msgstr ""
+
+#: includes/gallery.php:54
+msgid "Gallery: this image group does not exist."
+msgstr ""
+
+#: includes/groups.php:34
+msgid "Image Group"
+msgstr ""
+
+#: includes/groups.php:36
+msgid "All groups"
+msgstr ""
+
+#: includes/groups.php:37
+msgid "Edit group"
+msgstr ""
+
+#: includes/groups.php:38
+msgid "View group"
+msgstr ""
+
+#: includes/groups.php:39
+msgid "Update group"
+msgstr ""
+
+#: includes/groups.php:40
+msgid "Add new group"
+msgstr ""
+
+#: includes/groups.php:41
+msgid "New group name"
+msgstr ""
+
+#: includes/groups.php:42
+msgid "Search groups"
+msgstr ""
+
+#: includes/groups.php:43
+msgid "No groups found."
+msgstr ""
+
+#: includes/groups.php:44
+msgid "No groups"
+msgstr ""
+
+#: includes/groups.php:45
+msgid "&larr; Go to Image Groups"
+msgstr ""
+
+#: includes/groups.php:46
+msgid "Groups list"
+msgstr ""
+
+#: includes/groups.php:47
+msgid "Groups list navigation"
+msgstr ""
+
+#: includes/icons.php:162
+msgid "Please enter a name for the icon set."
+msgstr ""
+
+#: includes/icons.php:189
+msgid "The icon set does not exist."
+msgstr ""
+
+#: includes/icons.php:193
+msgid "Only SVG, PNG, JPEG and WebP files can be icons."
+msgstr ""
+
+#: includes/icons.php:197
+msgid "Icons can be at most 2 MB."
+msgstr ""
+
+#: includes/image-sizes.php:86
+msgid "No crop (keep proportions)"
+msgstr ""
+
+#: includes/image-sizes.php:87
+msgid "Crop: center"
+msgstr ""
+
+#: includes/image-sizes.php:88
+msgid "Crop: top"
+msgstr ""
+
+#: includes/image-sizes.php:89
+msgid "Crop: bottom"
+msgstr ""
+
+#: includes/image-sizes.php:90
+msgid "Crop: left"
+msgstr ""
+
+#: includes/image-sizes.php:91
+msgid "Crop: right"
+msgstr ""
+
+#: includes/image-sizes.php:92
+msgid "Crop: top left"
+msgstr ""
+
+#: includes/image-sizes.php:93
+msgid "Crop: top right"
+msgstr ""
+
+#: includes/image-sizes.php:94
+msgid "Crop: bottom left"
+msgstr ""
+
+#: includes/image-sizes.php:95
+msgid "Crop: bottom right"
+msgstr ""
+
+#: includes/image-sizes.php:270
+msgid "Thumbnail"
+msgstr ""
+
+#: includes/image-sizes.php:271
+msgid "Medium"
+msgstr ""
+
+#: includes/image-sizes.php:272
+msgid "Medium Large"
+msgstr ""
+
+#: includes/image-sizes.php:273
+msgid "Large"
+msgstr ""
+
+#: includes/image-sizes.php:274
+msgid "Extra Large (1536)"
+msgstr ""
+
+#: includes/image-sizes.php:275
+msgid "Extra Large (2048)"
+msgstr ""
+
+#: includes/regenerate.php:130
+msgid "The watermark was removed: this image is now skipped by the watermark settings, or no watermark is chosen."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/regenerate.php:136
+#, php-format
+msgid "Watermark not added again: %s"
+msgstr ""
+
+#. translators: %s: list of file names.
+#: includes/regenerate.php:159
+#, php-format
+msgid "Kept because still used in a post, custom field or setting: %s"
+msgstr ""
+
+#. translators: %s: list of file names.
+#: includes/regenerate.php:166
+#, php-format
+msgid "Could not be deleted (check file permissions): %s"
+msgstr ""
+
+#: includes/regenerate.php:190
+msgid "This server can't resize this type of image."
+msgstr ""
+
+#: includes/svg-report.php:53
+msgid "Removed the XML declaration (not needed)"
+msgstr ""
+
+#: includes/svg-report.php:56
+msgid "Removed the DOCTYPE (not needed)"
+msgstr ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:60
+#, php-format
+msgid "Removed %s comment"
+msgid_plural "Removed %s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:62
+#, php-format
+msgid "Removed %s piece of editor data (Illustrator, Inkscape, Sketch...)"
+msgid_plural "Removed %s pieces of editor data (Illustrator, Inkscape, Sketch...)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:64
+#, php-format
+msgid "Removed %s metadata block"
+msgid_plural "Removed %s metadata blocks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:66
+#, php-format
+msgid "Removed %s <style> block, so its rules can't change other SVGs on the page"
+msgid_plural "Removed %s <style> blocks, so their rules can't change other SVGs on the page"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:68
+#, php-format
+msgid "Kept %s color or stroke value from the styles as a plain attribute"
+msgid_plural "Kept %s color and stroke values from the styles as plain attributes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:70
+#, php-format
+msgid "Removed %s unknown or unneeded element"
+msgid_plural "Removed %s unknown or unneeded elements"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:72
+#, php-format
+msgid "Removed %s unneeded attribute (class names, data...)"
+msgid_plural "Removed %s unneeded attributes (class names, data...)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:74
+#, php-format
+msgid "Removed %s link, kept its drawing"
+msgid_plural "Removed %s links, kept their drawing"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number.
+#: includes/svg-report.php:76
+#, php-format
+msgid "Gave %s ID a unique name, so it can't clash with other SVGs"
+msgid_plural "Gave %s IDs a unique name, so they can't clash with other SVGs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/svg-report.php:84
+msgid "Added a viewBox, so it scales to any size"
+msgstr ""
+
+#: includes/svg-report.php:178
+msgid "The file is missing."
+msgstr ""
+
+#. translators: %s: reason, e.g. "it contains a <script> element".
+#: includes/svg-report.php:189
+#, php-format
+msgid "Fails the security check (%s). The file was not changed: check where it came from, and delete it if it is not yours."
+msgstr ""
+
+#: includes/svg-report.php:195
+msgid "Already clean."
+msgstr ""
+
+#: includes/svg-report.php:200
+msgid "Small changes in the file's layout"
+msgstr ""
+
+#. translators: %s: list of changes.
+#: includes/svg-report.php:205
+#, php-format
+msgid "Would change: %s."
+msgstr ""
+
+#. translators: %s: list of changes.
+#: includes/svg-report.php:222
+#, php-format
+msgid "Cleaned: %s."
+msgstr ""
+
+#. translators: %s: size, e.g. "2 MB".
+#: includes/svg-sanitize.php:45
+#, php-format
+msgid "the file is larger than %s"
+msgstr ""
+
+#: includes/svg-sanitize.php:48
+msgid "compressed SVG files (.svgz) are not accepted"
+msgstr ""
+
+#: includes/svg-sanitize.php:57
+msgid "it contains a DOCTYPE or entity declaration, which can be used to attack the server"
+msgstr ""
+
+#: includes/svg-sanitize.php:62
+#: includes/svg-sanitize.php:66
+msgid "it is not a valid SVG file"
+msgstr ""
+
+#: includes/svg-sanitize.php:69
+msgid "it has too many elements"
+msgstr ""
+
+#: includes/svg-sanitize.php:98
+msgid "nothing is left to show after removing the unsafe parts"
+msgstr ""
+
+#: includes/svg-sanitize.php:185
+msgid "it loads an outside style sheet"
+msgstr ""
+
+#. translators: %s: element name, e.g. "<script>".
+#: includes/svg-sanitize.php:195
+#, php-format
+msgid "it contains a %s element"
+msgstr ""
+
+#: includes/svg-sanitize.php:198
+msgid "it contains HTML"
+msgstr ""
+
+#: includes/svg-sanitize.php:206
+msgid "it has an animation that changes a link or an event"
+msgstr ""
+
+#. translators: %s: attribute name, e.g. "onload".
+#: includes/svg-sanitize.php:233
+#, php-format
+msgid "it has an event attribute (%s) that can run code"
+msgstr ""
+
+#: includes/svg-sanitize.php:237
+msgid "it contains code in an attribute"
+msgstr ""
+
+#: includes/svg-sanitize.php:244
+msgid "it links to another file or website"
+msgstr ""
+
+#: includes/svg-sanitize.php:249
+msgid "it contains embedded data in an attribute"
+msgstr ""
+
+#: includes/svg-sanitize.php:255
+msgid "it loads something from outside the file"
+msgstr ""
+
+#: includes/svg-sanitize.php:270
+msgid "its styles contain code or tricks"
+msgstr ""
+
+#: includes/svg-sanitize.php:274
+msgid "its styles load something from outside the file"
+msgstr ""
+
+#: includes/svg-sanitize.php:299
+msgid "it is nested too deeply"
+msgstr ""
+
+#: includes/svg.php:99
+msgid "SVG files can only be uploaded by administrators, when SVG uploads are turned on (Media > Media Toolkit > SVG & Icons)."
+msgstr ""
+
+#. translators: %s: reason, e.g. "it contains a <script> element".
+#: includes/svg.php:107
+#, php-format
+msgid "This SVG file was refused for security reasons: %s."
+msgstr ""
+
+#: includes/svg.php:113
+msgid "The SVG file could not be cleaned (check file permissions)."
+msgstr ""
+
+#. translators: %s: image type, e.g. GIF.
+#: includes/upload-checks.php:75
+#, php-format
+msgid "%s images can't be uploaded on this site."
+msgstr ""
+
+#. translators: 1: file size of the image, 2: largest size allowed. Both like "2.5 MB".
+#: includes/upload-checks.php:86
+#, php-format
+msgid "This image is %1$s. The largest image you can upload is %2$s."
+msgstr ""
+
+#. translators: %s: number of pixels.
+#: includes/upload-checks.php:123
+#, php-format
+msgid "at least %s px wide"
+msgstr ""
+
+#. translators: %s: number of pixels.
+#: includes/upload-checks.php:127
+#, php-format
+msgid "at least %s px high"
+msgstr ""
+
+#. translators: %s: number of pixels.
+#: includes/upload-checks.php:131
+#, php-format
+msgid "at most %s px wide"
+msgstr ""
+
+#. translators: %s: number of pixels.
+#: includes/upload-checks.php:135
+#, php-format
+msgid "at most %s px high"
+msgstr ""
+
+#. translators: 1: image width, 2: image height, 3: list of rules, e.g. "at least 800 px wide and at most 4,000 px high".
+#: includes/upload-checks.php:143
+#, php-format
+msgid "This image is %1$s × %2$s px. Images must be %3$s."
+msgstr ""
+
+#: includes/upload-rules.php:81
+#: includes/watermark.php:94
+#: includes/webp.php:48
+msgid "JPEG"
+msgstr ""
+
+#: includes/upload-rules.php:85
+#: includes/watermark.php:95
+#: includes/webp.php:49
+msgid "PNG"
+msgstr ""
+
+#: includes/upload-rules.php:89
+msgid "GIF"
+msgstr ""
+
+#: includes/upload-rules.php:97
+msgid "AVIF"
+msgstr ""
+
+#: includes/watermark-apply.php:135
+msgid "No watermark chosen, or this server has no GD image library."
+msgstr ""
+
+#: includes/watermark-apply.php:160
+msgid "Could not keep a clean copy of the original image (check file permissions and disk space). Nothing was changed."
+msgstr ""
+
+#: includes/watermark-apply.php:179
+msgid "Could not keep a clean copy of the image (check file permissions). Nothing was changed."
+msgstr ""
+
+#. translators: 1: file name, 2: error message.
+#: includes/watermark-apply.php:198
+#: includes/watermark-apply.php:214
+#: includes/webp-convert.php:100
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: list of file names.
+#: includes/watermark-apply.php:366
+#, php-format
+msgid "Could not restore (check file permissions): %s"
+msgstr ""
+
+#: includes/watermark-clean.php:164
+msgid "The clean copy of the original image is missing. Use \"Replace file\" to upload the image again."
+msgstr ""
+
+#: includes/watermark-clean.php:187
+#: includes/watermark-clean.php:191
+msgid "The clean copy of this image is missing. Use \"Replace file\" to upload the image again."
+msgstr ""
+
+#. translators: %s: file name.
+#: includes/watermark-clean.php:213
+#, php-format
+msgid "The size of %s is unknown."
+msgstr ""
+
+#: includes/watermark-clean.php:257
+msgid "A clean copy could not be made."
+msgstr ""
+
+#. translators: 1: width × height in px, 2: memory needed, e.g. "180 MB", 3: PHP memory limit, e.g. "256 MB".
+#: includes/watermark-gd.php:61
+#, php-format
+msgid "This %1$s px image needs about %2$s of memory; the server allows %3$s. Ask your hosting provider to raise the PHP memory limit."
+msgstr ""
+
+#: includes/watermark-gd.php:79
+msgid "This server's GD library can't edit this image type."
+msgstr ""
+
+#: includes/watermark-gd.php:89
+msgid "The image or the watermark could not be read."
+msgstr ""
+
+#: includes/watermark-gd.php:110
+msgid "The image could not be saved (check file permissions)."
+msgstr ""
+
+#: includes/watermark-warnings.php:39
+msgid "The watermark image file is missing. Upload the watermark image again and save."
+msgstr ""
+
+#: includes/watermark-warnings.php:40
+msgid "No watermark image is uploaded. Upload one (for example your logo) and save."
+msgstr ""
+
+#: includes/watermark-warnings.php:43
+msgid "The watermark text is empty. Type your text and save."
+msgstr ""
+
+#: includes/watermark-warnings.php:44
+msgid "The text watermark is not created yet. Click Save Changes once on the Watermark tab."
+msgstr ""
+
+#: includes/watermark.php:107
+msgid "Top left"
+msgstr ""
+
+#: includes/watermark.php:108
+msgid "Top center"
+msgstr ""
+
+#: includes/watermark.php:109
+msgid "Top right"
+msgstr ""
+
+#: includes/watermark.php:110
+msgid "Middle left"
+msgstr ""
+
+#: includes/watermark.php:111
+msgid "Center"
+msgstr ""
+
+#: includes/watermark.php:112
+msgid "Middle right"
+msgstr ""
+
+#: includes/watermark.php:113
+msgid "Bottom left"
+msgstr ""
+
+#: includes/watermark.php:114
+msgid "Bottom center"
+msgstr ""
+
+#: includes/watermark.php:115
+msgid "Bottom right"
+msgstr ""
+
+#: includes/watermark.php:127
+msgid "Sans-serif (Arial)"
+msgstr ""
+
+#: includes/watermark.php:131
+msgid "Serif (Georgia)"
+msgstr ""
+
+#: includes/watermark.php:135
+msgid "Monospace (Courier)"
+msgstr ""
+
+#: includes/watermark.php:139
+msgid "Heavy (Impact)"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/watermark.php:157
+#, php-format
+msgid "© %s"
+msgstr ""
+
+#: includes/watermark.php:375
+msgid "Excluded by you"
+msgstr ""
+
+#: includes/watermark.php:376
+msgid "Part of the icon library"
+msgstr ""
+
+#: includes/watermark.php:377
+msgid "Image type not chosen"
+msgstr ""
+
+#: includes/watermark.php:378
+msgid "Used as site logo, icon, header, background or watermark"
+msgstr ""
+
+#: includes/watermark.php:379
+msgid "Smaller than the minimum size"
+msgstr ""
+
+#: includes/watermark.php:380
+msgid "Banner-shaped"
+msgstr ""
+
+#: includes/watermark.php:381
+msgid "File name contains a skip word"
+msgstr ""
+
+#: includes/webp-convert.php:72
+msgid "This server can't create WebP images."
+msgstr ""
+
+#: includes/webp.php:85
+msgid "Full size (the main image)"
+msgstr ""

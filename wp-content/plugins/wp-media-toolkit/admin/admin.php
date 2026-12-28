@@ -17,7 +17,10 @@ define( 'WPMT_PAGE', 'wpmt-media-toolkit' );
 
 add_action( 'admin_menu', 'wpmt_admin_menu' );
 add_action( 'admin_enqueue_scripts', 'wpmt_admin_assets' );
-add_action( 'in_admin_header', 'wpmt_hide_other_notices', 1000 );
+add_action( 'admin_enqueue_scripts', 'wpmt_quiet_screen_assets' );
+add_filter( 'admin_body_class', 'wpmt_quiet_screen_body_class' );
+// Last, so notices other plugins add during in_admin_header are removed too.
+add_action( 'in_admin_header', 'wpmt_hide_other_notices', PHP_INT_MAX );
 
 /**
  * Is the current admin screen ours?
@@ -30,17 +33,60 @@ function wpmt_is_plugin_screen() {
 }
 
 /**
- * Hide admin notices from other plugins (and core) on our screen, so it stays clean.
- * Our own messages are printed inside the page template, not through admin_notices.
+ * Is this one of the plugin's screens where other plugins' messages are hidden? Media > Media Toolkit, and
+ * WordPress' own screens for our taxonomies: Media > Folders and Media > Image Groups (list and edit a term).
+ *
+ * @return bool
+ */
+function wpmt_is_quiet_screen() {
+	if ( wpmt_is_plugin_screen() ) {
+		return true;
+	}
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	return $screen && in_array( $screen->base, array( 'edit-tags', 'term' ), true )
+		&& in_array( $screen->taxonomy, array( WPMT_GROUP_TAX, WPMT_FOLDER_TAX ), true );
+}
+
+/**
+ * Body class "wpmt-quiet" on those screens (used by admin/css/quiet-screens.css).
+ *
+ * @param string $classes Space-separated classes.
+ * @return string
+ */
+function wpmt_quiet_screen_body_class( $classes ) {
+	return wpmt_is_quiet_screen() ? $classes . ' wpmt-quiet ' : $classes;
+}
+
+/**
+ * The CSS safety net for messages printed outside WordPress' notice hooks.
+ */
+function wpmt_quiet_screen_assets() {
+	if ( wpmt_is_quiet_screen() ) {
+		wp_enqueue_style( 'wpmt-quiet-screens', WPMT_URL . 'admin/css/quiet-screens.css', array(), WPMT_VERSION );
+	}
+}
+
+/**
+ * Hide admin notices from other plugins (and core) on our screens, so they stay clean.
+ * Our own messages are printed inside the page template (class "wpmt-msg"), not through admin_notices.
  */
 function wpmt_hide_other_notices() {
-	if ( ! wpmt_is_plugin_screen() ) {
+	if ( ! wpmt_is_quiet_screen() ) {
 		return;
 	}
 	remove_all_actions( 'admin_notices' );
 	remove_all_actions( 'all_admin_notices' );
 	remove_all_actions( 'network_admin_notices' );
 	remove_all_actions( 'user_admin_notices' );
+	add_action( 'admin_notices', 'wpmt_quiet_screen_notices' );
+}
+
+/**
+ * The plugin's own notes for the top of a screen (full width under the heading: WordPress moves non-inline notices
+ * there). Print one with the 'wpmt_screen_notices' action; give it the class "wpmt-msg" (admin/css/quiet-screens.css).
+ */
+function wpmt_quiet_screen_notices() {
+	do_action( 'wpmt_screen_notices', get_current_screen() );
 }
 
 /**
@@ -84,6 +130,12 @@ function wpmt_get_tabs() {
 			'label' => __( 'WebP Conversion', 'wp-media-toolkit' ),
 			'icon'  => 'dashicons-update',
 		),
+		// Roadmap #38. Owner (2026-12-28): in the menu now, marked "Coming soon"; the conversion comes later.
+		'avif'         => array(
+			'label' => __( 'AVIF Conversion', 'wp-media-toolkit' ),
+			'icon'  => 'dashicons-format-image',
+			'badge' => __( 'Coming soon', 'wp-media-toolkit' ),
+		),
 		'icons'        => array(
 			'label' => __( 'SVG & Icons', 'wp-media-toolkit' ),
 			'icon'  => 'dashicons-art',
@@ -97,7 +149,7 @@ function wpmt_get_tabs() {
 	/**
 	 * Filters the tabs on the Media Toolkit screen.
 	 *
-	 * @param array $tabs slug => array( 'label', 'icon' ).
+	 * @param array $tabs slug => array( 'label', 'icon' [, 'badge' => short text shown next to the label] ).
 	 */
 	$tabs = apply_filters( 'wpmt_tabs', $tabs );
 
@@ -225,10 +277,14 @@ function wpmt_admin_messages() {
 		'sizes_saved'           => array( 'success', __( 'Changes saved. They apply to new uploads. To update images you already uploaded, use:', 'wp-media-toolkit' ), $regenerate, $regenerate_url ),
 		'size_added'            => array( 'success', __( 'Image size added. To create it for images you already uploaded, use:', 'wp-media-toolkit' ), $regenerate, $regenerate_url ),
 		'webp_saved'            => array( 'success', __( 'Changes saved. To create WebP copies for images you already uploaded, use:', 'wp-media-toolkit' ), __( 'Convert existing images', 'wp-media-toolkit' ), wpmt_tab_url( 'webp', 'convert' ) ),
-		'watermark_saved'       => array( 'success', __( 'Changes saved. They apply to new uploads. To add or update the watermark on images you already uploaded, use:', 'wp-media-toolkit' ), __( 'Bulk watermark', 'wp-media-toolkit' ), wpmt_tab_url( 'watermark', 'bulk' ) ),
+		// The link opens Bulk watermark with "Update all to the current settings" already chosen (owner, 2026-12-28).
+		'watermark_saved'       => array( 'success', __( 'Changes saved. They apply to new uploads. To apply them to images you already uploaded, use:', 'wp-media-toolkit' ), __( 'Update existing images', 'wp-media-toolkit' ), add_query_arg( 'wpmt_mode', 'update', wpmt_tab_url( 'watermark', 'bulk' ) ) ),
 		'watermark_error_text'  => array( 'error', __( 'Please enter the watermark text. Nothing was saved.', 'wp-media-toolkit' ) ),
 		'watermark_error_draw'  => array( 'error', __( 'The text watermark could not be created. Please make sure JavaScript is on and try again. Nothing was saved.', 'wp-media-toolkit' ) ),
 		'watermark_error_image' => array( 'error', __( 'Please upload a watermark image. Nothing was saved.', 'wp-media-toolkit' ) ),
+		'backup_protected'      => array( 'success', __( 'The folders of the clean copies are protected.', 'wp-media-toolkit' ) ),
+		'backup_protect_failed' => array( 'error', __( 'Some protection files could not be written (check the permissions of uploads/wp-media-toolkit/).', 'wp-media-toolkit' ) ),
+		'backup_checked'        => array( 'info', __( 'Test from the web finished. The result is shown under "Protection of the clean copies".', 'wp-media-toolkit' ), __( 'See the result', 'wp-media-toolkit' ), wpmt_tab_url( 'watermark', 'bulk' ) . '#wpmt-protect' ),
 		'watermark_error_file'  => array( 'error', __( 'The watermark image could not be saved. Use a PNG, JPEG or WebP image, make sure JavaScript is on, and try again. Nothing was saved.', 'wp-media-toolkit' ) ),
 		'icons_set_added'       => array( 'success', __( 'Icon set created.', 'wp-media-toolkit' ) ),
 		'icons_set_renamed'     => array( 'success', __( 'Icon set renamed. Its folder and the icon addresses stay the same.', 'wp-media-toolkit' ) ),
@@ -275,7 +331,7 @@ function wpmt_render_message() {
 	$message = $messages[ $code ];
 
 	printf(
-		'<div class="notice notice-%1$s is-dismissible"><p>%2$s',
+		'<div class="notice notice-%1$s is-dismissible wpmt-msg"><p>%2$s',
 		esc_attr( $message[0] ),
 		esc_html( $message[1] )
 	);

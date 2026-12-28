@@ -12,6 +12,8 @@
  *
  * Both modes skip sizes that are turned off (WordPress applies the same filter as on upload),
  * and never delete files: old files stay on disk, so images already placed in posts keep working.
+ * In 'all' mode, a size made with new dimensions gets a new file name: the old file is remembered on the image
+ * and deleted together with it (roadmap #42, includes/replaced-files.php).
  * Exception: the option "Also delete files of turned-off sizes" ('delete_off', #11, includes/size-cleanup.php).
  * In 'all' mode, a size that can't be created again (e.g. the image is now too small for it) keeps its old file.
  *
@@ -246,6 +248,9 @@ function wpmt_regenerate_all_sizes( $attachment_id ) {
 	$new_sizes         = isset( $new_meta['sizes'] ) && is_array( $new_meta['sizes'] ) ? $new_meta['sizes'] : array();
 	$new_meta['sizes'] = $new_sizes + $old_sizes;
 	wp_update_attachment_metadata( $attachment_id, $new_meta );
+
+	// Old size files that got a new name (new dimensions): remembered, deleted with the image.
+	wpmt_replaced_after_regenerate( $attachment_id, $old_sizes );
 
 	return wpmt_regenerate_result( 'done' );
 }

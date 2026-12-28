@@ -3,12 +3,12 @@
  * Watermark: add it to one image, or remove it (restore the originals), and the 'watermark' batch job (#19).
  * Settings and post meta format: header of includes/watermark.php. Drawing: includes/watermark-gd.php.
  *
- * Never watermarked twice: before a file is changed the first time, it is copied to a backup folder;
- * every later watermark (e.g. after changing the settings) is drawn on that clean backup again.
- * Removing the watermark copies the backups back and deletes them.
+ * Never watermarked twice: every watermark (also after changing the settings) is drawn on a clean version of the file.
+ * Clean versions and the one backup per image (lean backup, 0.28.0): includes/watermark-clean.php.
  *
  * Backups: uploads/wp-media-toolkit/backups-{random}/{year}/{month}/{file}. The random folder name
- * (option 'wpmt_backup_dir') keeps the clean originals from being found by guessing the address.
+ * (option 'wpmt_backup_dir') keeps the clean originals from being found by guessing the address; index.php files and
+ * a deny-all .htaccess keep them from being listed or opened (includes/watermark-protect.php).
  *
  * @package WP_Media_Toolkit
  */
@@ -73,7 +73,8 @@ function wpmt_watermark_is_applied( $attachment_id ) {
 }
 
 /**
- * Files (in the image's folder) that get the watermark: the main file and the ticked sizes of a chosen type.
+ * Files (in the image's folder) that get the watermark: the main file and the ticked sizes of a chosen type, and (setting
+ * 'original') the full-size original, always last: the other files are made from its clean copy.
  *
  * @param string $file     Path of the main file.
  * @param array  $metadata Attachment metadata.
@@ -98,6 +99,15 @@ function wpmt_watermark_target_files( $file, $metadata, $mime ) {
 			$files[ wp_basename( $size['file'] ) ] = $size_mime;
 		}
 	}
+	if ( $settings['original'] && ! empty( $metadata['original_image'] ) ) {
+		$name = wp_basename( $metadata['original_image'] );
+		$type = wp_check_filetype( $name );
+		$type = $type['type'] ? (string) $type['type'] : $mime;
+		if ( in_array( $type, $settings['types'], true ) && wp_basename( $file ) !== $name ) {
+			unset( $files[ $name ] );
+			$files[ $name ] = $type;
+		}
+	}
 
 	return array_filter(
 		$files,
@@ -110,15 +120,16 @@ function wpmt_watermark_target_files( $file, $metadata, $mime ) {
 
 /**
  * Add the watermark (with the current settings) to one image. Doesn't check the skip rules: callers do.
- * Each file is drawn from its clean backup, so calling it again only updates the watermark.
- * Files no longer chosen (e.g. a size unticked since) get their original back.
+ * Every file is drawn on a clean version (includes/watermark-clean.php), so calling it again only updates the watermark.
+ * Files no longer chosen (e.g. a size unticked since) get their clean version back.
  *
  * @param int        $attachment_id Attachment ID.
  * @param array|null $metadata      Attachment metadata (null = read it).
  * @param bool       $refresh_webp  Make the image's WebP copies again (false on upload: WebP runs after).
+ * @param bool       $only_new      Only files without a watermark yet (sizes WordPress or the browser added later).
  * @return array array( 'status' => 'done' | 'skipped' | 'error', 'message' => '' ), like batch jobs.
  */
-function wpmt_watermark_apply( $attachment_id, $metadata = null, $refresh_webp = true ) {
+function wpmt_watermark_apply( $attachment_id, $metadata = null, $refresh_webp = true, $only_new = false ) {
 	$mark = wpmt_watermark_mark_file();
 	if ( ! wpmt_watermark_gd_supported() || '' === $mark ) {
 		return wpmt_watermark_result( 'error', __( 'No watermark chosen, or this server has no GD image library.', 'wp-media-toolkit' ) );
@@ -129,66 +140,109 @@ function wpmt_watermark_apply( $attachment_id, $metadata = null, $refresh_webp =
 	}
 
 	wp_raise_memory_limit( 'image' );
-	$metadata = null === $metadata ? wp_get_attachment_metadata( $attachment_id ) : $metadata;
-	$dir      = dirname( $file );
+	$standalone = null === $metadata;
+	$metadata   = $standalone ? wp_get_attachment_metadata( $attachment_id ) : $metadata;
 	$record   = wpmt_watermark_get_record( $attachment_id );
 	$targets  = wpmt_watermark_target_files( $file, $metadata, get_post_mime_type( $attachment_id ) );
+	$ctx      = wpmt_watermark_clean_context( $file, $metadata, $record );
 	$changed  = array();
 	$errors   = array();
 
+	// The original is about to get its first watermark: keep ONE clean copy of it (everything else is made from it).
+	if ( '' !== $ctx['original_name'] && isset( $targets[ $ctx['original_name'] ] ) && ! $ctx['original_marked'] && $ctx['original'] === $ctx['original_file'] ) {
+		$rel  = wpmt_watermark_backup_rel( $ctx['original_file'] );
+		$abs  = wpmt_watermark_backup_abs( $rel );
+		$made = '' !== $abs && wp_mkdir_p( dirname( $abs ) );
+		if ( $made ) {
+			wpmt_watermark_protect_path( dirname( $abs ) ); // Before the clean copy is written into the folder.
+		}
+		if ( ! $made || ! copy( $ctx['original_file'], $abs ) ) {
+			return wpmt_watermark_result( 'error', __( 'Could not keep a clean copy of the original image (check file permissions and disk space). Nothing was changed.', 'wp-media-toolkit' ) );
+		}
+		$record['source'] = array(
+			'backup' => $rel,
+			'bytes'  => (int) filesize( $abs ),
+			'of'     => $ctx['original_name'],
+		);
+		$ctx              = wpmt_watermark_clean_context( $file, $metadata, $record );
+	}
+
+	// The main file is about to get its first watermark and there is no clean original: keep ONE clean copy of it.
+	if ( isset( $targets[ $ctx['main'] ] ) && ! isset( $record['files'][ $ctx['main'] ] ) && '' === $ctx['original'] && '' === $ctx['backup'] ) {
+		$rel = wpmt_watermark_backup_rel( $file );
+		$abs = wpmt_watermark_backup_abs( $rel );
+		$made = '' !== $abs && wp_mkdir_p( dirname( $abs ) );
+		if ( $made ) {
+			wpmt_watermark_protect_path( dirname( $abs ) ); // Before the clean copy is written into the folder.
+		}
+		if ( ! $made || ! copy( $file, $abs ) ) {
+			return wpmt_watermark_result( 'error', __( 'Could not keep a clean copy of the image (check file permissions). Nothing was changed.', 'wp-media-toolkit' ) );
+		}
+		$record['source'] = array(
+			'backup' => $rel,
+			'bytes'  => (int) filesize( $abs ),
+			'of'     => $ctx['main'],
+		);
+		$ctx              = wpmt_watermark_clean_context( $file, $metadata, $record );
+	}
+
 	foreach ( $targets as $name => $mime ) {
-		$path    = path_join( $dir, $name );
-		$rel     = isset( $record['files'][ $name ]['backup'] ) ? $record['files'][ $name ]['backup'] : wpmt_watermark_backup_rel( $path );
-		$backup  = wpmt_watermark_backup_abs( $rel );
-		$created = false;
-
-		if ( '' === $backup ) {
-			/* translators: %s: file name. */
-			$errors[] = sprintf( __( '%s is not in the uploads folder.', 'wp-media-toolkit' ), $name );
+		$marked = isset( $record['files'][ $name ] );
+		if ( $only_new && $marked ) {
 			continue;
 		}
-		if ( ! file_exists( $backup ) ) {
-			if ( ! wp_mkdir_p( dirname( $backup ) ) || ! copy( $path, $backup ) ) {
-				/* translators: %s: file name. */
-				$errors[] = sprintf( __( 'Could not back up %s (check file permissions).', 'wp-media-toolkit' ), $name );
-				continue;
-			}
-			$created = true;
-		}
-
-		$stamped = wpmt_watermark_gd_stamp( $backup, $path, $mime, $mark );
-		if ( true === $stamped ) {
-			$record['files'][ $name ] = array(
-				'backup' => $rel,
-				'bytes'  => (int) filesize( $backup ),
-			);
-			$changed[]                = $name;
-			continue;
-		}
-
-		// Not stamped: the file is unchanged, or (too small now) gets its original back.
-		if ( $created ) {
-			wp_delete_file( $backup );
-		} elseif ( isset( $record['files'][ $name ] ) && wpmt_watermark_restore_file( $dir, $name, $record['files'][ $name ] ) ) {
-			$changed[] = $name;
-		}
-		unset( $record['files'][ $name ] );
-		if ( is_wp_error( $stamped ) ) {
+		$path  = path_join( $ctx['dir'], $name );
+		$clean = wpmt_watermark_clean_copy( $ctx, $name, $mime );
+		if ( is_wp_error( $clean ) ) {
 			/* translators: 1: file name, 2: error message. */
-			$errors[] = sprintf( __( '%1$s: %2$s', 'wp-media-toolkit' ), $name, $stamped->get_error_message() );
+			$errors[] = sprintf( __( '%1$s: %2$s', 'wp-media-toolkit' ), $name, $clean->get_error_message() );
+			continue;
+		}
+
+		$stamped = wpmt_watermark_gd_stamp( $clean['path'], $path, $mime, $mark );
+		if ( true === $stamped ) {
+			$record['files'][ $name ] = array( 'time' => time() );
+			$changed[]                = $name;
+		} else {
+			// Not drawn (too small now, or an error): the file must be clean.
+			if ( $marked && wpmt_watermark_put_back( $clean['path'], $path ) ) {
+				$changed[] = $name;
+			}
+			unset( $record['files'][ $name ] );
+			if ( is_wp_error( $stamped ) ) {
+				/* translators: 1: file name, 2: error message. */
+				$errors[] = sprintf( __( '%1$s: %2$s', 'wp-media-toolkit' ), $name, $stamped->get_error_message() );
+			}
+		}
+		if ( $clean['temp'] ) {
+			wp_delete_file( $clean['path'] );
 		}
 	}
 
-	// Files that had a watermark but are no longer chosen get their original back.
-	foreach ( array_diff_key( $record['files'], $targets ) as $name => $entry ) {
-		if ( wpmt_watermark_restore_file( $dir, $name, $entry ) ) {
-			$changed[] = $name;
+	// Files that had a watermark but are no longer chosen get their clean version back.
+	if ( ! $only_new ) {
+		foreach ( array_diff_key( $record['files'], $targets ) as $name => $entry ) {
+			$clean = wpmt_watermark_clean_copy( $ctx, $name, wpmt_watermark_file_mime( $name, $attachment_id ) );
+			if ( is_wp_error( $clean ) ) {
+				continue;
+			}
+			if ( wpmt_watermark_put_back( $clean['path'], path_join( $ctx['dir'], $name ) ) ) {
+				$changed[] = $name;
+			}
+			if ( $clean['temp'] ) {
+				wp_delete_file( $clean['path'] );
+			}
+			unset( $record['files'][ $name ] );
 		}
-		unset( $record['files'][ $name ] );
 	}
 
 	$record['time'] = time();
-	wpmt_watermark_save_record( $attachment_id, $record );
+	wpmt_watermark_save_record( $attachment_id, wpmt_watermark_lean_record( $record, $ctx ) );
+	// The Media Library's File size column reads the sizes saved at upload. On upload (metadata given) the hook
+	// returns them corrected instead (wpmt_watermark_on_generate()).
+	if ( $changed && $standalone ) {
+		wpmt_watermark_sync_filesizes( $attachment_id );
+	}
 	if ( $refresh_webp ) {
 		wpmt_watermark_refresh_webp( $attachment_id, $changed );
 	}
@@ -200,7 +254,62 @@ function wpmt_watermark_apply( $attachment_id, $metadata = null, $refresh_webp =
 }
 
 /**
- * Remove the watermark from one image: copy the backups back over the files and delete them.
+ * Keep at most one backup: the original's when the original itself has a watermark; none when the clean original
+ * exists; else the main file's. Backups of sizes (made before 0.28.0) are deleted: sizes are made again from the clean
+ * source when needed.
+ *
+ * @param array $record Record after a watermark run.
+ * @param array $ctx    wpmt_watermark_clean_context() of that run.
+ * @return array Record.
+ */
+function wpmt_watermark_lean_record( $record, $ctx ) {
+	$keep = '';
+	$of   = '';
+	if ( '' !== $ctx['original_name'] && ! empty( $record['files'] ) ) {
+		// Big photo: a backup only while the original itself has the watermark (it is the original's clean copy).
+		if ( isset( $record['files'][ $ctx['original_name'] ] ) && ! empty( $record['source']['backup'] ) && wpmt_watermark_source_is_original( $record, $ctx ) ) {
+			$keep = $record['source']['backup'];
+			$of   = $ctx['original_name'];
+		}
+	} elseif ( '' === $ctx['original'] && ! empty( $record['files'] ) ) {
+		$of = $ctx['main'];
+		// Also the record from before this run ($ctx['record']): a pre-0.28.0 record keeps the main file's backup in its
+		// files entry, and the run replaces that entry ('time' only). Without this, that backup was deleted (fixed 0.34.2).
+		foreach ( array( $record, $ctx['record'] ) as $from ) {
+			if ( ! empty( $from['source']['backup'] ) ) {
+				$keep = $from['source']['backup'];
+				break;
+			}
+			if ( ! empty( $from['files'][ $ctx['main'] ]['backup'] ) ) {
+				$keep = $from['files'][ $ctx['main'] ]['backup'];
+				break;
+			}
+		}
+	}
+	$keep_abs = '' !== $keep ? wpmt_watermark_backup_abs( $keep ) : '';
+
+	// Backups of the record before this run too: files put back during the run are no longer in $record.
+	foreach ( array_unique( array_merge( wpmt_watermark_record_backups( $ctx['record'] ), wpmt_watermark_record_backups( $record ) ) ) as $backup ) {
+		if ( $backup !== $keep_abs && file_exists( $backup ) ) {
+			wp_delete_file( $backup );
+		}
+	}
+	foreach ( $record['files'] as $name => $entry ) {
+		$record['files'][ $name ] = array( 'time' => isset( $entry['time'] ) ? (int) $entry['time'] : time() );
+	}
+	unset( $record['source'] );
+	if ( '' !== $keep_abs && file_exists( $keep_abs ) ) {
+		$record['source'] = array(
+			'backup' => $keep,
+			'bytes'  => (int) filesize( $keep_abs ),
+			'of'     => $of,
+		);
+	}
+	return $record;
+}
+
+/**
+ * Remove the watermark from one image: put clean versions back, then delete the backup.
  *
  * @param int  $attachment_id Attachment ID.
  * @param bool $refresh_webp  Make the image's WebP copies again.
@@ -210,25 +319,44 @@ function wpmt_watermark_restore( $attachment_id, $refresh_webp = true ) {
 	$record = wpmt_watermark_get_record( $attachment_id );
 	$file   = get_attached_file( $attachment_id );
 	if ( ! $record['files'] || ! $file ) {
-		wpmt_watermark_save_record( $attachment_id, array( 'files' => array() ) );
+		wpmt_watermark_save_record( $attachment_id, array( 'files' => array() ) + $record );
 		return wpmt_watermark_result( 'skipped' );
 	}
 
-	$dir     = dirname( $file );
+	wp_raise_memory_limit( 'image' );
+	$ctx     = wpmt_watermark_clean_context( $file, wp_get_attachment_metadata( $attachment_id ), $record );
 	$changed = array();
 	$failed  = array();
 	foreach ( $record['files'] as $name => $entry ) {
-		$backup = wpmt_watermark_backup_abs( isset( $entry['backup'] ) ? $entry['backup'] : '' );
-		if ( wpmt_watermark_restore_file( $dir, $name, $entry ) ) {
-			$changed[] = $name;
-		} elseif ( $backup && file_exists( $backup ) ) {
-			$failed[] = $name;
+		$path = path_join( $ctx['dir'], $name );
+		if ( ! file_exists( $path ) ) {
+			unset( $record['files'][ $name ] ); // Deleted since: stays deleted.
 			continue;
 		}
-		unset( $record['files'][ $name ] );
+		$clean = wpmt_watermark_clean_copy( $ctx, $name, wpmt_watermark_file_mime( $name, $attachment_id ) );
+		if ( ! is_wp_error( $clean ) && wpmt_watermark_put_back( $clean['path'], $path ) ) {
+			$changed[] = $name;
+			unset( $record['files'][ $name ] );
+		} else {
+			$failed[] = $name;
+		}
+		if ( ! is_wp_error( $clean ) && $clean['temp'] ) {
+			wp_delete_file( $clean['path'] );
+		}
 	}
 
+	// Everything put back: no backup is needed any more (also pre-0.28.0 backups of the files put back).
+	if ( ! $record['files'] ) {
+		foreach ( wpmt_watermark_record_backups( $ctx['record'] ) as $backup ) {
+			if ( file_exists( $backup ) ) {
+				wp_delete_file( $backup );
+			}
+		}
+	}
 	wpmt_watermark_save_record( $attachment_id, $record );
+	if ( $changed ) {
+		wpmt_watermark_sync_filesizes( $attachment_id );
+	}
 	if ( $refresh_webp ) {
 		wpmt_watermark_refresh_webp( $attachment_id, $changed );
 	}
@@ -241,31 +369,15 @@ function wpmt_watermark_restore( $attachment_id, $refresh_webp = true ) {
 }
 
 /**
- * Copy one backup back over its file (only if the file still exists: sizes deleted since stay deleted),
- * then delete the backup.
+ * Mime type of one of an image's files, from its name (the image's own type if unknown).
  *
- * @param string $dir   Folder of the image.
- * @param string $name  File name.
- * @param array  $entry Record entry ( 'backup' => relative path ).
- * @return bool True when the file was restored.
+ * @param string $name          File name.
+ * @param int    $attachment_id Attachment ID.
+ * @return string
  */
-function wpmt_watermark_restore_file( $dir, $name, $entry ) {
-	$backup = wpmt_watermark_backup_abs( isset( $entry['backup'] ) ? $entry['backup'] : '' );
-	$path   = path_join( $dir, $name );
-	if ( '' === $backup || ! file_exists( $backup ) ) {
-		return false;
-	}
-	if ( ! file_exists( $path ) ) {
-		wp_delete_file( $backup );
-		return false;
-	}
-	if ( ! copy( $backup, $path ) ) {
-		return false;
-	}
-	// A new modification time, so older WebP copies (made of the watermarked file) count as outdated.
-	touch( $path );
-	wp_delete_file( $backup );
-	return true;
+function wpmt_watermark_file_mime( $name, $attachment_id ) {
+	$type = wp_check_filetype( $name );
+	return $type['type'] ? (string) $type['type'] : (string) get_post_mime_type( $attachment_id );
 }
 
 /**
@@ -280,19 +392,81 @@ function wpmt_watermark_get_record( $attachment_id ) {
 }
 
 /**
- * Save the record and the flag (bytes of the backups); both are removed when no file has a watermark.
+ * Save the record and the flag (bytes of the backup, 0 when the clean original is used); both are removed, with the
+ * backup, when no file has a watermark.
  *
  * @param int   $attachment_id Attachment ID.
  * @param array $record        Record.
  */
 function wpmt_watermark_save_record( $attachment_id, $record ) {
 	if ( empty( $record['files'] ) ) {
+		// No watermark left: the clean copy is not needed any more.
+		foreach ( wpmt_watermark_record_backups( $record ) as $backup ) {
+			if ( file_exists( $backup ) ) {
+				wp_delete_file( $backup );
+			}
+		}
 		delete_post_meta( $attachment_id, WPMT_WATERMARK_META );
 		delete_post_meta( $attachment_id, WPMT_WATERMARK_FLAG );
 		return;
 	}
+	$bytes = isset( $record['source']['bytes'] ) ? (int) $record['source']['bytes'] : 0;
+	foreach ( $record['files'] as $entry ) {
+		$bytes += isset( $entry['bytes'] ) ? (int) $entry['bytes'] : 0; // Pre-0.28.0 per-file backups.
+	}
 	update_post_meta( $attachment_id, WPMT_WATERMARK_META, $record );
-	update_post_meta( $attachment_id, WPMT_WATERMARK_FLAG, array_sum( wp_list_pluck( $record['files'], 'bytes' ) ) );
+	update_post_meta( $attachment_id, WPMT_WATERMARK_FLAG, $bytes );
+}
+
+/**
+ * Make the file sizes WordPress saved in the metadata ('filesize' of the main file and of each size) match the files
+ * on disk again. Adding or removing a watermark saves the files again, so their size changes. Only entries that
+ * already have a 'filesize' are updated (images uploaded before WordPress 6.0 have none: the column measures them).
+ *
+ * @param array  $metadata Attachment metadata.
+ * @param string $dir      Folder of the image's files.
+ * @return array Metadata.
+ */
+function wpmt_watermark_filesizes( $metadata, $dir ) {
+	if ( ! is_array( $metadata ) || '' === $dir ) {
+		return $metadata;
+	}
+	clearstatcache();
+	if ( isset( $metadata['filesize'], $metadata['file'] ) ) {
+		$path = path_join( $dir, wp_basename( (string) $metadata['file'] ) );
+		if ( file_exists( $path ) ) {
+			$metadata['filesize'] = (int) filesize( $path );
+		}
+	}
+	if ( ! empty( $metadata['sizes'] ) && is_array( $metadata['sizes'] ) ) {
+		foreach ( $metadata['sizes'] as $slug => $size ) {
+			if ( ! is_array( $size ) || ! isset( $size['filesize'], $size['file'] ) ) {
+				continue;
+			}
+			$path = path_join( $dir, wp_basename( (string) $size['file'] ) );
+			if ( file_exists( $path ) ) {
+				$metadata['sizes'][ $slug ]['filesize'] = (int) filesize( $path );
+			}
+		}
+	}
+	return $metadata;
+}
+
+/**
+ * Save corrected file sizes in an image's metadata (see wpmt_watermark_filesizes()), only when one changed.
+ *
+ * @param int $attachment_id Attachment ID.
+ */
+function wpmt_watermark_sync_filesizes( $attachment_id ) {
+	$file = get_attached_file( $attachment_id );
+	$meta = wp_get_attachment_metadata( $attachment_id, true );
+	if ( ! $file || ! is_array( $meta ) ) {
+		return;
+	}
+	$new = wpmt_watermark_filesizes( $meta, dirname( $file ) );
+	if ( $new !== $meta ) {
+		wp_update_attachment_metadata( $attachment_id, $new );
+	}
 }
 
 /**
