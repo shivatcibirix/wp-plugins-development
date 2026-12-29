@@ -5,7 +5,7 @@
  * Printed inside the Form Settings layout by wpfw_render_notifications_section() (admin/form-notifications.php).
  * A plain POST form (no AJAX), saved by wpfw_handle_notification_save(); the settings come from
  * wpfw_notification_fields() and are drawn by the shared admin/views/settings-fields.php.
- * The tag buttons under the message insert a tag into the subject or message (assets/js/admin.js).
+ * The tag buttons under the message insert a tag into the subject or message (admin/js/admin.js).
  *
  * Data:
  *   $args['form']             Form row.

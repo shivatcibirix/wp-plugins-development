@@ -149,7 +149,7 @@ function wpmt_groups_bulk_notice() {
 		/* translators: %s: number of items. */
 		$text .= ' ' . sprintf( _n( '%s item skipped (not an image, or a library icon).', '%s items skipped (not images, or library icons).', $skipped, 'wp-media-toolkit' ), number_format_i18n( $skipped ) );
 	}
-	printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( $text ) );
+	printf( '<div class="notice notice-success is-dismissible wpmt-msg"><p>%s</p></div>', esc_html( $text ) );
 }
 
 /**

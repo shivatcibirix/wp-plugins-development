@@ -1,16 +1,23 @@
 /**
  * WP Media Toolkit: no other plugins' messages on the plugin's screens (Media > Media Toolkit, Media > Folders,
- * Media > Image Groups). Body class "wpmt-quiet", added in admin/admin.php.
+ * Media > Image Groups), the Media Library (upload.php), Media > Add New (media-new.php) and the edit screen of a
+ * media file (post.php). Body class "wpmt-quiet", added in admin/admin.php (wpmt_is_quiet_screen()).
  *
  * Messages that use WordPress' notice hooks are removed in PHP (wpmt_hide_other_notices()). This catches the rest:
  * messages echoed elsewhere or added by scripts. Kept: inline notices (part of a page), the plugin's own messages
- * (class "wpmt-msg") and WordPress' own messages on the Folders / Image Groups screens (#message, #ajax-response).
+ * (class "wpmt-msg") and WordPress' own messages:
+ * - #message: "Media file updated / deleted / ..." (Media Library, edit screen, Folders, Image Groups);
+ * - .hide-if-js: the Media Library's "grid view needs JavaScript" note (WordPress hides it when JavaScript runs);
+ * - #notice, #lost-connection-notice, #local-storage-notice: edit screen (autosave, connection lost, browser backup);
+ * - #ajax-response (term screens), #media-upload-error and #media-items (upload errors on Media > Add New), below.
  * :where() gives the rule no weight, so the exception for #ajax-response below wins.
  */
-:where(.wpmt-quiet #wpbody-content :is(.notice, div.error, div.updated, .update-nag):not(.inline, .wpmt-msg, #message)) {
+:where(.wpmt-quiet #wpbody-content :is(.notice, div.error, div.updated, .update-nag):not(.inline, .wpmt-msg, #message, .hide-if-js, #notice, #lost-connection-notice, #local-storage-notice)) {
 	display: none !important;
 }
 
-.wpmt-quiet #ajax-response .notice {
+.wpmt-quiet #ajax-response .notice,
+.wpmt-quiet #media-upload-error .notice,
+.wpmt-quiet #media-items div.error {
 	display: block !important;
 }

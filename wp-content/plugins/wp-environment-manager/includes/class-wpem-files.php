@@ -33,17 +33,17 @@ final class WPEM_Files {
 			$missing[] = $d;
 		}
 		if ( count( $missing ) > 3 ) {
-			return new WP_Error( 'wpem_no_parent', sprintf( 'The folder %s does not exist.', dirname( end( $missing ) ) ) );
+			return new WP_Error( 'wpem_no_parent', sprintf( /* translators: %s: file or folder path */ __( 'The folder %s does not exist.', 'wp-environment-manager' ), dirname( end( $missing ) ) ) );
 		}
 
 		foreach ( array_reverse( $missing ) as $i => $new ) {
 			if ( @is_link( $new ) ) {
-				return new WP_Error( 'wpem_symlink', sprintf( '%s is a symbolic link; refusing to use it.', $new ) );
+				return new WP_Error( 'wpem_symlink', sprintf( /* translators: %s: file or folder path */ __( '%s is a symbolic link; refusing to use it.', 'wp-environment-manager' ), $new ) );
 			}
 			if ( ! @mkdir( $new, 0750 ) && ! @is_dir( $new ) ) {
 				return new WP_Error(
 					'wpem_mkdir',
-					sprintf( 'Could not create %1$s. Make sure PHP may write to %2$s, or set WPEM_PRIVATE_DIR to a folder it can write to.', $new, dirname( $new ) )
+					sprintf( /* translators: 1: folder path, 2: parent folder path */ __( 'Could not create %1$s. Make sure PHP may write to %2$s, or set WPEM_PRIVATE_DIR to a folder it can write to.', 'wp-environment-manager' ), $new, dirname( $new ) )
 				);
 			}
 			if ( 0 === $i ) {
@@ -52,7 +52,7 @@ final class WPEM_Files {
 		}
 
 		if ( @is_link( $dir ) ) {
-			return new WP_Error( 'wpem_symlink', sprintf( '%s is a symbolic link; refusing to use it.', $dir ) );
+			return new WP_Error( 'wpem_symlink', sprintf( /* translators: %s: file or folder path */ __( '%s is a symbolic link; refusing to use it.', 'wp-environment-manager' ), $dir ) );
 		}
 		foreach ( array_merge( array( $dir ), $missing ) as $d ) {
 			@chmod( $d, 0750 );
@@ -93,24 +93,24 @@ final class WPEM_Files {
 	 */
 	public static function atomic_write( $path, $contents, $mode = 0640 ) {
 		if ( @is_link( $path ) ) {
-			return new WP_Error( 'wpem_symlink', sprintf( '%s is a symbolic link; refusing to replace it.', $path ) );
+			return new WP_Error( 'wpem_symlink', sprintf( /* translators: %s: file or folder path */ __( '%s is a symbolic link; refusing to replace it.', 'wp-environment-manager' ), $path ) );
 		}
 		$exists = @file_exists( $path );
 		if ( $exists && ! @is_writable( $path ) ) {
-			return new WP_Error( 'wpem_not_writable', sprintf( '%s is not writable by PHP.', $path ) );
+			return new WP_Error( 'wpem_not_writable', sprintf( /* translators: %s: file or folder path */ __( '%s is not writable by PHP.', 'wp-environment-manager' ), $path ) );
 		}
 
 		$tmp    = dirname( $path ) . '/.wpem-' . bin2hex( random_bytes( 6 ) ) . '.tmp.php';
 		$handle = @fopen( $tmp, 'xb' );
 		if ( ! $handle ) {
-			return new WP_Error( 'wpem_tmp', sprintf( 'Could not create a temporary file in %s.', dirname( $path ) ) );
+			return new WP_Error( 'wpem_tmp', sprintf( /* translators: %s: file or folder path */ __( 'Could not create a temporary file in %s.', 'wp-environment-manager' ), dirname( $path ) ) );
 		}
 		$written = fwrite( $handle, $contents );
 		fflush( $handle );
 		fclose( $handle );
 		if ( strlen( $contents ) !== $written ) {
 			@unlink( $tmp );
-			return new WP_Error( 'wpem_write', sprintf( 'Could not write %s (disk full?).', $path ) );
+			return new WP_Error( 'wpem_write', sprintf( /* translators: %s: file or folder path */ __( 'Could not write %s (disk full?).', 'wp-environment-manager' ), $path ) );
 		}
 		@chmod( $tmp, $exists ? ( fileperms( $path ) & 0777 ) : $mode );
 
@@ -119,7 +119,7 @@ final class WPEM_Files {
 			$ok = false !== @file_put_contents( $path, $contents, LOCK_EX );
 			@unlink( $tmp );
 			if ( ! $ok ) {
-				return new WP_Error( 'wpem_replace', sprintf( 'Could not replace %s.', $path ) );
+				return new WP_Error( 'wpem_replace', sprintf( /* translators: %s: file or folder path */ __( 'Could not replace %s.', 'wp-environment-manager' ), $path ) );
 			}
 		}
 
@@ -151,13 +151,13 @@ final class WPEM_Files {
 
 		$data = @file_get_contents( $src );
 		if ( false === $data ) {
-			return new WP_Error( 'wpem_backup', sprintf( 'Could not read %s to back it up; nothing was changed.', $src ) );
+			return new WP_Error( 'wpem_backup', sprintf( /* translators: %s: file or folder path */ __( 'Could not read %s to back it up; nothing was changed.', 'wp-environment-manager' ), $src ) );
 		}
 		if ( $public && ! WPEM_Dotenv::has_guard( $data ) ) {
 			$data = WPEM_Dotenv::PHP_GUARD . "\n" . $data;
 		}
 		if ( false === @file_put_contents( $dest, $data ) ) {
-			return new WP_Error( 'wpem_backup', sprintf( 'Could not write a backup of %s; nothing was changed.', $src ) );
+			return new WP_Error( 'wpem_backup', sprintf( /* translators: %s: file or folder path */ __( 'Could not write a backup of %s; nothing was changed.', 'wp-environment-manager' ), $src ) );
 		}
 		@chmod( $dest, 0640 );
 

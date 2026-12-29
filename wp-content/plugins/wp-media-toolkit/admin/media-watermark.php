@@ -263,7 +263,7 @@ function wpmt_media_watermark_bulk_notice() {
 		? _n( '%s image excluded from the watermark. Its watermark was removed if it had one.', '%s images excluded from the watermark. Their watermark was removed if they had one.', $count, 'wp-media-toolkit' )
 		/* translators: %s: number of images. */
 		: _n( '%s image may get a watermark again. Use Media Toolkit > Watermark > Bulk watermark to add it.', '%s images may get a watermark again. Use Media Toolkit > Watermark > Bulk watermark to add it.', $count, 'wp-media-toolkit' );
-	printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( sprintf( $text, number_format_i18n( $count ) ) ) );
+	printf( '<div class="notice notice-success is-dismissible wpmt-msg"><p>%s</p></div>', esc_html( sprintf( $text, number_format_i18n( $count ) ) ) );
 }
 
 /**

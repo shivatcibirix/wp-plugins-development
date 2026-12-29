@@ -270,7 +270,7 @@ function wpmt_media_bulk_notice() {
 	$counts = array_combine( array( 'done', 'skipped', 'error', 'left' ), $values );
 	$type   = $counts['error'] || $counts['left'] ? 'warning' : 'success';
 	printf(
-		'<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>',
+		'<div class="notice notice-%1$s is-dismissible wpmt-msg"><p>%2$s</p></div>',
 		esc_attr( $type ),
 		esc_html( wpmt_media_bulk_summary( $list[ $action ]['label'], $counts ) )
 	);

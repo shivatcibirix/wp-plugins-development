@@ -58,6 +58,15 @@
 	max-width: 760px;
 }
 
+/* CDN tab: types of CDN table. */
+.wpmt-cdn-types {
+	max-width: 1100px;
+}
+
+.wpmt-cdn-types th:first-child {
+	width: 16%;
+}
+
 /* Small label next to a tab name, e.g. "Coming soon". */
 .wpmt-tab-badge {
 	margin-left: auto;

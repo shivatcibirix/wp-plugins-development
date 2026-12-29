@@ -3,7 +3,7 @@
  * Plugin Name:       WP Media Toolkit
  * Plugin URI:
  * Description:       Extra controls for the Media Library: image sizes, watermarks, WebP, safe SVG and icons, folders, image groups, and clean-up tools.
- * Version:           0.35.4
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:
@@ -86,7 +86,7 @@
  *   admin/batch.php               Batch engine: AJAX runner for jobs on every image (progress, Stop). JS: admin/js/batch.js.
  *   admin/readme.php              Help tab: renders readme.txt as HTML.
  *   admin/views/page.php          Settings screen layout with vertical tabs.
- *   admin/views/tabs/*.php        One template per tab (Overview, General Settings, Image Sizes, Watermark, WebP, AVIF, SVG & Icons, Tools, Help).
+ *   admin/views/tabs/*.php        One template per tab (Overview, General Settings, Image Sizes, Watermark, WebP, AVIF, CDN, SVG & Icons, Tools, Help).
  *   admin/views/parts/*.php       Sections (sub-tabs) of a tab, e.g. Image Sizes: table, regenerate, add;
  *                                 batch-controls.php = buttons + progress shared by bulk tasks.
  *   admin/css/, admin/js/         Admin-only styles and scripts (media-library.css: Media Library list).
@@ -97,7 +97,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPMT_VERSION', '0.35.4' );
+define( 'WPMT_VERSION', '1.1.1' );
 define( 'WPMT_FILE', __FILE__ );
 define( 'WPMT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPMT_URL', plugin_dir_url( __FILE__ ) );

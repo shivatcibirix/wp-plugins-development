@@ -3,7 +3,7 @@
  *
  * Data:    window.wpfwEditorData = { formId, fields, fieldTypes, containerTypes, containerSettings, controls, i18n }
  *          (admin/form-editor.php)
- * Helpers: window.wpfwAdminUtils = { send, toast } (assets/js/admin.js)
+ * Helpers: window.wpfwAdminUtils = { send, toast } (admin/js/admin.js)
  *
  * state.fields is the form structure, exactly as saved in the database:
  *   [ field, field, { type: 'container', css_class, columns: [ { width, fields: [ field, ... ] } ] }, ... ]

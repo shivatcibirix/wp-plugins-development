@@ -66,8 +66,7 @@ Admin and public assets are separate:
 
 ## Distribution
 
-- Each plugin must be ready for the WordPress.org plugin repository, but is **not published**: it is distributed
-  through a private repository, as installable code.
+- Each plugin must be ready for the WordPress.org plugin repository, but is **not published**: it is distributed through a private repository, as installable code.
 
 ## Way of working
 

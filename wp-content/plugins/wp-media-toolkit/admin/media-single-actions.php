@@ -386,7 +386,7 @@ function wpmt_media_action_notice() {
 		? __( 'The action could not be completed. Please try again.', 'wp-media-toolkit' )
 		/* translators: %s: action name, e.g. "Add watermark". */
 		: sprintf( __( 'Done: %s.', 'wp-media-toolkit' ), $actions[ $action ]['label'] );
-	printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', $error ? 'error' : 'success', esc_html( $text ) );
+	printf( '<div class="notice notice-%1$s is-dismissible wpmt-msg"><p>%2$s</p></div>', $error ? 'error' : 'success', esc_html( $text ) );
 }
 
 /**

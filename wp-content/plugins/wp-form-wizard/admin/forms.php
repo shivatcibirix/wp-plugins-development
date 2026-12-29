@@ -3,7 +3,7 @@
  * Admin screen: All Forms (list) and its actions.
  *
  * Views: admin/views/forms.php, admin/views/form-edit.php
- * JS:    assets/js/admin.js
+ * JS:    admin/js/admin.js
  *
  * "Add New Form": a link (?page=wpfw-forms&action=new + nonce). It creates a blank form and opens it
  * in the editor (wpfw_handle_new_form()).

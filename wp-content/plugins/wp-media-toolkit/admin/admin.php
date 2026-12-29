@@ -33,8 +33,9 @@ function wpmt_is_plugin_screen() {
 }
 
 /**
- * Is this one of the plugin's screens where other plugins' messages are hidden? Media > Media Toolkit, and
- * WordPress' own screens for our taxonomies: Media > Folders and Media > Image Groups (list and edit a term).
+ * Is this one of the screens where other plugins' messages are hidden? Media > Media Toolkit, WordPress' own
+ * screens for our taxonomies: Media > Folders and Media > Image Groups (list and edit a term), and (owner 2026-12-29)
+ * the Media Library (upload.php, list and grid), Media > Add New (media-new.php) and the edit screen of a media file.
  *
  * @return bool
  */
@@ -43,7 +44,16 @@ function wpmt_is_quiet_screen() {
 		return true;
 	}
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-	return $screen && in_array( $screen->base, array( 'edit-tags', 'term' ), true )
+	if ( ! $screen ) {
+		return false;
+	}
+	if ( in_array( $screen->base, array( 'upload', 'media' ), true ) ) {
+		return true;
+	}
+	if ( 'post' === $screen->base && 'attachment' === $screen->post_type ) {
+		return true;
+	}
+	return in_array( $screen->base, array( 'edit-tags', 'term' ), true )
 		&& in_array( $screen->taxonomy, array( WPMT_GROUP_TAX, WPMT_FOLDER_TAX ), true );
 }
 
@@ -68,17 +78,44 @@ function wpmt_quiet_screen_assets() {
 
 /**
  * Hide admin notices from other plugins (and core) on our screens, so they stay clean.
- * Our own messages are printed inside the page template (class "wpmt-msg"), not through admin_notices.
+ * The plugin's own admin_notices callbacks (functions named wpmt_*: bulk action, Regenerate and watermark messages on
+ * the Media Library) are kept. All of the plugin's non-inline messages on these screens need the class "wpmt-msg".
  */
 function wpmt_hide_other_notices() {
 	if ( ! wpmt_is_quiet_screen() ) {
 		return;
 	}
+	$own = wpmt_own_notice_callbacks( 'admin_notices' );
 	remove_all_actions( 'admin_notices' );
+	foreach ( $own as $callback ) {
+		add_action( 'admin_notices', $callback[0], $callback[1], $callback[2] );
+	}
 	remove_all_actions( 'all_admin_notices' );
 	remove_all_actions( 'network_admin_notices' );
 	remove_all_actions( 'user_admin_notices' );
 	add_action( 'admin_notices', 'wpmt_quiet_screen_notices' );
+}
+
+/**
+ * The plugin's own callbacks on a notice hook: functions whose name starts with "wpmt_".
+ *
+ * @param string $hook Hook name, e.g. 'admin_notices'.
+ * @return array[] array( function name, priority, accepted args ).
+ */
+function wpmt_own_notice_callbacks( $hook ) {
+	global $wp_filter;
+	$own = array();
+	if ( empty( $wp_filter[ $hook ] ) || ! isset( $wp_filter[ $hook ]->callbacks ) ) {
+		return $own;
+	}
+	foreach ( $wp_filter[ $hook ]->callbacks as $priority => $callbacks ) {
+		foreach ( $callbacks as $callback ) {
+			if ( is_string( $callback['function'] ) && 0 === strpos( $callback['function'], 'wpmt_' ) ) {
+				$own[] = array( $callback['function'], $priority, $callback['accepted_args'] );
+			}
+		}
+	}
+	return $own;
 }
 
 /**
@@ -134,6 +171,12 @@ function wpmt_get_tabs() {
 		'avif'         => array(
 			'label' => __( 'AVIF Conversion', 'wp-media-toolkit' ),
 			'icon'  => 'dashicons-format-image',
+			'badge' => __( 'Coming soon', 'wp-media-toolkit' ),
+		),
+		// Owner (2026-12-29): a guide to CDNs, marked "Coming soon"; nothing is sent to a CDN yet.
+		'cdn'          => array(
+			'label' => __( 'CDN', 'wp-media-toolkit' ),
+			'icon'  => 'dashicons-cloud',
 			'badge' => __( 'Coming soon', 'wp-media-toolkit' ),
 		),
 		'icons'        => array(

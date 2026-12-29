@@ -1,0 +1,10 @@
+================= env ================
+
+Wordpress doesn't read .env files.
+We have 50 plus websites some site uses custom forms, some site uses gravity forms.
+We will create a wordpress plugin (Sensei CRM Connector) which will save following important data.
+# CRM OAuth settings
+CRM_CLIENT_ID=your-client-id
+CRM_CLIENT_SECRET=your-client-secret : - Encrypted before saving and never shown again. The box shows "Saved ••••"; will do it if neccessary.
+CRM_TOKEN_URL=https://crm.example.com/oauth/token
+CRM_API_URL=https://crm.example.com/api/leads

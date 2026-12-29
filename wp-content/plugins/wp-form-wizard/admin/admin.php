@@ -80,8 +80,8 @@ function wpfw_admin_assets() {
 		return;
 	}
 
-	wp_enqueue_style( 'wpfw-admin', WPFW_URL . 'assets/css/admin.css', array(), wpfw_asset_version( 'assets/css/admin.css' ) );
-	wp_enqueue_script( 'wpfw-admin', WPFW_URL . 'assets/js/admin.js', array( 'jquery' ), wpfw_asset_version( 'assets/js/admin.js' ), true );
+	wp_enqueue_style( 'wpfw-admin', WPFW_URL . 'admin/css/admin.css', array(), wpfw_asset_version( 'admin/css/admin.css' ) );
+	wp_enqueue_script( 'wpfw-admin', WPFW_URL . 'admin/js/admin.js', array( 'jquery' ), wpfw_asset_version( 'admin/js/admin.js' ), true );
 
 	wp_localize_script(
 		'wpfw-admin',
@@ -148,7 +148,7 @@ function wpfw_admin_view( $view, $args = array() ) {
 
 /**
  * Verify nonce + capability for admin AJAX requests. Stops with a JSON error on failure.
- * JS sends the nonce as "nonce" (see assets/js/admin.js).
+ * JS sends the nonce as "nonce" (see admin/js/admin.js).
  */
 function wpfw_admin_verify_ajax() {
 	if ( ! check_ajax_referer( 'wpfw_admin', 'nonce', false ) || ! current_user_can( wpfw_capability() ) ) {

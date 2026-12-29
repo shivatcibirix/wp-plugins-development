@@ -41,7 +41,7 @@ function wpfw_table( $name ) {
  * Version string for a CSS/JS file: plugin version + file modification time.
  * Browsers load the new file as soon as it changes (no hard refresh needed).
  *
- * @param string $relative_path Path inside the plugin, e.g. 'assets/css/admin.css'.
+ * @param string $relative_path Path inside the plugin, e.g. 'admin/css/admin.css'.
  * @return string
  */
 function wpfw_asset_version( $relative_path ) {

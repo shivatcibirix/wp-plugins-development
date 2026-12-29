@@ -5,6 +5,10 @@ After finishing a feature: set its status here, update `readme.txt` (shown in th
 
 Complexity: **Low** = a few hours, **Medium** = about a day, **High** = several days.
 
+> **✅ Complete (owner, 2026-12-29): this version (1.0.0, same code as 0.35.4) is finished. New features go into the next version.** The open item
+> (#38 AVIF conversion) and the "possible later" ideas in AGENTS.md are candidates for that next version.
+> 1.1.0 (owner, 2026-12-29): CDN tab "Coming soon" with a guide (#44); CDN features themselves on request.
+>
 > **Finishing (owner, 2026-12-28):** the plugin is being finished. **No new features until the owner asks for one.** #23 and #24 are
 > dropped (not planned). The open item below (#38 conversion) and every "possible later" idea in AGENTS.md are **on request only**. Work now = fixes, tests,
 > polish and release readiness.
@@ -54,5 +58,6 @@ Complexity: **Low** = a few hours, **Medium** = about a day, **High** = several 
 | 41 | Warn about unticked large sizes | Watermark | Low | Owner's question (2026-12-25). Unticked sizes stay clean and are listed in every page's `srcset`. Yellow note + row label when an unticked size is larger than 300 px. Owner (2026-12-28): 300 px is fine. Built (live with CSS `:has()`, filter `wpmt_watermark_warn_px`): see AGENTS.md. | ✅ Done (0.32.0) |
 | 42 | Remember replaced size files and delete them with the image | Image Sizes (Regenerate) | Low–Medium | Owner agreed (2026-12-25) after finding leftover files (e.g. `Screenshot-…-767x327.png`) in uploads after deleting images. When Regenerate replaces a size file (new dimensions = new file name), record the old file name on the image (post meta; Replace file (#35) already records them in `_wpmt_replaced_files`, reuse it); on `delete_attachment` delete those files too, unless still used (same safety check as #11: post content, post meta, options). Built (Regenerate and Replace file both record; Files & sizes lists them): see AGENTS.md. | ✅ Done (0.29.0) |
 | 43 | "Find leftover files" tool | Tools | Medium | Owner agreed (2026-12-25). Scan the uploads year/month folders for files no Media Library item owns (old sizes, stray `.webp` copies), skipping the plugin's own folders (`wp-media-toolkit/`, `wpmt-icons/`). List with preview, size and where it may still be used; delete only what the admin ticks. Batch-style scan for big sites. Never delete by name pattern alone. Built as a Tools tab section: see AGENTS.md. | ✅ Done (0.27.0) |
+| 44 | CDN | Own tab "CDN" | Guide: Low; CDN features: to decide | Owner's question (2026-12-29): are watermarked and WebP images uploaded to a CDN? The owner doesn't know CDNs yet and asked for an empty tab marked "Coming soon" that explains everything (types, cost, features, how to upload). Built: tab with the guide (1.1.0), full notes and ideas for a later version in [docs/cdn.md](cdn.md). | Tab "Coming soon" with guide (1.1.0); CDN features on request |
 
 **Suggested order:** ~~#3–7 (Upload Rules)~~ → ~~#8, #2~~ → ~~#10~~ → ~~WebP (#13–16)~~ → ~~watermark (#17–20)~~ → ~~#21~~ → **#22 SVG / icon library and #23 other media types (PDF, docs) last**, then ~~#26 block editor icon picker~~, then maybe #24 video/audio; #25 folders / organising the library also at the end (order to agree). Added 2026-12-24: #27–38; quick wins first (#27, #28, #29, #30, #33), order to agree with the owner. Added 2026-12-25: #39–41 (watermark protection, waiting for the owner's answers), #42–43 (leftover files). **Next tasks (owner, 2026-12-25): #39–41**, once the owner answers their questions.

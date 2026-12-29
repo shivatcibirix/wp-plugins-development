@@ -79,7 +79,7 @@ privacy need a setting and sensible defaults):
   The "WP Form Wizard" brand links back to All Forms.
 - **Other plugins' notices are hidden** on our screens (`wpfw_hide_admin_notices()`, owner 2026-12-18). Print our own
   notices inside the views; anything hooked to `admin_notices` won't show there.
-- **Destructive actions** ask first with `data-wpfw-confirm="..."` (handled in `assets/js/admin.js`).
+- **Destructive actions** ask first with `data-wpfw-confirm="..."` (handled in `admin/js/admin.js`).
 - **Asset versions** use `wpfw_asset_version()` (based on file modification time), so browsers always load the latest CSS/JS.
 
 ## File map
@@ -105,7 +105,7 @@ includes/                 Loaded on front end and admin
   notifications.php       Email notifications: storage (wpfw_form_meta), tags, sending via wp_mail (+ SMTP)
   confirmation.php        After a submission: message (tags, safe HTML), Hide / Reset Form, redirect + query string
   frontend.php            Shortcode [wp_form_wizard id="X"], rendering, preview (/?wpfw_preview=X)
-  block.php               Block editor block "WP Form Wizard" (blocks/form/block.json + assets/js/block.js): dynamic,
+  block.php               Block editor block "WP Form Wizard" (blocks/form/block.json + admin/js/block.js): dynamic,
                           renders through the shortcode
   ajax.php                Front-end submit handler (wp_ajax(_nopriv)_wpfw_submit)
 admin/                    Admin only
@@ -124,7 +124,8 @@ admin/                    Admin only
   test-email.php          Global Settings > SMTP: "Send a Test Email" box (views/settings-test-email.php)
   views/                  Screen templates (plain PHP/HTML). settings-nav / settings-section-head / settings-fields
                           are shared by Global Settings and Form Settings
-assets/css, assets/js     admin.css/admin.js (all screens), form-editor.*, public.*, block.js (block editor, no build step)
+admin/css, admin/js       admin.css/admin.js (all screens), form-editor.*, block.js (block editor, no build step)
+public/css, public/js     public.css / public.js (front end, loaded only where a form is shown)
 blocks/form/block.json    Block definition (name, attribute formId, editor script / style handles)
 public/templates/         Front-end form template (themes can override in /wp-form-wizard/)
 tools/seed-entries.php    CLI only: adds demo entries for testing
@@ -135,7 +136,7 @@ docs/                     Notes for developers / AI agents (not needed at runtim
 
 - **New field type:**
   1. Add it to `wpfw_field_types()` in `includes/fields.php` (settings per tab, built-in `rules`).
-  2. Add a canvas preview in `assets/js/form-editor.js` (`previews`), or with `window.wpfwEditorPreviews`.
+  2. Add a canvas preview in `admin/js/form-editor.js` (`previews`), or with `window.wpfwEditorPreviews`.
   3. Add the HTML in `wpfw_render_field_control()` (`includes/frontend.php`).
   4. Add sanitizing in `wpfw_sanitize_value()` if needed.
   5. A choice-like type (fixed list of allowed values)? Add it to `wpfw_field_choice_labels()` and use the `in` rule.
@@ -145,7 +146,7 @@ docs/                     Notes for developers / AI agents (not needed at runtim
     is shown and kept only on the first element of its type (Form Step's progress setting).
   - Conditional Logic is added to its Advanced tab automatically; it works if the field's HTML is printed through
     `wpfw_render_field()` and its inputs are named `wpfw[name]` / `wpfw[name][]`.
-- **Conditional logic rules** exist twice: `includes/conditions.php` (decides on submit) and `assets/js/public.js`
+- **Conditional logic rules** exist twice: `includes/conditions.php` (decides on submit) and `public/js/public.js`
   (shows / hides while typing). Change both together and keep them giving the same answers.
 - **New validation rule:** add a `case` in `wpfw_validate_rule()`, or use the `wpfw_validate_rule_{rule}` filter.
   Get its text with `wpfw_validation_message( $rule, $replace )`, and add a `message_{rule}` setting to the

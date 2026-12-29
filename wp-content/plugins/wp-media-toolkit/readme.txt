@@ -4,7 +4,7 @@ Tags: media, image sizes, watermark, webp, svg
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.35.4
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ Adds a **Media > Media Toolkit** screen with one tab per feature:
 * **WebP Conversion** - convert images to WebP and see which ones are converted.
 * **SVG & Icons** - safe SVG uploads for administrators, and an icon library with sets, export and import.
 * **AVIF Conversion** - coming soon: shows whether your server can make AVIF files.
+* **CDN** - coming soon: a plain guide to CDNs (types, costs, how to set one up) and what they mean for your watermarked and WebP images.
 * **Tools** - export and import the plugin's settings, and find duplicate images, unused images and leftover files.
 
 In the Media Library it adds:
@@ -206,6 +207,10 @@ In the Media Library list, a **Watermark** column shows Yes, No (with the reason
 
 AVIF is a newer image format than WebP: photos are usually smaller again at the same quality, and all current major browsers show it (Chrome, Edge, Firefox, Safari 16 and later). The conversion is planned for a later version and will work like WebP Conversion: copies next to your files (originals never changed), bulk conversion, and showing the copies to visitors. The tab already shows whether your server can make AVIF files (GD on PHP 8.1 or later with AVIF support, or Imagick with an AVIF encoder, and WordPress 6.5 or later). Nothing on this tab changes your images yet.
 
+= CDN (coming soon) =
+
+A CDN (content delivery network) keeps copies of your site's files (images, CSS, JavaScript, fonts and videos) on servers around the world, so pages load faster. The plugin does not send images to a CDN yet. The **CDN** tab explains, in plain words, the types of CDN (proxy, pull, image CDN and offload to cloud storage), rough costs, what to look for, how to set one up, and what each type means for your watermarked images and WebP copies. Nothing on this tab changes your site.
+
 = Media Library folders =
 
 Sort your files into folders. **These folders are labels, not real folders on the server:** they only help you sort and find files in the admin. Putting a file in a folder never moves it; it stays in the uploads folder (for example uploads/2026/12/) with the same address forever. See the FAQ "Do folders move my files on the server?".
@@ -296,6 +301,10 @@ Section **Leftover files** of the **Tools** tab finds image files in your upload
 3. Go to **Media > Media Toolkit**.
 
 == Frequently Asked Questions ==
+
+= Will my watermarked and WebP images be uploaded to a CDN? =
+
+The plugin uploads nothing: every file stays on your server. With most CDNs (proxy CDNs such as Cloudflare, and pull CDNs such as Bunny CDN) you don't upload anything either: the CDN copies each image the first time a visitor asks for it, exactly as your site shows it. Watermarked images stay watermarked and the WebP copies are copied too, while the protected clean copies are not. After Replace file, a watermark change or Regenerate, purge (clear) the CDN's cache so it shows the new picture. "Offload" plugins that upload files to cloud storage don't work well with this plugin yet. See the **CDN** tab.
 
 = Do folders move my files on the server? =
 
@@ -423,6 +432,16 @@ In uploads/wpmt-icons/, one folder per set, for example uploads/wpmt-icons/arrow
 The Media Toolkit screen hides other plugins' admin notices to keep it clean. They still show on the rest of the admin.
 
 == Changelog ==
+
+= 1.1.1 =
+* Other plugins' messages and warnings are now also hidden on Media > Library (list and grid), Media > Add New and the edit screen of a media file. The plugin's own messages and WordPress' own messages (for example "Media file updated", upload errors and "Connection lost") still show.
+
+= 1.1.0 =
+* New tab **CDN**, marked "Coming soon": a plain guide to CDNs (types, rough costs, what to look for, how to set one up) and what each type means for your watermarked images and WebP copies. Nothing is sent to a CDN yet.
+* New FAQ: "Will my watermarked and WebP images be uploaded to a CDN?"
+
+= 1.0.0 =
+* First complete release. Same features as 0.35.4; new features will come in the next version.
 
 = 0.35.4 =
 * Media > Folders: a clear note that folders are labels in the admin, not real folders on the server, and why files are never moved. Also in the FAQ.

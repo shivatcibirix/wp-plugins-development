@@ -4,7 +4,7 @@
  * copying the shortcode (like Fluent Forms' block).
  *
  *   blocks/form/block.json   Block definition: name wp-form-wizard/form, one attribute "formId".
- *   assets/js/block.js       Editor UI (plain JavaScript, no build step): form dropdown, live preview.
+ *   admin/js/block.js       Editor UI (plain JavaScript, no build step): form dropdown, live preview.
  *   This file                Registration, the front-end output, and the data the editor needs.
  *
  * It is a dynamic block: the post stores only <!-- wp:wp-form-wizard/form {"formId":3} /-->, and the form is
@@ -35,9 +35,9 @@ function wpfw_register_block() {
 	// The editor script must be registered before the block, because block.json names its handle.
 	wp_register_script(
 		'wpfw-block-editor',
-		WPFW_URL . 'assets/js/block.js',
+		WPFW_URL . 'admin/js/block.js',
 		array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render' ),
-		wpfw_asset_version( 'assets/js/block.js' ),
+		wpfw_asset_version( 'admin/js/block.js' ),
 		true
 	);
 

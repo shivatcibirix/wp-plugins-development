@@ -63,11 +63,11 @@ final class WPEM_WPConfig {
 	public static function read() {
 		$path = WPEM_Paths::wp_config_path();
 		if ( '' === $path ) {
-			return new WP_Error( 'wpem_no_config', 'wp-config.php was not found.' );
+			return new WP_Error( 'wpem_no_config', __( 'wp-config.php was not found.', 'wp-environment-manager' ) );
 		}
 		$contents = @file_get_contents( $path );
 		if ( false === $contents ) {
-			return new WP_Error( 'wpem_config_read', sprintf( 'Could not read %s.', $path ) );
+			return new WP_Error( 'wpem_config_read', sprintf( /* translators: %s: file or folder path */ __( 'Could not read %s.', 'wp-environment-manager' ), $path ) );
 		}
 		return $contents;
 	}
@@ -263,7 +263,7 @@ final class WPEM_WPConfig {
 		}
 		$tokens = token_get_all( $contents );
 		if ( empty( $tokens[0] ) || ! is_array( $tokens[0] ) || T_OPEN_TAG !== $tokens[0][0] ) {
-			return new WP_Error( 'wpem_config_format', 'wp-config.php must start with "<?php" (no blank line or byte-order mark before it).' );
+			return new WP_Error( 'wpem_config_format', __( 'wp-config.php must start with "<?php" (no blank line or byte-order mark before it).', 'wp-environment-manager' ) );
 		}
 		$tag = $tokens[0][1];
 		$eol = self::eol( $contents );
@@ -379,11 +379,11 @@ final class WPEM_WPConfig {
 			$ok = $ok && isset( $significant[ $j + 1 ] ) && ')' === $significant[ $j ]['id'] && ';' === $significant[ $j + 1 ]['id'];
 
 			if ( ! WPEM_Dotenv::is_constant_name( $key ) ) {
-				$record['reason'] = 'name is reserved or not UPPER_CASE';
+				$record['reason'] = __( 'name is reserved or not UPPER_CASE', 'wp-environment-manager' );
 			} elseif ( ! $ok ) {
-				$record['reason'] = 'value is calculated, not a plain value';
+				$record['reason'] = __( 'value is calculated, not a plain value', 'wp-environment-manager' );
 			} elseif ( null !== $prev && ! in_array( $prev, array( ';', '{', '}', T_OPEN_TAG ), true ) ) {
-				$record['reason'] = 'inside a condition';
+				$record['reason'] = __( 'inside a condition', 'wp-environment-manager' );
 			} else {
 				$record['movable'] = true;
 				$record['end']     = $significant[ $j + 1 ]['end'];
@@ -396,7 +396,7 @@ final class WPEM_WPConfig {
 		foreach ( $found as &$record ) {
 			if ( $record['movable'] && $counts[ $record['key'] ] > 1 ) {
 				$record['movable'] = false;
-				$record['reason']  = 'defined more than once';
+				$record['reason']  = __( 'defined more than once', 'wp-environment-manager' );
 			}
 		}
 		unset( $record );
@@ -497,7 +497,7 @@ final class WPEM_WPConfig {
 		try {
 			token_get_all( $contents, TOKEN_PARSE );
 		} catch ( ParseError $e ) {
-			return new WP_Error( 'wpem_syntax', 'The change would have broken wp-config.php (' . $e->getMessage() . '), so nothing was written.' );
+			return new WP_Error( 'wpem_syntax', sprintf( /* translators: %s: PHP error message */ __( 'The change would have broken wp-config.php (%s), so nothing was written.', 'wp-environment-manager' ), $e->getMessage() ) );
 		}
 		return true;
 	}
@@ -512,14 +512,14 @@ final class WPEM_WPConfig {
 	public static function write( $new, $old ) {
 		$path = WPEM_Paths::wp_config_path();
 		if ( '' === $path || ! is_writable( $path ) ) {
-			return new WP_Error( 'wpem_config_locked', 'wp-config.php is not writable by PHP.' );
+			return new WP_Error( 'wpem_config_locked', __( 'wp-config.php is not writable by PHP.', 'wp-environment-manager' ) );
 		}
 		$valid = self::validate( $new );
 		if ( is_wp_error( $valid ) ) {
 			return $valid;
 		}
 		if ( @file_get_contents( $path ) !== $old ) {
-			return new WP_Error( 'wpem_config_changed', 'wp-config.php changed while this was running. Reload the page and try again.' );
+			return new WP_Error( 'wpem_config_changed', __( 'wp-config.php changed while this was running. Reload the page and try again.', 'wp-environment-manager' ) );
 		}
 		$backup = WPEM_Files::backup( $path, WPEM_Paths::backup_dir(), 'wp-config', '.php' );
 		if ( is_wp_error( $backup ) ) {

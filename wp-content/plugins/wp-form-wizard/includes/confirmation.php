@@ -99,7 +99,7 @@ function wpfw_confirmation_query_args( $template, $tags ) {
 }
 
 /**
- * What the browser gets after a successful submission (assets/js/public.js shows / does it).
+ * What the browser gets after a successful submission (public/js/public.js shows / does it).
  *
  * @param object $form     Form row.
  * @param int    $entry_id Entry ID.

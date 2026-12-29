@@ -9,7 +9,7 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 - List with status tabs (All / Published / Draft), search, sorting (ID, Title, Created), pagination.
 - "Add New Form" popup with templates; duplicate, delete, Published/Draft switch (AJAX), copy shortcode.
 
-### Form editor (`admin/form-editor.php`, `admin/views/form-edit.php`, `assets/js/form-editor.js`)
+### Form editor (`admin/form-editor.php`, `admin/views/form-edit.php`, `admin/js/form-editor.js`)
 - Canvas with drag and drop (jQuery UI). Each item has a gear (settings), duplicate and delete icon.
 - Sidebar boxes in one accordion: Form Header / Field Container / General Fields / Advanced Fields.
   **Only one box is open at a time** (owner, 2026-12-15); clicking the open box closes it. The open box is
@@ -174,7 +174,7 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 - Tested with a standalone PHP CLI script (WordPress not loaded): Global Settings checks unchanged after the
   refactor (SMTP rules, number check, password keep / remove), confirmation rules, menus. Not tested in a browser.
 
-### Block editor block (owner, 2026-12-21; `blocks/form/block.json`, `includes/block.php`, `assets/js/block.js`)
+### Block editor block (owner, 2026-12-21; `blocks/form/block.json`, `includes/block.php`, `admin/js/block.js`)
 - Block **"WP Form Wizard"** (`wp-form-wizard/form`, category Widgets): pick a form from a dropdown instead of
   copying the shortcode (like Fluent Forms' block). Plain JavaScript, no build step; texts from PHP (`window.wpfwBlock`).
 - **Dynamic:** the post stores only `{"formId":3}`; `wpfw_render_block()` prints the form through `wpfw_shortcode()`,
@@ -490,6 +490,11 @@ and adjust "Open questions" / "Next steps". Newest log entries at the top.
 3. "Export selected" bulk action (CSV of the checked entries only).
 
 ## Decision log
+
+- **2026-12-29**
+  - **Assets moved** (owner, version 1.0.1): CSS and JS moved from `assets/` to `admin/css`, `admin/js` (admin.*, form-editor.*,
+    block.js) and `public/css`, `public/js` (public.*), as the global guidelines ask. Moved with `git mv`; every enqueue and comment
+    updated. Handles, block.json and `wpfw_asset_version()` unchanged. The `assets/` folder is gone.
 
 - **2026-12-22**
   - **Integrations plan** (owner agreed; "this chat is for CRM integration only"):

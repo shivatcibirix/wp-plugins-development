@@ -3,7 +3,7 @@
  * Plugin Name:       WP Form Wizard
  * Plugin URI:
  * Description:       Create unlimited forms with AJAX submission and server-side validation.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:
@@ -36,6 +36,8 @@
  *   admin/entries.php        Entries screen (list + pagination).
  *   tools/seed-entries.php   Developer tool (command line only): add dummy entries for testing.
  *   admin/views/*.php        Admin screen templates.
+ *   admin/css, admin/js      Admin styles and scripts (all screens, form editor, block editor).
+ *   public/css, public/js    Front-end styles and scripts (loaded only where a form is shown).
  *   public/templates/*.php   Frontend templates (overridable in theme: /wp-form-wizard/).
  *
  * All functions, hooks, options and tables use the "wpfw_" prefix.
@@ -43,7 +45,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPFW_VERSION', '1.0.0' );
+define( 'WPFW_VERSION', '1.0.1' );
 define( 'WPFW_DB_VERSION', '1.3.0' ); // Bump this whenever table structure changes.
 define( 'WPFW_FILE', __FILE__ );
 define( 'WPFW_PATH', plugin_dir_path( __FILE__ ) );

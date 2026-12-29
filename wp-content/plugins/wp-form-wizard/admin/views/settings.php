@@ -14,7 +14,7 @@
  *   $args['notice']       array( 'type' => success|error, 'message' => ... ) or null.
  *   $args['test_email']   SMTP section only: data of the "Send Test Email" box (admin/test-email.php), else null.
  *
- * Menu links load the page again (?section=...). assets/js/admin.js opens and closes the menu groups
+ * Menu links load the page again (?section=...). admin/js/admin.js opens and closes the menu groups
  * and shows/hides settings with "show_if"; without JavaScript everything stays visible.
  *
  * One plain POST form; inputs are named wpfw_settings[key]. No client-side validation.

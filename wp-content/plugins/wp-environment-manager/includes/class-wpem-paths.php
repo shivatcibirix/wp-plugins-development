@@ -162,8 +162,17 @@ final class WPEM_Paths {
 			return array(
 				'ok'      => false,
 				'code'    => 'open_basedir',
-				'message' => sprintf( 'This server only lets PHP use these folders (the open_basedir setting): %1$s. %2$s is outside them.', implode( ', ', self::open_basedir_list() ), $dir ),
-				'fix'     => sprintf( 'Add %s to open_basedir in your hosting panel\'s PHP settings (cPanel: MultiPHP INI Editor; Plesk: PHP Settings), or ask your host to. Many hosts allow the whole home folder.', $parent ),
+				'message' => sprintf(
+					/* translators: 1: list of folders, 2: folder path */
+					__( 'This server only lets PHP use these folders (the open_basedir setting): %1$s. %2$s is outside them.', 'wp-environment-manager' ),
+					implode( ', ', self::open_basedir_list() ),
+					$dir
+				),
+				'fix'     => sprintf(
+					/* translators: %s: folder path */
+					__( 'Add %s to open_basedir in your hosting panel\'s PHP settings (cPanel: MultiPHP INI Editor; Plesk: PHP Settings), or ask your host to. Many hosts allow the whole home folder.', 'wp-environment-manager' ),
+					$parent
+				),
 			);
 		}
 		if ( @is_dir( $dir ) ) {
@@ -173,24 +182,31 @@ final class WPEM_Paths {
 			return array(
 				'ok'      => false,
 				'code'    => 'permissions',
-				'message' => sprintf( '%s exists, but PHP cannot read and write in it.', $dir ),
-				'fix'     => 'Give the account PHP runs as read and write access to it (for example owner = that account, permissions 750).',
+				/* translators: %s: folder path */
+				'message' => sprintf( __( '%s exists, but PHP cannot read and write in it.', 'wp-environment-manager' ), $dir ),
+				'fix'     => __( 'Give the account PHP runs as read and write access to it (for example owner = that account, permissions 750).', 'wp-environment-manager' ),
 			);
 		}
 		if ( ! @is_dir( $parent ) ) {
 			return array(
 				'ok'      => false,
 				'code'    => 'missing',
-				'message' => sprintf( '%s does not exist or PHP cannot see it.', $parent ),
-				'fix'     => 'Set WPEM_PRIVATE_DIR to a folder outside the web root that PHP can write to.',
+				/* translators: %s: folder path */
+				'message' => sprintf( __( '%s does not exist or PHP cannot see it.', 'wp-environment-manager' ), $parent ),
+				'fix'     => __( 'Set WPEM_PRIVATE_DIR to a folder outside the web root that PHP can write to.', 'wp-environment-manager' ),
 			);
 		}
 		if ( ! @is_writable( $parent ) ) {
 			return array(
 				'ok'      => false,
 				'code'    => 'permissions',
-				'message' => sprintf( 'PHP is not allowed to create folders in %s.', $parent ),
-				'fix'     => sprintf( 'Create the folder %s yourself with FTP or your hosting file manager, make it writable by PHP, then run the setup again.', $dir ),
+				/* translators: %s: folder path */
+				'message' => sprintf( __( 'PHP is not allowed to create folders in %s.', 'wp-environment-manager' ), $parent ),
+				'fix'     => sprintf(
+					/* translators: %s: folder path */
+					__( 'Create the folder %s yourself with FTP or your hosting file manager, make it writable by PHP, then run the setup again.', 'wp-environment-manager' ),
+					$dir
+				),
 			);
 		}
 		return $result;

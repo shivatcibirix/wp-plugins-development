@@ -42,7 +42,7 @@
 		}
 		box = document.createElement( 'div' );
 		box.id = 'wpmt-bulk-notice';
-		box.className = 'notice wpmt-bulk-notice';
+		box.className = 'notice wpmt-msg wpmt-bulk-notice';
 		box.innerHTML = '<p class="wpmt-bulk-notice__text" role="status"></p><p><button type="button" class="button wpmt-bulk-notice__stop"></button></p>';
 		box.querySelector( 'button' ).textContent = i18n.stop;
 		box.querySelector( 'button' ).addEventListener( 'click', function () {
@@ -61,7 +61,7 @@
 		var box = notice();
 		var stop = box.querySelector( 'button' );
 
-		box.className = 'notice wpmt-bulk-notice notice-' + type;
+		box.className = 'notice wpmt-msg wpmt-bulk-notice notice-' + type;
 		box.querySelector( '.wpmt-bulk-notice__text' ).textContent = text;
 		stop.parentNode.hidden = ! showStop;
 		stop.disabled = false;

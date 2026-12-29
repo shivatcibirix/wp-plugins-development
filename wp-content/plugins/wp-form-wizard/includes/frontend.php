@@ -19,8 +19,8 @@ function wpfw_register_public_assets() {
 		return;
 	}
 
-	wp_register_style( 'wpfw-public', WPFW_URL . 'assets/css/public.css', array(), wpfw_asset_version( 'assets/css/public.css' ) );
-	wp_register_script( 'wpfw-public', WPFW_URL . 'assets/js/public.js', array(), wpfw_asset_version( 'assets/js/public.js' ), true );
+	wp_register_style( 'wpfw-public', WPFW_URL . 'public/css/public.css', array(), wpfw_asset_version( 'public/css/public.css' ) );
+	wp_register_script( 'wpfw-public', WPFW_URL . 'public/js/public.js', array(), wpfw_asset_version( 'public/js/public.js' ), true );
 
 	wp_localize_script(
 		'wpfw-public',
@@ -526,7 +526,7 @@ function wpfw_render_field_control( $field, $id, $extra ) {
 			break;
 
 		case 'color':
-			// The text box is what is submitted; the browser's colour picker only fills it in (assets/js/public.js).
+			// The text box is what is submitted; the browser's colour picker only fills it in (public/js/public.js).
 			$swatch = wpfw_is_hex_color( $default ) ? strtolower( $default ) : '#000000';
 			if ( 4 === strlen( $swatch ) ) {
 				$swatch = '#' . $swatch[1] . $swatch[1] . $swatch[2] . $swatch[2] . $swatch[3] . $swatch[3]; // #abc => #aabbcc.

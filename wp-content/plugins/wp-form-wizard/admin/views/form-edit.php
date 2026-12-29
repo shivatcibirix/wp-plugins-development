@@ -2,7 +2,7 @@
 /**
  * Screen: Form Editor (?page=wpfw-forms&action=edit&form_id=X).
  *
- * The canvas and the field settings popup are rendered by assets/js/form-editor.js.
+ * The canvas and the field settings popup are rendered by admin/js/form-editor.js.
  * The "Submit Button" popup (form settings) is plain HTML below; inputs with [data-form-setting] are sent on save.
  *
  * @package WP_Form_Wizard

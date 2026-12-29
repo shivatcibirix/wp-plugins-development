@@ -1,22 +1,43 @@
 # WP Media Toolkit: instructions for AI agents and developers
 
 Extra controls for the Media Library, on one screen: **Media > Media Toolkit**, with vertical tabs
-(Overview, General Settings, Image Sizes, Watermark, WebP Conversion, AVIF Conversion ("Coming soon"), SVG & Icons, Tools, Help).
+(Overview, General Settings, Image Sizes, Watermark, WebP Conversion, AVIF Conversion and CDN (both "Coming soon"), SVG & Icons, Tools, Help).
 Tools has four sections: Export / import settings, Duplicate images, Unused images, Leftover files. WordPress' own screens
 Media > Folders and Media > Image Groups belong to the plugin too.
 
+> **✅ Complete (owner, 2026-12-29): version 1.0.0 is finished (same code as 0.35.4). New features belong to the next version, when the owner starts it.**
+> Until then only fixes. The open roadmap item (#38 AVIF conversion) and the "possible later" ideas are candidates for the next version.
+> 1.1.0 (owner, 2026-12-29): CDN tab "Coming soon" with a guide (#44); CDN features only when the owner asks.
+>
 > **Finishing (owner, 2026-12-28): do not add new features until the owner asks for one.** Only fixes, tests, polish and release
 > readiness. "Possible later" notes below are ideas, not tasks.
 
 ## Status
+
+- **CDN tab, "Coming soon"** (roadmap #44, owner 2026-12-29, version 1.1.0). Owner asked whether watermarked and WebP images are
+  uploaded to a CDN, doesn't know CDNs yet, and asked for an empty tab marked "Coming soon" that explains everything. Tab `cdn` after
+  AVIF (`admin/views/tabs/cdn.php`: what a CDN is, the short answer, table of types proxy/pull/image CDN/offload with rough 2026
+  prices; `admin/views/parts/cdn-guide.php`: what to look for, setup steps, notes with this plugin, ideas for later; a read-only
+  localhost/private-address note). Nothing saved, no remote requests. Short answer: the plugin uploads nothing; proxy and pull CDNs
+  copy what visitors get (watermarked files, `.webp` copies; backups are denied), purge after Replace file / watermark / Regenerate
+  (same address); offload plugins don't fit (our `.webp` not in the metadata, later changes not re-uploaded, "remove local files"
+  breaks most features). Full guide and developer ideas (CDN address in the WebP output buffer, `?v=` on the front end, purge API
+  = remote requests: ask first): [docs/cdn.md](docs/cdn.md). Readme: section "CDN (coming soon)" + FAQ.
 
 - **Other plugins' notices hidden on every plugin screen** (owner 2026-12-28, version 0.35.4). `wpmt_is_quiet_screen()` (admin/admin.php)
   = our page + edit-tags/term screens of `wpmt_group`/`wpmt_folder`. `wpmt_hide_other_notices()` now on those, at `in_admin_header`
   PHP_INT_MAX (was 1000). CSS safety net `admin/css/quiet-screens.css` (body class `wpmt-quiet`) for messages echoed outside the
   notice hooks or added by scripts: hides non-inline `.notice`/`div.error`/`div.updated`/`.update-nag` except `.wpmt-msg` and
   WordPress' `#message` / `#ajax-response` on the term screens. **Our own non-inline messages on these screens need class `wpmt-msg`**
-  (admin.php message box, views/replace.php). Media > Library is WordPress' screen: notices stay there (our own bulk/regenerate
-  messages use admin_notices on upload.php).
+  (admin.php message box, views/replace.php).
+  **Extended (owner 2026-12-29, version 1.1.1)** to Media > Library (`upload`, list + grid), Media > Add New (`media`) and the media
+  edit screen (`post` + post_type `attachment`; normal post screens untouched). Our own `admin_notices` callbacks on those screens
+  are kept: `wpmt_own_notice_callbacks()` collects every callback named `wpmt_*` before `remove_all_actions()` and re-adds it with
+  its priority. All of them (folders/groups/bulk/regenerate/single-action/watermark bulk notices, watermark warnings, the JS bulk
+  progress box) now carry `wpmt-msg`. CSS keeps WordPress' own messages there: `#message`, `.hide-if-js` (grid needs JS),
+  `#notice` / `#lost-connection-notice` / `#local-storage-notice` (edit screen), `#media-upload-error .notice` and
+  `#media-items div.error` (upload errors, incl. our upload rules). WordPress core's own nags (update, etc.) are removed there too,
+  as on our screens. Tests: scratchpad `quiet/t.php` (PHP), `quiet2/t.html` (CSS in headless Chrome).
   Same version: owner asked for a note so no admin is confused about folders, full width above both columns (edit-tags.php has no
   hook there): after removing the notices, `wpmt_hide_other_notices()` adds `wpmt_quiet_screen_notices()` = action
   `wpmt_screen_notices( $screen )` for our own top-of-screen notes (non-inline + `wpmt-msg`: WordPress' common.js moves them under

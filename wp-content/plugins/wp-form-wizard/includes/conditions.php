@@ -15,7 +15,7 @@
  *
  * Where it is used:
  *   - Front end: the field is wrapped in <div class="wpfw-conditional" data-wpfw-conditions="{...}"> and
- *     assets/js/public.js shows / hides it while the visitor types. That is only display.
+ *     public/js/public.js shows / hides it while the visitor types. That is only display.
  *   - Submit (includes/ajax.php): wpfw_visible_form_fields() removes the hidden fields BEFORE validation, so a
  *     hidden field is never checked (e.g. "required") and its answer is never saved, emailed or sent to hooks.
  *     The server works this out again from the submitted values; the browser is not trusted.

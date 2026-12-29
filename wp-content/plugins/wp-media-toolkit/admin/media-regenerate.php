@@ -182,9 +182,9 @@ function wpmt_media_regenerate_notice() {
 	}
 
 	if ( 'done' === $status ) {
-		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Image sizes regenerated.', 'wp-media-toolkit' ) . '</p></div>';
+		echo '<div class="notice notice-success is-dismissible wpmt-msg"><p>' . esc_html__( 'Image sizes regenerated.', 'wp-media-toolkit' ) . '</p></div>';
 	} else {
-		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'The image could not be regenerated.', 'wp-media-toolkit' ) . '</p></div>';
+		echo '<div class="notice notice-error is-dismissible wpmt-msg"><p>' . esc_html__( 'The image could not be regenerated.', 'wp-media-toolkit' ) . '</p></div>';
 	}
 }
 

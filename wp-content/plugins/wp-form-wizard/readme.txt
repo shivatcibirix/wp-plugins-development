@@ -2,7 +2,7 @@
 Tags: forms, contact form, form builder, ajax form, entries
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,9 @@ Yes. Copy `public/templates/form.php` from the plugin to `your-theme/wp-form-wiz
 No. Forms, entries, settings and uploaded files are kept when the plugin is deleted.
 
 == Changelog ==
+
+= 1.0.1 =
+* Internal: styles and scripts moved from assets/ to admin/ and public/, like the owner's other plugins. Nothing changes for users.
 
 = 1.0.0 =
 * First version.

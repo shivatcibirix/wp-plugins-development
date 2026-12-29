@@ -1,0 +1,1155 @@
+# Copyright (C) 2026 WP Environment Manager
+# This file is distributed under the same license as the WP Environment Manager plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Environment Manager 2.2.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-29T10:56:18+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: wp-environment-manager\n"
+
+#. Plugin Name of the plugin
+msgid "WP Environment Manager"
+msgstr ""
+
+#. Description of the plugin
+msgid "Keeps configuration in a per-server .env file outside the web root, connects it to wp-config.php automatically, and lets administrators edit it safely."
+msgstr ""
+
+#: includes/class-wpem-admin.php:57
+#: includes/class-wpem-admin.php:944
+msgid "Environment (.env)"
+msgstr ""
+
+#: includes/class-wpem-admin.php:58
+#: includes/class-wpem-admin.php:1007
+msgid "Environment"
+msgstr ""
+
+#: includes/class-wpem-admin.php:84
+msgid "Settings"
+msgstr ""
+
+#. translators: %s: URL of the plugin's settings page
+#: includes/class-wpem-admin.php:96
+#, php-format
+msgid "WP Environment Manager is active. <a href=\"%s\">Open Settings → Environment</a> to set it up."
+msgstr ""
+
+#: includes/class-wpem-admin.php:123
+#: includes/class-wpem-admin.php:1165
+msgid "Above the web root"
+msgstr ""
+
+#: includes/class-wpem-admin.php:124
+msgid "Inside the web root (PHP-protected)"
+msgstr ""
+
+#: includes/class-wpem-admin.php:125
+msgid "Server environment variables"
+msgstr ""
+
+#: includes/class-wpem-admin.php:135
+msgid "the server environment"
+msgstr ""
+
+#: includes/class-wpem-admin.php:136
+msgid "the settings file"
+msgstr ""
+
+#: includes/class-wpem-admin.php:145
+msgid "invalid project name"
+msgstr ""
+
+#: includes/class-wpem-admin.php:146
+msgid "file not found"
+msgstr ""
+
+#: includes/class-wpem-admin.php:147
+msgid "file is unreadable or larger than 256 KB"
+msgstr ""
+
+#: includes/class-wpem-admin.php:148
+msgid "file is not readable"
+msgstr ""
+
+#: includes/class-wpem-admin.php:149
+msgid "expected KEY=value"
+msgstr ""
+
+#: includes/class-wpem-admin.php:150
+msgid "missing closing quote"
+msgstr ""
+
+#: includes/class-wpem-admin.php:151
+msgid "unexpected text after the closing quote"
+msgstr ""
+
+#: includes/class-wpem-admin.php:275
+msgid "Could not read the plugin's loader file."
+msgstr ""
+
+#. translators: 1: constant name, 2: "the settings file" or "the server environment"
+#: includes/class-wpem-admin.php:320
+#, php-format
+msgid "%1$s is set in wp-config.php and in %2$s, with a different value."
+msgstr ""
+
+#. translators: 1: constant name, 2: "the settings file" or "the server environment"
+#: includes/class-wpem-admin.php:323
+#, php-format
+msgid "%1$s is set in wp-config.php and in %2$s."
+msgstr ""
+
+#: includes/class-wpem-admin.php:402
+msgid "Status"
+msgstr ""
+
+#: includes/class-wpem-admin.php:404
+msgid "Variables"
+msgstr ""
+
+#: includes/class-wpem-admin.php:405
+msgid "Add variable"
+msgstr ""
+
+#: includes/class-wpem-admin.php:406
+msgid "Move from wp-config"
+msgstr ""
+
+#: includes/class-wpem-admin.php:409
+msgid "Server environment"
+msgstr ""
+
+#: includes/class-wpem-admin.php:410
+#: includes/class-wpem-admin.php:1522
+msgid "Backups"
+msgstr ""
+
+#: includes/class-wpem-admin.php:412
+msgid "Advanced"
+msgstr ""
+
+#: includes/class-wpem-admin.php:413
+msgid "Help"
+msgstr ""
+
+#: includes/class-wpem-admin.php:423
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/class-wpem-admin.php:427
+msgid "Changes are switched off on this site (WPEM_READONLY or DISALLOW_FILE_MODS)."
+msgstr ""
+
+#: includes/class-wpem-admin.php:431
+msgid "The .env reader was just updated to match the plugin, so nothing was saved this time. Please do it again."
+msgstr ""
+
+#: includes/class-wpem-admin.php:449
+msgid "The form was incomplete. Reload and try again."
+msgstr ""
+
+#. translators: 1: file path, 2: reason
+#: includes/class-wpem-admin.php:454
+#, php-format
+msgid "Could not read %1$s: %2$s."
+msgstr ""
+
+#: includes/class-wpem-admin.php:465
+#: includes/class-wpem-admin.php:1160
+msgid "wp-config.php is not writable by PHP. The Advanced tab shows the block to add by hand."
+msgstr ""
+
+#: includes/class-wpem-admin.php:474
+msgid "Choose where to keep the settings."
+msgstr ""
+
+#: includes/class-wpem-admin.php:484
+msgid "Some settings were moved from wp-config.php to the server environment, so reading it cannot be turned off. Use \"Stop using .env\" on the Advanced tab instead."
+msgstr ""
+
+#. translators: %s: what to do about the problem
+#: includes/class-wpem-admin.php:495
+#, php-format
+msgid "How to fix: %s"
+msgstr ""
+
+#: includes/class-wpem-admin.php:497
+msgid "Or choose \"Inside the web root\" or \"Server environment variables\" below."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-admin.php:503
+#, php-format
+msgid "%s is inside the web root, so it could be downloaded. Define WPEM_PRIVATE_DIR as a folder outside the web root."
+msgstr ""
+
+#: includes/class-wpem-admin.php:511
+msgid "wp-content is not inside the folder that holds wp-config.php, so wp-config.php could not find the settings folder. Set WPEM_PRIVATE_DIR instead."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-admin.php:524
+#, php-format
+msgid "Created the folder %s"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:542
+#, php-format
+msgid "Added the protective first line to %s"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:559
+#, php-format
+msgid "Created %s"
+msgstr ""
+
+#: includes/class-wpem-admin.php:569
+msgid "wp-config.php was not changed, because these settings would be defined twice:"
+msgstr ""
+
+#: includes/class-wpem-admin.php:571
+msgid "Remove each one from one of the two places, then run the setup again."
+msgstr ""
+
+#. translators: 1: "the settings file" or "the server environment", 2: list of constant names
+#: includes/class-wpem-admin.php:583
+#, php-format
+msgid "Already set in %1$s, so removed from wp-config.php: %2$s."
+msgstr ""
+
+#. translators: %s: backup file path
+#: includes/class-wpem-admin.php:594
+#, php-format
+msgid "Updated wp-config.php (backup: %s)"
+msgstr ""
+
+#: includes/class-wpem-admin.php:597
+msgid "Everything was already set up."
+msgstr ""
+
+#: includes/class-wpem-admin.php:610
+msgid "Run the setup with a settings file first."
+msgstr ""
+
+#: includes/class-wpem-admin.php:622
+msgid "Nothing selected to move."
+msgstr ""
+
+#. translators: 1: file name, 2: list of constant names
+#: includes/class-wpem-admin.php:652
+#, php-format
+msgid "Moved to %1$s: %2$s."
+msgstr ""
+
+#. translators: %s: backup file path
+#: includes/class-wpem-admin.php:654
+#: includes/class-wpem-admin.php:852
+#, php-format
+msgid "wp-config.php backup: %s"
+msgstr ""
+
+#. translators: %s: backup file path
+#: includes/class-wpem-admin.php:656
+#, php-format
+msgid "Previous settings file: %s"
+msgstr ""
+
+#. translators: %s: constant name
+#: includes/class-wpem-admin.php:716
+#, php-format
+msgid "%s was moved here from wp-config.php and the site needs it, so it cannot be removed or renamed. Change its value instead."
+msgstr ""
+
+#: includes/class-wpem-admin.php:728
+msgid "Saved. The new values apply from the next page load."
+msgstr ""
+
+#. translators: %s: list of variable names
+#: includes/class-wpem-admin.php:730
+#, php-format
+msgid "Removed: %s."
+msgstr ""
+
+#. translators: %s: backup file path
+#: includes/class-wpem-admin.php:732
+#: includes/class-wpem-admin.php:793
+#, php-format
+msgid "Previous version: %s"
+msgstr ""
+
+#. translators: %s: variable name
+#: includes/class-wpem-admin.php:766
+#, php-format
+msgid "%s already exists. Change it on the Variables tab."
+msgstr ""
+
+#: includes/class-wpem-admin.php:780
+msgid "Enter a name for the new variable."
+msgstr ""
+
+#. translators: %s: list of variable names
+#: includes/class-wpem-admin.php:789
+#, php-format
+msgid "Added: %s. It applies from the next page load."
+msgid_plural "Added: %s. They apply from the next page load."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wpem-admin.php:805
+msgid "Tick the confirmation box first."
+msgstr ""
+
+#. translators: %s: list of constant names
+#: includes/class-wpem-admin.php:828
+#, php-format
+msgid "No current value for %s, so wp-config.php cannot be restored automatically."
+msgstr ""
+
+#: includes/class-wpem-admin.php:848
+msgid "wp-config.php no longer loads settings through this plugin; the values were written back into wp-config.php."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-admin.php:850
+#, php-format
+msgid "The folder %s was left in place. Delete it yourself if you no longer need it."
+msgstr ""
+
+#: includes/class-wpem-admin.php:872
+msgid "The settings file changed after you opened this page. Nothing was saved; reload and try again."
+msgstr ""
+
+#. translators: %s: the name that was entered
+#: includes/class-wpem-admin.php:883
+#, php-format
+msgid "\"%s\" is not a valid name: use letters, digits and _, and do not start with a digit."
+msgstr ""
+
+#. translators: %s: variable name
+#: includes/class-wpem-admin.php:887
+#, php-format
+msgid "%s appears twice."
+msgstr ""
+
+#. translators: %s: variable name
+#: includes/class-wpem-admin.php:891
+#, php-format
+msgid "%s is reserved."
+msgstr ""
+
+#. translators: %s: constant name
+#: includes/class-wpem-admin.php:895
+#, php-format
+msgid "%s is defined in wp-config.php. Use the \"Move from wp-config\" tab for it."
+msgstr ""
+
+#: includes/class-wpem-admin.php:916
+msgid "No changes."
+msgstr ""
+
+#: includes/class-wpem-admin.php:919
+msgid "The settings file would be larger than 256 KB."
+msgstr ""
+
+#. translators: %s: variable name
+#: includes/class-wpem-admin.php:925
+#, php-format
+msgid "Safety check failed for %s; nothing was saved."
+msgstr ""
+
+#: includes/class-wpem-admin.php:939
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#. translators: %s: URL of this page
+#: includes/class-wpem-admin.php:951
+#, php-format
+msgid "The .env reader was just updated to match the plugin. <a href=\"%s\">Reload this page</a>."
+msgstr ""
+
+#: includes/class-wpem-admin.php:963
+msgid "Keeps this site's configuration (database login, keys, debug settings…) out of <code>wp-config.php</code>, in a file only PHP can read, loaded before WordPress starts. Each server keeps its own settings."
+msgstr ""
+
+#: includes/class-wpem-admin.php:975
+msgid "Read-only: changes from the browser are switched off on this site (<code>WPEM_READONLY</code> or <code>DISALLOW_FILE_MODS</code>). Edit the files on the server instead."
+msgstr ""
+
+#: includes/class-wpem-admin.php:978
+msgid "Environment sections"
+msgstr ""
+
+#: includes/class-wpem-admin.php:982
+msgid "Needs attention"
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-admin.php:1004
+#, php-format
+msgid "%s — missing; run Repair"
+msgstr ""
+
+#. translators: %s: storage name, such as "Above the web root"
+#: includes/class-wpem-admin.php:1013
+#, php-format
+msgid "%s + server environment variables"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1015
+#: includes/class-wpem-admin.php:1017
+#: includes/class-wpem-admin.php:1514
+msgid "Storage"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1017
+#: includes/class-wpem-admin.php:1514
+msgid "Not set up yet"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1020
+msgid "Folder above the web root"
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-admin.php:1023
+#, php-format
+msgid "%s — PHP can use it"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1030
+#: includes/class-wpem-admin.php:1519
+msgid "Private folder"
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-admin.php:1033
+#, php-format
+msgid "%s — inside the web root, so it could be downloaded. Define <code>WPEM_PRIVATE_DIR</code>."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1040
+#: includes/class-wpem-admin.php:1484
+#: includes/class-wpem-admin.php:1520
+msgid "Settings file"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1045
+#, php-format
+msgid "%s is inside the web root and could be downloaded. Rename it to .env.php and run Repair."
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1047
+#, php-format
+msgid "%s is missing its first line &lt;?php exit; ?&gt;, so a browser could show it. Run Repair now."
+msgstr ""
+
+#. translators: 1: file path, 2: number of variables
+#: includes/class-wpem-admin.php:1053
+#, php-format
+msgid "%1$s — %2$s variable"
+msgid_plural "%1$s — %2$s variables"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of lines
+#: includes/class-wpem-admin.php:1056
+#, php-format
+msgid "(%s line could not be read and is ignored)"
+msgid_plural "(%s lines could not be read and are ignored)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1068
+#, php-format
+msgid "%s — older than this plugin; run Repair"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1071
+msgid "Reader"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1079
+#, php-format
+msgid "%s — loads the settings"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1081
+#, php-format
+msgid "%s — its block is out of date; run Repair"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1083
+#, php-format
+msgid "%s — not connected yet"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1087
+msgid "(not writable by PHP)"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1095
+msgid "Moved to the file"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1098
+msgid "From the server"
+msgstr ""
+
+#. translators: 1: number of names set, 2: number of names read, 3: URL of the Server environment tab
+#: includes/class-wpem-admin.php:1105
+#, php-format
+msgid "%1$s of %2$s name is set on this server. <a href=\"%3$s\">Details</a>"
+msgid_plural "%1$s of %2$s names are set on this server. <a href=\"%3$s\">Details</a>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wpem-admin.php:1110
+msgid "Server variables"
+msgstr ""
+
+#. translators: %s: list of constant names
+#: includes/class-wpem-admin.php:1114
+#, php-format
+msgid "%s — set in wp-config.php and also in the settings file or on the server. Run Repair."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1115
+msgid "Defined twice"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1119
+msgid "This page load"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1122
+#, php-format
+msgid "Settings were read from %s"
+msgstr ""
+
+#. translators: 1: file path, 2: reason
+#: includes/class-wpem-admin.php:1125
+#, php-format
+msgid "wp-config.php could not read %1$s: %2$s"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1127
+msgid "Settings come from server environment variables only."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1129
+msgid "The settings were not read. Reload the page; if this stays, run Repair."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1136
+#: includes/class-wpem-admin.php:1139
+msgid "Repair"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1136
+msgid "Recreates whatever is missing or out of date (folder, reader, settings file, the block in wp-config.php) and fixes settings that are defined twice where it safely can. Your settings are kept. wp-config.php is backed up first."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1147
+msgid "How to fix:"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1156
+#: includes/class-wpem-admin.php:1196
+msgid "Set up"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1156
+msgid "Choose where this server keeps its settings:"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1158
+#: includes/class-wpem-admin.php:1309
+msgid "Changes are switched off on this site."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1165
+msgid "recommended"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1168
+msgid "The web server can never send this file to a browser."
+msgstr ""
+
+#. translators: %s: the reason
+#: includes/class-wpem-admin.php:1171
+#, php-format
+msgid "Not available on this server: %s"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1176
+msgid "Inside the web root, PHP-protected"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1178
+msgid "For servers that block the folder above. The file starts with <code>&lt;?php exit; ?&gt;</code>, so a browser request shows nothing, the same protection <code>wp-config.php</code> has. Like <code>wp-config.php</code>, it could be exposed if PHP ever stopped running on the server. The folder name is random and has a deny-all <code>.htaccess</code>."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1181
+msgid "Server environment variables only"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1182
+msgid "No settings file. Values such as <code>DB_PASSWORD</code> are set in your hosting panel or server configuration."
+msgstr ""
+
+#. translators: 1: number of names set, 2: number of names read
+#: includes/class-wpem-admin.php:1184
+#, php-format
+msgid "Right now %1$s of the %2$s name it reads is set on this server."
+msgid_plural "Right now %1$s of the %2$s names it reads are set on this server."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wpem-admin.php:1185
+msgid "Set them first; the Server environment tab lists them after setup."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1187
+msgid "Also read server environment variables with a settings file (values in the file win)"
+msgstr ""
+
+#. translators: %s: a setting such as WP_ENVIRONMENT_TYPE=production
+#: includes/class-wpem-admin.php:1191
+#, php-format
+msgid "Setup creates the folder and a small reader (no Composer library needed), creates the settings file with %s, and adds a short block at the top of <code>wp-config.php</code> after backing it up. Your current settings keep working; moving them out of <code>wp-config.php</code> is a separate step."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1212
+#: includes/class-wpem-admin.php:1264
+#: includes/class-wpem-admin.php:1332
+#: includes/class-wpem-admin.php:1422
+msgid "Name"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1212
+#: includes/class-wpem-admin.php:1333
+msgid "Value"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1212
+msgid "Actions"
+msgstr ""
+
+#. translators: 1: URL of the Add variable tab, 2: URL of the Move from wp-config tab
+#: includes/class-wpem-admin.php:1225
+#, php-format
+msgid "No variables yet. <a href=\"%1$s\">Add one</a> or <a href=\"%2$s\">move settings from wp-config.php</a>."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1234
+msgid "Filter by name…"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1234
+msgid "Filter variables by name"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1236
+#, php-format
+msgid "File: %s"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1248
+msgid "secret"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1251
+msgid "from wp-config.php"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1254
+msgid "wpem_env() only"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1257
+msgid "also set on the server"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1274
+msgid "unchanged"
+msgstr ""
+
+#. translators: %s: variable name
+#: includes/class-wpem-admin.php:1276
+#, php-format
+msgid "New value for %s"
+msgstr ""
+
+#. translators: %s: variable name
+#: includes/class-wpem-admin.php:1284
+#, php-format
+msgid "Value of %s"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1290
+#: includes/class-wpem-admin.php:1334
+msgid "Remove"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1295
+msgid "Secret values are never shown: leave the box empty to keep the current value. <code>true</code>, <code>false</code> and whole numbers are saved as typed values. Settings moved from wp-config.php can be changed but not removed."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1297
+msgid "Save changes"
+msgstr ""
+
+#. translators: %s: file path
+#: includes/class-wpem-admin.php:1316
+#, php-format
+msgid "New variables are added to the end of %s and apply from the next page load."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1317
+msgid "<strong>UPPER_CASE</strong> names become PHP constants, e.g. <code>STRIPE_SECRET</code> → <code>STRIPE_SECRET</code> in code. Lower-case names are read with <code>wpem_env( 'name' )</code>."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1318
+msgid "<code>true</code>, <code>false</code>, <code>null</code> and whole numbers become typed values; anything else is text. Names containing PASSWORD, KEY, SECRET, TOKEN or SALT always stay text and are never shown again."
+msgstr ""
+
+#. translators: %s: URL of the Move from wp-config tab
+#: includes/class-wpem-admin.php:1320
+#, php-format
+msgid "A constant already defined in wp-config.php can't be added here; use the <a href=\"%s\">Move from wp-config</a> tab."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1338
+msgid "Add another row"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1339
+msgid "Add to settings file"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1368
+msgid "These <code>define()</code> lines in <code>wp-config.php</code> can be moved into the settings file. Each line is replaced by a comment, the value goes into the file, and from then on the site shows a plain \"Site configuration is unavailable\" page (503) if the settings cannot be loaded, instead of a database error."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1370
+msgid "Select all"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1370
+msgid "Constant"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1370
+msgid "Value in wp-config.php"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1370
+msgid "Note"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1372
+msgid "(hidden)"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1373
+msgid "Already in the settings file; that value is the one in use. The wp-config.php line is just removed."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1379
+msgid "Move selected"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1384
+msgid "Nothing left to move: <code>wp-config.php</code> has no plain <code>define()</code> lines."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1388
+msgid "Already moved"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1391
+msgid "Left in wp-config.php"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1395
+msgid "<code>$table_prefix</code> is a variable, not a constant, and also stays."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1404
+msgid "This site takes its settings from <strong>server environment variables only</strong>. Values are never shown here, only whether each name is set."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1407
+msgid "Reading server environment variables is <strong>on</strong>. They fill in anything the settings file does not set; values in the file win."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1408
+msgid "Reading server environment variables is <strong>off</strong>. When on, they fill in anything the settings file does not set; values in the file win."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1413
+msgid "Turn off"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1413
+msgid "Turn on"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1423
+msgid "Set on this server"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1424
+msgid "Value used from"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1431
+msgid "settings file"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1433
+msgid "server"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1440
+msgid "yes"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1441
+msgid "no"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1446
+msgid "Setting them"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1447
+msgid "Hosting panel: many managed hosts have an \"Environment variables\" screen."
+msgstr ""
+
+#. translators: %s: an Apache configuration line
+#: includes/class-wpem-admin.php:1449
+#, php-format
+msgid "Apache (virtual host or <code>.htaccess</code>): %s"
+msgstr ""
+
+#. translators: %s: a PHP-FPM configuration line
+#: includes/class-wpem-admin.php:1451
+#, php-format
+msgid "PHP-FPM pool: %s"
+msgstr ""
+
+#. translators: %s: an Nginx configuration line
+#: includes/class-wpem-admin.php:1453
+#, php-format
+msgid "Nginx: %s"
+msgstr ""
+
+#. translators: 1: a server setting such as WPEM_ENV_KEYS="STRIPE_SECRET,SMTP_PASSWORD", 2: HTTP_
+#: includes/class-wpem-admin.php:1457
+#, php-format
+msgid "More names: set %1$s on the server the same way. Names starting with %2$s are always ignored, because they can come from the visitor's request."
+msgstr ""
+
+#. translators: 1: number of backups kept, 2: folder path
+#: includes/class-wpem-admin.php:1472
+#, php-format
+msgid "The last %1$s version of each file is kept in %2$s. A backup is made before every change."
+msgid_plural "The last %1$s versions of each file are kept in %2$s. A backup is made before every change."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wpem-admin.php:1478
+msgid "These backups are inside the web root, so each one starts with the line <code>&lt;?php exit; ?&gt;</code>. Delete that line from a wp-config.php backup before restoring it; keep it in a .env.php backup."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1480
+msgid "To restore, copy a backup over the current file with FTP or your hosting file manager. Backups are not downloadable from here because they contain secrets."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1490
+msgid "No backups yet."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1496
+msgid "File"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1497
+msgid "Saved"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1498
+msgid "Size"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1513
+msgid "Locations"
+msgstr ""
+
+#. translators: %s: project name
+#: includes/class-wpem-admin.php:1516
+#, php-format
+msgid "%s (folder name for this site; <code>WPEM_PROJECT</code>)"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1517
+msgid "Project name"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1526
+msgid "Options"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1526
+msgid "Set these in <code>wp-config.php</code> above the plugin's block, or as server variables where noted."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1528
+msgid "Use this folder instead of finding one automatically. Also works as a server variable."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1529
+msgid "Turn off all changes from this screen, for example on production."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1530
+msgid "Server variable: extra names to read from the server environment, comma-separated."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1533
+msgid "set"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1543
+msgid "The wp-config.php block (to add by hand)"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1544
+msgid "If PHP cannot write <code>wp-config.php</code>, paste this right after the opening <code>&lt;?php</code> line, then run Repair on the Status tab for the rest."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1546
+msgid "For \"inside\" storage, Repair fills in the folder name."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1552
+msgid "Stop using this plugin's settings"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1553
+msgid "Writes every value back into <code>wp-config.php</code> as <code>define()</code> lines and removes the block, so the site no longer depends on the settings file or server variables. Files are not deleted. wp-config.php is backed up first."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1555
+msgid "Put the settings back into wp-config.php"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1556
+msgid "Stop using .env"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1571
+msgid "readme.txt is missing from the plugin folder."
+msgstr ""
+
+#: includes/class-wpem-admin.php:1581
+msgid "Version"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1582
+msgid "Requires WordPress"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1583
+msgid "Requires PHP"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1584
+msgid "License"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1596
+msgid "Help contents"
+msgstr ""
+
+#: includes/class-wpem-admin.php:1596
+msgid "Contents:"
+msgstr ""
+
+#. translators: 1: line number, 2: the problem
+#: includes/class-wpem-admin.php:1627
+#, php-format
+msgid "line %1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: list of line numbers with their problems
+#: includes/class-wpem-admin.php:1632
+#, php-format
+msgid "These lines in the file are ignored: %s. Fix them on the server; saving here keeps them as they are."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:36
+#, php-format
+msgid "The folder %s does not exist."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:41
+#: includes/class-wpem-files.php:55
+#, php-format
+msgid "%s is a symbolic link; refusing to use it."
+msgstr ""
+
+#. translators: 1: folder path, 2: parent folder path
+#: includes/class-wpem-files.php:46
+#, php-format
+msgid "Could not create %1$s. Make sure PHP may write to %2$s, or set WPEM_PRIVATE_DIR to a folder it can write to."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:96
+#, php-format
+msgid "%s is a symbolic link; refusing to replace it."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:100
+#, php-format
+msgid "%s is not writable by PHP."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:106
+#, php-format
+msgid "Could not create a temporary file in %s."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:113
+#, php-format
+msgid "Could not write %s (disk full?)."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:122
+#, php-format
+msgid "Could not replace %s."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:154
+#, php-format
+msgid "Could not read %s to back it up; nothing was changed."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-files.php:160
+#, php-format
+msgid "Could not write a backup of %s; nothing was changed."
+msgstr ""
+
+#. translators: 1: list of folders, 2: folder path
+#: includes/class-wpem-paths.php:167
+#, php-format
+msgid "This server only lets PHP use these folders (the open_basedir setting): %1$s. %2$s is outside them."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-paths.php:173
+#, php-format
+msgid "Add %s to open_basedir in your hosting panel's PHP settings (cPanel: MultiPHP INI Editor; Plesk: PHP Settings), or ask your host to. Many hosts allow the whole home folder."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-paths.php:186
+#, php-format
+msgid "%s exists, but PHP cannot read and write in it."
+msgstr ""
+
+#: includes/class-wpem-paths.php:187
+msgid "Give the account PHP runs as read and write access to it (for example owner = that account, permissions 750)."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-paths.php:195
+#, php-format
+msgid "%s does not exist or PHP cannot see it."
+msgstr ""
+
+#: includes/class-wpem-paths.php:196
+msgid "Set WPEM_PRIVATE_DIR to a folder outside the web root that PHP can write to."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-paths.php:204
+#, php-format
+msgid "PHP is not allowed to create folders in %s."
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/class-wpem-paths.php:207
+#, php-format
+msgid "Create the folder %s yourself with FTP or your hosting file manager, make it writable by PHP, then run the setup again."
+msgstr ""
+
+#: includes/class-wpem-wpconfig.php:66
+msgid "wp-config.php was not found."
+msgstr ""
+
+#. translators: %s: file or folder path
+#: includes/class-wpem-wpconfig.php:70
+#, php-format
+msgid "Could not read %s."
+msgstr ""
+
+#: includes/class-wpem-wpconfig.php:266
+msgid "wp-config.php must start with \"<?php\" (no blank line or byte-order mark before it)."
+msgstr ""
+
+#: includes/class-wpem-wpconfig.php:382
+msgid "name is reserved or not UPPER_CASE"
+msgstr ""
+
+#: includes/class-wpem-wpconfig.php:384
+msgid "value is calculated, not a plain value"
+msgstr ""
+
+#: includes/class-wpem-wpconfig.php:386
+msgid "inside a condition"
+msgstr ""
+
+#: includes/class-wpem-wpconfig.php:399
+msgid "defined more than once"
+msgstr ""
+
+#. translators: %s: PHP error message
+#: includes/class-wpem-wpconfig.php:500
+#, php-format
+msgid "The change would have broken wp-config.php (%s), so nothing was written."
+msgstr ""
+
+#: includes/class-wpem-wpconfig.php:515
+msgid "wp-config.php is not writable by PHP."
+msgstr ""
+
+#: includes/class-wpem-wpconfig.php:522
+msgid "wp-config.php changed while this was running. Reload the page and try again."
+msgstr ""

@@ -18,14 +18,13 @@ Add a row when a new plugin starts. Prefixes must be unique.
 Existing differences, listed so nobody copies them into a new plugin or "fixes" them without asking:
 
 - **WP Environment Manager** uses classes, and has a `README.md` but no `readme.txt` or `AGENTS.md`.
-- **WP Form Wizard** keeps its CSS and JS in `assets/`, not in `admin/` and `public/`.
 
 ## Installed for reference or testing
 
 Made by others; never change them: `fluentform` (UI reference for WP Form Wizard), `seo-by-rank-math` (reference for
 WP SEO Wizard), `wp-mail-smtp`, `fluent-smtp`, `google-site-kit`, `ai-provider-for-anthropic`.
 
-## Ideas
+## New Plugin Ideas
 
 Not started. Don't build one until the owner asks.
 
@@ -41,6 +40,7 @@ Not started. Don't build one until the owner asks.
 
 - How to use the WordPress.org plugin repository without making the plugins public?
 - How to create a must-use plugin?
+- How to use git repository for making the plugins public and installable?
 - WP Media Toolkit: upload images to a CDN, including the watermarked and WebP versions?
 - Sensei CRM Connector: encrypt the client secret? For now the owner wants it saved as plain text, because a key based on
   the `wp-config.php` salts stops working when the salts change. To be discussed.

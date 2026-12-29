@@ -3,8 +3,8 @@
  * Admin screen: Form Editor (?page=wpfw-forms&action=edit&form_id=X).
  *
  * View: admin/views/form-edit.php
- * JS:   assets/js/form-editor.js  (data passed as window.wpfwEditorData)
- * CSS:  assets/css/form-editor.css
+ * JS:   admin/js/form-editor.js  (data passed as window.wpfwEditorData)
+ * CSS:  admin/css/form-editor.css
  *
  * AJAX: wpfw_save_form  (title + fields JSON + settings JSON, all validated here on the server)
  *
@@ -44,8 +44,8 @@ function wpfw_form_editor_assets() {
 	// such as the Terms & Conditions text. Started in the popup with wp.editor.initialize() (form-editor.js).
 	wp_enqueue_editor();
 
-	wp_enqueue_style( 'wpfw-form-editor', WPFW_URL . 'assets/css/form-editor.css', array( 'wpfw-admin' ), wpfw_asset_version( 'assets/css/form-editor.css' ) );
-	wp_enqueue_script( 'wpfw-form-editor', WPFW_URL . 'assets/js/form-editor.js', array( 'jquery', 'jquery-ui-sortable', 'jquery-ui-draggable', 'wpfw-admin' ), wpfw_asset_version( 'assets/js/form-editor.js' ), true );
+	wp_enqueue_style( 'wpfw-form-editor', WPFW_URL . 'admin/css/form-editor.css', array( 'wpfw-admin' ), wpfw_asset_version( 'admin/css/form-editor.css' ) );
+	wp_enqueue_script( 'wpfw-form-editor', WPFW_URL . 'admin/js/form-editor.js', array( 'jquery', 'jquery-ui-sortable', 'jquery-ui-draggable', 'wpfw-admin' ), wpfw_asset_version( 'admin/js/form-editor.js' ), true );
 
 	wp_add_inline_script(
 		'wpfw-form-editor',
@@ -56,7 +56,7 @@ function wpfw_form_editor_assets() {
 add_action( 'admin_enqueue_scripts', 'wpfw_form_editor_assets', 20 );
 
 /**
- * Data for assets/js/form-editor.js.
+ * Data for admin/js/form-editor.js.
  *
  * @param object $form Form row.
  * @return array

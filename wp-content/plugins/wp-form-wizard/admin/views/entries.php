@@ -141,7 +141,7 @@ wpfw_admin_view( 'header' );
 					<select id="wpfw-bulk-action" name="wpfw_bulk_action">
 						<option value=""><?php esc_html_e( 'Bulk actions', 'wp-form-wizard' ); ?></option>
 						<?php
-						// Actions that ask first (the "Apply" click is handled in assets/js/admin.js).
+						// Actions that ask first (the "Apply" click is handled in admin/js/admin.js).
 						$bulk_confirms = array(
 							'delete' => __( 'Delete the selected entries permanently? This cannot be undone.', 'wp-form-wizard' ),
 							'trash'  => __( 'Move the selected entries to the Trash? You can restore them from the Trash later.', 'wp-form-wizard' ),
@@ -291,7 +291,7 @@ wpfw_admin_view( 'header' );
 							$view_url  = wpfw_entry_view_url( $entry->id, $list_args );
 							$fav_label = $is_fav ? __( 'Remove from favourites', 'wp-form-wizard' ) : __( 'Add to favourites', 'wp-form-wizard' );
 							?>
-							<!-- Whole row opens the entry (assets/js/admin.js); the # link does the same without JS. Unread rows are bold. -->
+							<!-- Whole row opens the entry (admin/js/admin.js); the # link does the same without JS. Unread rows are bold. -->
 							<tr class="wpfw-row-link<?php echo $is_unread ? ' is-unread' : ''; ?>" data-href="<?php echo esc_url( $view_url ); ?>">
 								<td class="wpfw-col-check">
 									<label class="wpfw-check">

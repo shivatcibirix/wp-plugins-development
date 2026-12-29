@@ -30,7 +30,7 @@ function wpmt_watermark_warning_notices() {
 	$not_ready = $settings['enabled'] ? wpmt_watermark_not_ready_message() : '';
 	if ( '' !== $not_ready ) {
 		printf(
-			'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s %3$s</p></div>',
+			'<div class="notice notice-warning wpmt-msg"><p><strong>%1$s</strong> %2$s %3$s</p></div>',
 			esc_html__( 'Watermark is on, but new uploads don\'t get it.', 'wp-media-toolkit' ),
 			esc_html( $not_ready ),
 			$settings_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
@@ -54,7 +54,7 @@ function wpmt_watermark_warning_notices() {
 	}
 
 	printf(
-		'<div class="notice notice-warning is-dismissible"><p><strong>%1$s</strong></p><ul class="ul-disc">%2$s</ul><p>%3$s %4$s</p><p class="description">%5$s</p></div>',
+		'<div class="notice notice-warning is-dismissible wpmt-msg"><p><strong>%1$s</strong></p><ul class="ul-disc">%2$s</ul><p>%3$s %4$s</p><p class="description">%5$s</p></div>',
 		esc_html(
 			sprintf(
 				/* translators: %s: number of images. */

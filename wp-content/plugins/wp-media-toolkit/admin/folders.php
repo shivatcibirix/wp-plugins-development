@@ -196,7 +196,7 @@ function wpmt_folders_bulk_notice() {
 		/* translators: %s: number of items. */
 		$text .= ' ' . sprintf( _n( '%s item skipped (a library icon, or you can\'t edit it).', '%s items skipped (library icons, or you can\'t edit them).', $skipped, 'wp-media-toolkit' ), number_format_i18n( $skipped ) );
 	}
-	printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( $text ) );
+	printf( '<div class="notice notice-success is-dismissible wpmt-msg"><p>%s</p></div>', esc_html( $text ) );
 }
 
 /**
