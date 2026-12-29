@@ -1,0 +1,15 @@
+# ignore everything in the root except wp-content, all-links and email-templates
+/*
+!document/
+!wp-content/
+wp-content/*
+!wp-content/plugins/
+wp-content/plugins/*
+!wp-content/plugins/wp-form-wizard
+!wp-content/plugins/wp-environment-manager
+!wp-content/plugins/wp-media-toolkit
+!wp-content/plugins/wp-seo-wizard
+# global notes and guidelines for all plugins
+!/AGENTS.md
+!/CLAUDE.md
+!/.gitignore
