@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
 		<?php esc_html_e( 'WP SEO Wizard', 'wp-seo-wizard' ); ?>
 		<span class="wpsw-subtitle"><?php echo esc_html( $screens[ $active_screen ]['label'] ); ?></span>
 	</h1>
+	<hr class="wp-header-end">
+	<?php wpsw_render_message(); ?>
 
 	<div class="wpsw-panel">
 		<?php

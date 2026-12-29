@@ -25,6 +25,10 @@ function wpsw_get_screens() {
 			'label' => __( 'Dashboard', 'wp-seo-wizard' ),
 			'icon'  => 'dashicons-dashboard',
 		),
+		'checklist' => array(
+			'label' => __( 'SEO Checklist', 'wp-seo-wizard' ),
+			'icon'  => 'dashicons-yes-alt',
+		),
 		'settings'  => array(
 			'label' => __( 'Settings', 'wp-seo-wizard' ),
 			'icon'  => 'dashicons-admin-settings',
@@ -55,6 +59,54 @@ function wpsw_get_screens() {
  */
 function wpsw_page_slug( $slug ) {
 	return 'wpsw-' . $slug;
+}
+
+/**
+ * Address of a screen, with optional extra query arguments (e.g. 'section').
+ *
+ * @param string $slug Screen slug.
+ * @param array  $args Extra query arguments.
+ * @return string
+ */
+function wpsw_screen_url( $slug, $args = array() ) {
+	return add_query_arg( array_merge( array( 'page' => wpsw_page_slug( $slug ) ), $args ), admin_url( 'admin.php' ) );
+}
+
+/**
+ * Messages shown after an action, selected with ?wpsw_msg=key on redirect.
+ *
+ * @return array key => array( type (success|error|info), text ).
+ */
+function wpsw_messages() {
+	$messages = array(
+		'site_checked'  => array( 'success', __( 'The website checks have run. Results are below.', 'wp-seo-wizard' ) ),
+		'todo_saved'    => array( 'success', __( 'Your to-do list is saved.', 'wp-seo-wizard' ) ),
+		'score_updated' => array( 'success', __( 'The website checks have run. Your score is updated.', 'wp-seo-wizard' ) ),
+	);
+
+	/**
+	 * Filters the messages shown after an action.
+	 *
+	 * @param array $messages key => array( type, text ).
+	 */
+	return apply_filters( 'wpsw_messages', $messages );
+}
+
+/**
+ * Print the message named in ?wpsw_msg= (our own notice; other notices are hidden on our screens).
+ */
+function wpsw_render_message() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only selects which fixed message to show.
+	$key      = isset( $_GET['wpsw_msg'] ) ? sanitize_key( wp_unslash( $_GET['wpsw_msg'] ) ) : '';
+	$messages = wpsw_messages();
+	if ( ! isset( $messages[ $key ] ) ) {
+		return;
+	}
+	printf(
+		'<div class="notice notice-%1$s is-dismissible wpsw-notice"><p>%2$s</p></div>',
+		esc_attr( $messages[ $key ][0] ),
+		esc_html( $messages[ $key ][1] )
+	);
 }
 
 /**
@@ -125,6 +177,13 @@ function wpsw_admin_assets() {
 	}
 	wp_enqueue_style( 'wpsw-admin', WPSW_URL . 'admin/css/admin.css', array(), WPSW_VERSION );
 	wp_enqueue_script( 'wpsw-admin', WPSW_URL . 'admin/js/admin.js', array(), WPSW_VERSION, true );
+	wp_localize_script(
+		'wpsw-admin',
+		'wpswAdmin',
+		array(
+			'checking' => __( 'Checking...', 'wp-seo-wizard' ),
+		)
+	);
 }
 
 /**

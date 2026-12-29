@@ -1,12 +1,27 @@
 /**
  * WP SEO Wizard: admin styles (loaded on WP SEO Wizard screens only).
+ *
+ * Sections: layout, section tabs, forms, score summary, category cards and results,
+ * to-do list, cards and tables (meta/header checkers), search preview.
  */
+
+.wpsw-wrap {
+	--wpsw-accent: #1e88e5;
+	--wpsw-pass: #00a32a;
+	--wpsw-warning: #dba617;
+	--wpsw-fail: #d63638;
+	--wpsw-info: #72aee6;
+	--wpsw-border: #e2e4e7;
+	--wpsw-muted: #646970;
+}
+
+/* ---------- Layout ---------- */
 
 .wpsw-wrap h1 .wpsw-subtitle {
 	margin-left: 8px;
 	font-size: 14px;
 	font-weight: 400;
-	color: #646970;
+	color: var(--wpsw-muted);
 }
 
 .wpsw-panel {
@@ -14,7 +29,7 @@
 	padding: 20px 24px;
 	background: #fff;
 	border: 1px solid #dcdcde;
-	border-radius: 4px;
+	border-radius: 6px;
 }
 
 .wpsw-cards {
@@ -25,20 +40,583 @@
 }
 
 .wpsw-card {
-	padding: 16px;
+	margin: 16px 0;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid var(--wpsw-border);
+	border-radius: 6px;
+}
+
+.wpsw-cards .wpsw-card {
+	margin: 0;
 	background: #f6f7f7;
-	border: 1px solid #dcdcde;
-	border-radius: 4px;
 }
 
 .wpsw-card h3 {
-	margin: 0 0 8px;
-}
-
-.wpsw-card p {
-	margin: 0;
+	margin: 0 0 12px;
 }
 
 .wpsw-readme {
 	max-width: 860px;
+}
+
+/* ---------- Section tabs ---------- */
+
+.wpsw-sections {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: -4px 0 16px;
+	border-bottom: 1px solid var(--wpsw-border);
+}
+
+.wpsw-section-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 14px;
+	margin-bottom: -1px;
+	color: #50575e;
+	font-weight: 500;
+	text-decoration: none;
+	border-bottom: 3px solid transparent;
+}
+
+.wpsw-section-tab:hover,
+.wpsw-section-tab:focus {
+	color: var(--wpsw-accent);
+}
+
+.wpsw-section-tab.is-active {
+	color: var(--wpsw-accent);
+	border-bottom-color: var(--wpsw-accent);
+}
+
+.wpsw-section-intro {
+	margin: 0 0 16px;
+	color: var(--wpsw-muted);
+	font-size: 14px;
+}
+
+/* ---------- Forms ---------- */
+
+.wpsw-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 8px;
+}
+
+.wpsw-toolbar .description {
+	margin: 0;
+}
+
+.wpsw-run-button .dashicons {
+	margin: 4px 6px 0 0;
+	vertical-align: top;
+}
+
+.wpsw-run-button.is-busy .dashicons {
+	animation: wpsw-spin 1s linear infinite;
+}
+
+@keyframes wpsw-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.wpsw-check-form {
+	padding: 16px 20px;
+	margin-bottom: 16px;
+	background: #f6f7f7;
+	border: 1px solid var(--wpsw-border);
+	border-radius: 6px;
+}
+
+.wpsw-field-label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.wpsw-field-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wpsw-field-row .wpsw-wide-field {
+	flex: 1 1 360px;
+	max-width: 640px;
+}
+
+.wpsw-checked-target {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	word-break: break-all;
+}
+
+.wpsw-target-links {
+	margin-left: auto;
+	word-break: normal;
+}
+
+/* ---------- Score summary ---------- */
+
+.wpsw-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 24px;
+	margin: 16px 0;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid var(--wpsw-border);
+	border-radius: 6px;
+}
+
+.wpsw-score {
+	--wpsw-score-color: var(--wpsw-muted);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	background: conic-gradient(var(--wpsw-score-color) calc(var(--wpsw-score) * 1%), #f0f0f1 0);
+}
+
+.wpsw-score::before {
+	content: "";
+	position: absolute;
+	inset: 8px;
+	background: #fff;
+	border-radius: 50%;
+}
+
+.wpsw-score > span {
+	position: relative;
+}
+
+.wpsw-score-good {
+	--wpsw-score-color: var(--wpsw-pass);
+}
+
+.wpsw-score-fair {
+	--wpsw-score-color: var(--wpsw-warning);
+}
+
+.wpsw-score-poor {
+	--wpsw-score-color: var(--wpsw-fail);
+}
+
+.wpsw-score-value {
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.wpsw-score-label {
+	color: var(--wpsw-muted);
+	font-size: 12px;
+}
+
+.wpsw-counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 0;
+}
+
+.wpsw-counts li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-size: 14px;
+}
+
+/* ---------- Category cards and results ---------- */
+
+.wpsw-groups {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+	gap: 16px;
+}
+
+.wpsw-group {
+	background: #fff;
+	border: 1px solid var(--wpsw-border);
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.wpsw-group-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 14px 16px;
+	background: #f6f7f7;
+	border-bottom: 1px solid var(--wpsw-border);
+}
+
+.wpsw-group-head > .dashicons {
+	color: var(--wpsw-accent);
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+}
+
+.wpsw-group-head h3 {
+	margin: 0;
+	font-size: 15px;
+}
+
+.wpsw-group-head p {
+	margin: 2px 0 0;
+	color: var(--wpsw-muted);
+}
+
+.wpsw-group-score {
+	margin-left: auto;
+	white-space: nowrap;
+	color: var(--wpsw-muted);
+	font-size: 12px;
+}
+
+.wpsw-results {
+	margin: 0;
+}
+
+.wpsw-result {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	padding: 10px 16px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.wpsw-result:last-child {
+	border-bottom: 0;
+}
+
+.wpsw-result-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.wpsw-result-message {
+	display: block;
+	color: #50575e;
+	overflow-wrap: anywhere;
+}
+
+.wpsw-help {
+	margin-top: 4px;
+}
+
+.wpsw-help summary {
+	color: var(--wpsw-accent);
+	cursor: pointer;
+}
+
+.wpsw-help p {
+	margin: 4px 0 0;
+	padding: 8px 10px;
+	background: #f0f6fc;
+	border-left: 3px solid var(--wpsw-accent);
+}
+
+.wpsw-status-pass .dashicons {
+	color: var(--wpsw-pass);
+}
+
+.wpsw-status-warning .dashicons {
+	color: var(--wpsw-warning);
+}
+
+.wpsw-status-fail .dashicons {
+	color: var(--wpsw-fail);
+}
+
+.wpsw-status-info .dashicons {
+	color: var(--wpsw-info);
+}
+
+/* ---------- To-do list ---------- */
+
+.wpsw-todo {
+	margin-top: 32px;
+}
+
+.wpsw-todo-head h2 {
+	margin: 0 0 4px;
+}
+
+.wpsw-todo-head p {
+	margin: 0 0 16px;
+	color: var(--wpsw-muted);
+}
+
+.wpsw-todo-item input[type="checkbox"] {
+	margin-top: 2px;
+}
+
+.wpsw-todo-item.is-done strong {
+	color: var(--wpsw-muted);
+	text-decoration: line-through;
+}
+
+/* ---------- Tables and badges (checkers) ---------- */
+
+.wpsw-table th[scope="row"] {
+	width: 220px;
+	font-weight: 600;
+}
+
+.wpsw-table td.wpsw-value,
+.wpsw-table .wpsw-value {
+	overflow-wrap: anywhere;
+}
+
+.wpsw-table td .dashicons {
+	margin-right: 4px;
+}
+
+.wpsw-table td .description {
+	display: block;
+	margin-top: 2px;
+}
+
+.wpsw-badge {
+	display: inline-block;
+	min-width: 28px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	color: #1d2327;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.wpsw-code-2 {
+	background: #edfaef;
+	color: #007017;
+}
+
+.wpsw-code-3 {
+	background: #fcf9e8;
+	color: #8a6d00;
+}
+
+.wpsw-code-4,
+.wpsw-code-5 {
+	background: #fcf0f1;
+	color: #b32d2e;
+}
+
+.wpsw-headers {
+	margin-bottom: 8px;
+}
+
+.wpsw-headers summary {
+	padding: 6px 0;
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.wpsw-og-image {
+	max-width: 240px;
+	max-height: 140px;
+	margin-top: 6px;
+	border: 1px solid var(--wpsw-border);
+}
+
+.wpsw-outline {
+	margin: 0;
+}
+
+.wpsw-outline li {
+	margin: 0 0 4px;
+}
+
+.wpsw-outline-h2 { padding-left: 16px; }
+.wpsw-outline-h3 { padding-left: 32px; }
+.wpsw-outline-h4 { padding-left: 48px; }
+.wpsw-outline-h5 { padding-left: 64px; }
+.wpsw-outline-h6 { padding-left: 80px; }
+
+.wpsw-facts {
+	margin: 0;
+	list-style: disc;
+	padding-left: 20px;
+}
+
+/* ---------- Dashboard: website score card ---------- */
+
+.wpsw-dash-score {
+	margin-top: 0;
+	padding: 20px 24px;
+}
+
+.wpsw-dash-score-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 12px;
+}
+
+.wpsw-dash-score-head h2 {
+	margin: 0 0 8px;
+	font-size: 18px;
+}
+
+.wpsw-dash-score-body {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 32px;
+}
+
+.wpsw-dash-score-body .wpsw-summary {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.wpsw-dash-score-body .wpsw-score {
+	width: 120px;
+	height: 120px;
+}
+
+.wpsw-dash-score-body .wpsw-score-value {
+	font-size: 34px;
+}
+
+.wpsw-dash-score-body .wpsw-counts {
+	flex-direction: column;
+	gap: 4px;
+}
+
+.wpsw-bars {
+	flex: 1 1 320px;
+	max-width: 560px;
+	margin: 0;
+}
+
+.wpsw-bars li {
+	display: grid;
+	grid-template-columns: minmax(150px, 190px) 1fr 32px;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 10px;
+}
+
+.wpsw-bar-label .dashicons {
+	color: var(--wpsw-accent);
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	vertical-align: text-bottom;
+}
+
+.wpsw-bar {
+	--wpsw-score-color: var(--wpsw-muted);
+	display: block;
+	height: 10px;
+	background: #f0f0f1;
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.wpsw-bar > span {
+	display: block;
+	height: 100%;
+	background: var(--wpsw-score-color);
+	border-radius: 5px;
+}
+
+.wpsw-bar-value {
+	font-weight: 600;
+	text-align: right;
+}
+
+.wpsw-dash-score h3 {
+	margin: 20px 0 4px;
+}
+
+.wpsw-top-problems {
+	border: 1px solid var(--wpsw-border);
+	border-radius: 6px;
+}
+
+.wpsw-top-problems .description {
+	font-size: 12px;
+}
+
+.wpsw-dash-score-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.wpsw-dash-score-actions .button .dashicons {
+	margin: 4px 4px 0 0;
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: top;
+}
+
+/* ---------- Search preview ---------- */
+
+.wpsw-serp {
+	max-width: 600px;
+	padding: 12px 16px;
+	border: 1px solid var(--wpsw-border);
+	border-radius: 8px;
+	font-family: arial, sans-serif;
+}
+
+.wpsw-serp-url {
+	color: #202124;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+
+.wpsw-serp-title {
+	margin: 4px 0;
+	color: #1a0dab;
+	font-size: 20px;
+	line-height: 1.3;
+}
+
+.wpsw-serp-desc {
+	color: #4d5156;
+	font-size: 14px;
+	line-height: 1.58;
+}
+
+@media (max-width: 782px) {
+	.wpsw-groups {
+		grid-template-columns: 1fr;
+	}
+
+	.wpsw-table th[scope="row"] {
+		width: auto;
+	}
 }

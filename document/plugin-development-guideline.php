@@ -19,6 +19,8 @@ do not write huge code in one file, try to break them in chunks.
 hide notice from other plugins.
 follow all wordpress coding standard with security, sanitization everything.
 Dont write such code which can increase server overheads, if it is neccessary ask me before doing.
+Any plugin may be small or long with less or more features. As we create readme.txt file for each plugin and write everything in this file including features list, version history updates etc. but i want to create a separate file for each feature to describe that feature in details. this is not applicable for all plugins, it is only for plugin with multiple features. 
+
 
 ================= queries ================
 

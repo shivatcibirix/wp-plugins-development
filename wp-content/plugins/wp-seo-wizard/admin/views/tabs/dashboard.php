@@ -1,11 +1,14 @@
 <?php
 /**
- * Screen: Dashboard. Placeholder content until the owner provides the real content.
+ * Screen: Dashboard. Website SEO score card (admin/views/parts/dashboard-score.php), then placeholder
+ * content until the owner provides the real content.
  *
  * @package WP_SEO_Wizard
  */
 
 defined( 'ABSPATH' ) || exit;
+
+include WPSW_PATH . 'admin/views/parts/dashboard-score.php';
 ?>
 <p><?php esc_html_e( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'wp-seo-wizard' ); ?></p>
 
