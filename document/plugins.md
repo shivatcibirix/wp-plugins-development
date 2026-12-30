@@ -37,6 +37,26 @@ Not started. Don't build one until the owner asks.
 | Security | |
 | Field Manager | Custom fields for all post types, categories, users etc. Important: an editable section for archives such as custom taxonomies |
 | PPC Manager | This plugin will use to manage all PPC operation, as our plugin SEO Wizard is used to manage all SEO operation. |
+| REST API Manager | One screen with every REST API endpoint, grouped by plugin (WordPress, WooCommerce, Rank Math etc.), with its requirements (methods, parameters, permissions) and an on/off switch. Existing plugins: see the table below. Important: switching off endpoints that the block editor or checkout uses can break them |
+
+### REST API Manager: existing plugins
+
+Checked on WordPress.org on 2026-12-30, from the plugins' descriptions (not installed). No single plugin was found that does
+everything. These three free ones are the closest:
+
+| Requirement | [Disable REST API](https://wordpress.org/plugins/disable-json-api/) | [WP API SwaggerUI](https://wordpress.org/plugins/wp-api-swaggerui/) | [REST API Explorer](https://wordpress.org/plugins/rest-api-explorer/) |
+|---|---|---|---|
+| List of endpoints | Yes | Yes | Yes |
+| Requirements (parameters) | Not mentioned | Yes | Yes |
+| Enable / disable | Yes, for visitors and each user role | No | No |
+| Categories | By namespace (such as `wp/v2`) | One namespace at a time | Tree with a filter |
+| Other plugins, such as WooCommerce | Yes | Yes, by choosing the plugin's namespace | Yes |
+| Test an endpoint | No | Yes | Yes |
+| Active installs | 80,000+ | 1,000+ | 40+ |
+| Last updated | Dec 2026 | Jul 2026 | Oct 2026 |
+
+Until we build our own: Disable REST API together with REST API Explorer covers the whole list. Use the Explorer on a test
+site first, because it runs real requests that can change or delete data.
 
 ## Open questions
 
