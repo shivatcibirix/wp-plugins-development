@@ -9,6 +9,7 @@ All plugins are in `wp-content/plugins/`. For status and features, read the plug
 | WP Form Wizard | `wp-form-wizard` | `wpfw` | Form builder with AJAX submit, entries and notifications | `docs/progress.md` |
 | WP Media Toolkit | `wp-media-toolkit` | `wpmt` | Image sizes, watermark, WebP, SVG and icons, folders, clean-up tools | `docs/roadmap.md` |
 | WP SEO Wizard | `wp-seo-wizard` | `wpsw` | SEO checklist and website score | `docs/roadmap.md` |
+| WP Tweaks Wizard | `wp-tweaks-wizard` | `wptw` | Small tweaks for the admin and the site, instead of a theme's `functions.php` | `docs/roadmap.md` |
 | WP Environment Manager | `wp-environment-manager` | `wpem` | Keeps configuration in a `.env` file outside the web root | `README.md` |
 
 Add a row when a new plugin starts. Prefixes must be unique.

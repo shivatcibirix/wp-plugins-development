@@ -9,6 +9,7 @@ wp-content/plugins/*
 !wp-content/plugins/wp-environment-manager
 !wp-content/plugins/wp-media-toolkit
 !wp-content/plugins/wp-seo-wizard
+!wp-content/plugins/wp-tweaks-wizard
 # global notes and guidelines for all plugins
 !/AGENTS.md
 !/CLAUDE.md
