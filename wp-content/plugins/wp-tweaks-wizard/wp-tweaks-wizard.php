@@ -3,7 +3,7 @@
  * Plugin Name:       WP Tweaks Wizard
  * Plugin URI:
  * Description:       A collection of small tweaks for WordPress and its admin screens, the kind usually added to a theme's functions.php.
- * Version:           0.5.0
+ * Version:           0.6.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:
@@ -34,7 +34,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPTW_VERSION', '0.5.0' );
+define( 'WPTW_VERSION', '0.6.0' );
 define( 'WPTW_FILE', __FILE__ );
 define( 'WPTW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPTW_URL', plugin_dir_url( __FILE__ ) );

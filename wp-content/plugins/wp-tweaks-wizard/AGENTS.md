@@ -11,7 +11,7 @@ Global rules for all plugins: `document/guidelines.md` in the WordPress root. Re
 
 ## Status
 
-Version 0.5.0: on/off switches, one file per tweak, nine tweaks in groups, search and filters. The full list is in `docs/roadmap.md`.
+Version 0.6.0: on/off switches, one file per tweak, ten tweaks in groups, search and filters. The full list is in `docs/roadmap.md`.
 Option `wptw_tweaks` holds the slugs of the tweaks that are on.
 
 ## Rules and exceptions for this plugin
@@ -61,6 +61,8 @@ Add a line to `wptw_get_tabs()` in `admin/admin.php`, before Help, and a templat
 
 ## Decisions
 
+- 2026-12-30: `editor-full-height.php` must keep working without the plugin, because the owner copies it to other projects:
+  don't use the plugin's functions or constants in it (owner).
 - 2026-12-30: The list has fixed groups with tweaks sorted by name, a search box and group and on/off filters, all in the
   browser (`admin/js/admin.js`). On/Off follows the saved state, not unsaved clicks (owner approved the plan).
 - 2026-12-30: No adding of tweaks in the admin: PHP code from a form is too risky. Tweaks are created by hand as files (owner).

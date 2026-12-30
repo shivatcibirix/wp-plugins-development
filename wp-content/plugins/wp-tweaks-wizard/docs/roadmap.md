@@ -10,6 +10,7 @@ Build one feature at a time. The owner decides what comes next.
 | 3 | Eight more tweaks (list below) | Done (0.4.0) |
 | 4 | Groups, search and filters on the Tweaks tab | Done (0.5.0) |
 | 5 | Add a tweak in the admin | Dropped (too risky) |
+| 6 | Tweak: [full height block editor](features/editor-full-height.md) | Done (0.6.0) |
 
 ## Tweaks
 
@@ -18,6 +19,7 @@ Build one feature at a time. The owner decides what comes next.
 - [Clean dashboard](features/clean-dashboard.md)
 - [Duplicate posts and pages](features/duplicate-post.md)
 - [Featured image column](features/featured-image-column.md)
+- [Full height block editor](features/editor-full-height.md)
 - [ID column](features/id-column.md)
 - [Remove emoji script](features/disable-emojis.md)
 - [Turn off comments](features/disable-comments.md)

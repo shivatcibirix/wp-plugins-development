@@ -4,7 +4,7 @@ Tags: tweaks, admin, functions
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,10 @@ Adds a "Duplicate" link under each post and page in the lists. The copy is a dra
 = Featured image column =
 
 Shows a small featured image in the lists of posts and pages, so you can see which ones have no image.
+
+= Full height block editor =
+
+Shows the block editor and the meta boxes below it at their full height, with one scrollbar for both instead of two small scrolling areas.
 
 = ID column =
 
@@ -78,6 +82,9 @@ They stay as they are. If you then edit and save a category, WordPress removes t
 No. They belong to the plugin, not to the theme.
 
 == Changelog ==
+
+= 0.6.0 =
+* New tweak: full height block editor.
 
 = 0.5.0 =
 * New: tweaks are shown in groups, with a search box and filters for group and on/off.
