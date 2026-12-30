@@ -38,6 +38,7 @@ Not started. Don't build one until the owner asks.
 | Field Manager | Custom fields for all post types, categories, users etc. Important: an editable section for archives such as custom taxonomies |
 | PPC Manager | This plugin will use to manage all PPC operation, as our plugin SEO Wizard is used to manage all SEO operation. |
 | REST API Manager | One screen with every REST API endpoint, grouped by plugin (WordPress, WooCommerce, Rank Math etc.), with its requirements (methods, parameters, permissions) and an on/off switch. Existing plugins: see the table below. Important: switching off endpoints that the block editor or checkout uses can break them |
+| WP Permalink Wizard (name to be checked) | A few simple permalink settings in no-conflict mode: all off by default, clashes checked before saving, steps aside when another plugin controls the same setting. First version: remove the category base, change the base of custom post types and taxonomies. Old base redirects to the new one automatically. No bulk updates or redirect manager |
 
 ### REST API Manager: existing plugins
 
