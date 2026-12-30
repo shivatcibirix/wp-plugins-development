@@ -11,7 +11,7 @@ The owner's rules for every plugin in this workspace. A plugin's own `AGENTS.md`
   and an up-to-date `AGENTS.md`.
 - **Small files.** Don't put a lot of code in one file; split it into parts.
 - Follow the WordPress coding standards. Every text users see is translatable, with the plugin's own text domain.
-- Create custom database tables when they are needed.
+- Create custom database tables when they are needed. Table names include the plugin's prefix, e.g. `{$wpdb->prefix}wpmt_items`.
 
 ## Folders
 
@@ -67,7 +67,7 @@ Admin and public assets are separate:
 ## Distribution
 
 - Each plugin must be ready for the WordPress.org plugin repository, but is **not published**: it is distributed through a private repository, as installable code.
-- WordPress.org makes the code public, needs a manual review (usually 1 to several weeks for the first version), and reviewers usually flag the unprefixed table name 'form_leads'. A private channel (your own GitHub repo or server, with an update checker built into the plugin) updates all sites the same way from the WP dashboard, with no review and the code stays private.
+- WordPress.org makes the code public, needs a manual review (usually 1 to several weeks for the first version), and reviewers usually flag the unprefixed table name. A private channel (your own GitHub repo or server, with an update checker built into the plugin) updates all sites the same way from the WP dashboard, with no review and the code stays private.
 
 ## Way of working
 
