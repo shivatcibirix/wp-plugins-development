@@ -36,6 +36,7 @@ Not started. Don't build one until the owner asks.
 | Speed Improvement | |
 | Security | |
 | Field Manager | Custom fields for all post types, categories, users etc. Important: an editable section for archives such as custom taxonomies |
+| PPC Manager | This plugin will use to manage all PPC operation, as our plugin SEO Wizard is used to manage all SEO operation. |
 
 ## Open questions
 
